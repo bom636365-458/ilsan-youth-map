@@ -137,13 +137,14 @@
   .hero-note{margin-top:8px;font-size:10.5px;font-weight:700;color:#7b7466}
 
   .marquee{
-    margin-top:12px;background:var(--ink);color:var(--cream);
+    margin-top:12px;background:var(--lime);color:var(--ink);
     border-top:var(--bd);border-bottom:var(--bd);overflow:hidden;
   }
   .marquee-in{
     display:flex;gap:16px;white-space:nowrap;padding:8px 0;font-size:13.5px;font-weight:900;
     width:max-content;animation:marq 26s linear infinite;
   }
+  .marquee-in .spark{color:var(--coral);font-size:12px;vertical-align:1px}
   @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   .card{
@@ -566,8 +567,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-in">
-    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>📌 가볼 곳 저장</span><span>✦</span>
-    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>📌 가볼 곳 저장</span><span>✦</span>
+    <span>🎨 공방</span><span class="spark">✦</span><span>🎮 놀이</span><span class="spark">✦</span><span>📚 스터디</span><span class="spark">✦</span><span>🧭 진로</span><span class="spark">✦</span><span>📌 가볼 곳 저장</span><span class="spark">✦</span>
+    <span>🎨 공방</span><span class="spark">✦</span><span>🎮 놀이</span><span class="spark">✦</span><span>📚 스터디</span><span class="spark">✦</span><span>🧭 진로</span><span class="spark">✦</span><span>📌 가볼 곳 저장</span><span class="spark">✦</span>
   </div>
 </div>
 
