@@ -118,34 +118,31 @@
     transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
   }
   .stat:hover{filter:brightness(1.03)}
-  .stat:active{transform:translate(1.5px,1.5px);box-shadow:1px 1px 0 var(--ink)}
-  .stat:focus-visible{outline:2.5px dashed #111;outline-offset:3px}
-  .stat-k{font-size:10px;font-weight:900;display:block;width:100%;letter-spacing:-.3px}
-  .stat b{font-size:19px;font-weight:900;letter-spacing:-1px}
-  .stat-u{font-size:10px;font-weight:800}
+  .stat:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+  .stat:focus-visible{outline:2.5px dashed #111;outline-offset:2px}
+  .stat b{font-size:20px;font-weight:900;letter-spacing:-1px;line-height:1}
+  .stat-k{font-size:9.5px;font-weight:900;letter-spacing:-.4px;width:100%;color:#5d5648}
+  .stat-u{font-size:9.5px;font-weight:900;color:#7b7466}
   .stat-hint{
-    display:inline-flex;align-items:center;gap:1px;margin-left:auto;margin-top:3px;
-    font-size:8.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;
-    background:#fff;border:1.5px solid var(--ink);border-radius:999px;
-    padding:1px 6px 2px;box-shadow:1px 1px 0 var(--ink);
+    width:100%;display:flex;align-items:center;justify-content:flex-end;gap:2px;
+    font-size:8.5px;font-weight:900;color:#8a8073;margin-top:2px;
   }
-  .stat-hint i{font-style:normal;font-weight:900;margin-left:1px}
-  .stat-coral{background:var(--coral-soft)}
-  .stat-blue{background:var(--blue-soft)}
-  .stat-lime{background:var(--lime-soft)}
-  .hero-note{margin-top:7px;font-size:9.5px;color:#8a8073;font-weight:600}
+  .stat-hint i{font-style:normal;font-size:11px;line-height:.8}
+  .stat-coral{background:#FFE4EA}
+  .stat-blue{background:#E2ECFF}
+  .stat-lime{background:#F0FFC2}
+  .hero-note{margin-top:8px;font-size:9px;font-weight:700;color:#8a8073}
 
-  /* ---------- marquee ---------- */
   .marquee{
-    margin:14px 0 0;border-top:var(--bd);border-bottom:var(--bd);
-    background:var(--lime);overflow:hidden;
+    margin-top:12px;background:var(--ink);color:var(--cream);
+    border-top:var(--bd);border-bottom:var(--bd);overflow:hidden;
   }
-  .marquee-in{display:flex;gap:0;white-space:nowrap;animation:slide 22s linear infinite;width:max-content}
-  .marquee span{font-size:11px;font-weight:900;padding:5px 12px;letter-spacing:.2px}
-  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){.marquee-in{animation:none}}
+  .marquee-in{
+    display:flex;gap:14px;white-space:nowrap;padding:7px 0;font-size:11.5px;font-weight:900;
+    width:max-content;animation:marq 26s linear infinite;
+  }
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  /* ---------- cards ---------- */
   .card{
     background:var(--paper);border:var(--bd);border-radius:var(--r);
     box-shadow:var(--sh);padding:13px;
@@ -157,21 +154,22 @@
 
   /* ---------- filters ---------- */
   .filters{padding:11px 12px}
+  /* 카테고리 칩: 2줄 그리드 (첫 줄 2개 / 둘째 줄 3개) */
   .chiprow{
-    display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(90deg,#000 92%,rgba(0,0,0,.15));
-            mask-image:linear-gradient(90deg,#000 92%,rgba(0,0,0,.15));
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0;
   }
-  .chiprow::-webkit-scrollbar{display:none}
   .chip{
-    flex:0 0 auto;background:var(--paper);border:var(--bd);border-radius:999px;
-    padding:7px 11px;font-size:12px;font-weight:900;letter-spacing:-.4px;
-    box-shadow:var(--sh-sm);white-space:nowrap;
+    background:var(--paper);border:var(--bd);border-radius:999px;
+    padding:8px 4px;font-size:11.5px;font-weight:900;letter-spacing:-.5px;
+    box-shadow:var(--sh-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-align:center;min-width:0;
     transition:transform .07s, box-shadow .07s;
   }
   .chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
   .chip.on{background:var(--ink);color:var(--cream);box-shadow:var(--sh-sm)}
   .chip.on-lime{background:var(--lime);color:var(--ink)}
+  .chip[data-cat="all"],.chip[data-cat="make"]{grid-column:span 3}
+  .chip[data-cat="play"],.chip[data-cat="study"],.chip[data-cat="work"]{grid-column:span 2}
   .filter-sub{display:flex;gap:7px;margin-top:9px;align-items:center}
   .seg{display:flex;border:var(--bd);border-radius:10px;overflow:hidden;box-shadow:var(--sh-sm);background:var(--paper)}
   .seg button{
@@ -190,6 +188,19 @@
     font-family:inherit;font-size:16px;font-weight:700;padding:7px 0;letter-spacing:-.5px;
   }
   .search input::placeholder{font-size:11.5px;font-weight:700;color:#a89f8f}
+  .filter-foot{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}
+  .chip-heart{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 11px;font-size:11.5px;
+  }
+  .chip-heart .h-n{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:17px;height:17px;padding:0 4px;border-radius:99px;
+    background:var(--coral);color:#fff;border:1.5px solid var(--ink);
+    font-size:9.5px;font-weight:900;line-height:1;
+  }
+  .chip-heart.on{background:var(--coral-soft);box-shadow:1px 1px 0 var(--ink)}
+  .chip-heart.on .h-n{background:var(--ink);color:var(--cream)}
+  .filter-note{font-size:9.5px;font-weight:700;color:#8a8073;margin-left:auto}
   .active-filters{display:none;margin-top:8px}
   .active-filters.show{display:flex;flex-wrap:wrap;gap:5px}
   .chip-dong{background:var(--lime-soft);font-size:11px;padding:5px 9px}
@@ -210,24 +221,28 @@
   #map :focus{outline:none}
   #map .nb:focus-visible{outline:2.5px dashed #111;outline-offset:3px}
   #map .pin:focus-visible{outline:2.5px dashed #111;outline-offset:2px}
-  .nb-label{font-size:9.5px;font-weight:900;letter-spacing:-.5px;pointer-events:none;paint-order:stroke;stroke:#FFFDF6;stroke-width:1.1px;stroke-linejoin:round;fill:#111}
-  .nb-sub{font-size:7.5px;font-weight:800;fill:#8a8073;pointer-events:none}
+  .nb-label{font-size:9px;font-weight:900;letter-spacing:-.6px;pointer-events:none;paint-order:stroke;stroke:#FFFDF6;stroke-width:1.4px;stroke-linejoin:round;fill:#111}
   .nb-count{pointer-events:none}
   .pin{cursor:pointer;transition:opacity .18s}
-  .pin .pin-body{filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
-  .pin.dim{opacity:.16;pointer-events:none}
+  .pin .pin-body{filter:drop-shadow(0 1px 0 rgba(0,0,0,.25));transition:r .12s}
+  .pin.dim{opacity:.13;pointer-events:none}
   .pin.stamped .pin-body{stroke-dasharray:none}
+  .pin.sel .pin-body{stroke-width:3.4}
+  .pin.sel .halo{opacity:1}
+  .halo{opacity:0;transition:opacity .15s}
   .pin.pulse .pin-body{animation:pinPulse .6s ease-out 3}
   @keyframes pinPulse{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
   .pin .pin-emoji{pointer-events:none;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
   .pin .pin-stamp{pointer-events:none}
-  .pin .pin-tag{pointer-events:none}
+  .pin-tip{pointer-events:none}
+  .pin-tip rect{filter:drop-shadow(1.5px 1.5px 0 rgba(17,17,17,.28))}
   .pin.pop .pin-body{animation:pinPop .45s cubic-bezier(.2,1.6,.4,1)}
   @keyframes pinPop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
   .region-tag{pointer-events:none}
   .legend{display:flex;flex-wrap:wrap;gap:8px;padding:9px 4px 2px}
   .legend i{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;font-style:normal;color:#4a4438}
   .legend b{width:9px;height:9px;border:2px solid var(--ink);border-radius:50%;display:inline-block}
+  .map-help{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 4px 0;font-size:9.5px;font-weight:700;color:#8a8073}
 
   /* ---------- fun block ---------- */
   .fun{display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--paper)}
@@ -270,6 +285,7 @@
   }
   .tag-stamp{background:var(--lime)}
   .tag-cat{background:#fff}
+  .tag-heart{background:var(--coral-soft)}
   .spot-line{font-size:11.5px;font-weight:600;color:#5d5648;margin-top:5px;line-height:1.4}
   .heart{
     flex:0 0 auto;background:transparent;border:0;font-size:21px;font-weight:900;line-height:1;padding:0 2px;
@@ -390,6 +406,8 @@
     margin-top:12px;background:transparent;border:2px dashed #b3261e;color:#b3261e;
     border-radius:10px;padding:9px;font-size:11px;font-weight:900;width:100%;
   }
+  .edit-row{margin-top:9px}
+  .edit-row .btn{width:100%;padding:10px;font-size:12px}
 
   /* ---------- modals ---------- */
   .modal{
@@ -463,6 +481,7 @@
     .hero-title{font-size:28px}
     .stat b{font-size:17px}
     .btn-big{font-size:13.5px;padding:12px 8px}
+    .chip{font-size:10.5px;padding:7px 2px}
   }
 </style>
 </head>
@@ -477,7 +496,7 @@
       </div>
       <div class="top-actions">
         <div class="stamp-chip" aria-label="내 도장 개수">
-          <span>👣</span><b id="chipStamp">0</b><span class="slash">/</span><b id="chipTotal">20</b>
+          <span>👣</span><b id="chipStamp">0</b><span class="slash">/</span><b id="chipTotal">28</b>
         </div>
         <button class="btn btn-sm btn-lime" id="openReport">+ 제보</button>
       </div>
@@ -487,7 +506,7 @@
   <section class="hero">
     <div class="hero-eyebrow">마두청소년수련관 기획 프로젝트 · 고양시 일산</div>
     <h1 class="hero-title"><span class="hl">일산</span> 청소년<br>동네지도<span class="spark">✦</span></h1>
-    <p class="hero-sub">공방도, 놀 곳도, 공부방도, 진로도.<br>발로 뛰어 찾은 스팟 <b id="heroSpotWord">20</b>곳을 한 장에 담았어요.</p>
+    <p class="hero-sub">공방도, 놀 곳도, 공부방도, 진로도.<br>발로 뛰어 찾은 스팟 <b id="heroSpotWord">28</b>곳을 한 장에 담았어요.</p>
     <div class="stat-row">
       <button type="button" class="stat stat-coral" data-list="일산서구" data-testid="stat-seogu" aria-label="일산서구 스팟 리스트 보기">
         <span class="stat-k">일산서구</span><b>78</b><span class="stat-u">곳</span>
@@ -498,7 +517,7 @@
         <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
       </button>
       <button type="button" class="stat stat-lime" data-list="all" data-testid="stat-all" aria-label="지도 등록 스팟 리스트 보기">
-        <span class="stat-k">지도 등록</span><b id="statSpots">20</b><span class="stat-u">곳</span>
+        <span class="stat-k">지도 등록</span><b id="statSpots">28</b><span class="stat-u">곳</span>
         <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
       </button>
     </div>
@@ -532,8 +551,14 @@
         </div>
         <label class="search">
           <span aria-hidden="true">🔍</span>
-          <input id="q" type="search" placeholder="스팟·동네 검색" aria-label="스팟 검색" autocomplete="off">
+          <input id="q" type="search" placeholder="스팟·동네·태그 검색" aria-label="스팟 검색" autocomplete="off">
         </label>
+      </div>
+      <div class="filter-foot">
+        <button class="chip chip-heart" id="heartOnly" aria-pressed="false" data-testid="heart-filter">
+          ❤️ 찜만 보기 <span class="h-n" id="heartCount">0</span>
+        </button>
+        <span class="filter-note" id="filterNote">보드게임·공방·원데이도 검색돼요</span>
       </div>
       <div class="active-filters" id="activeFilters"></div>
     </div>
@@ -543,12 +568,16 @@
     <div class="card mapcard">
       <div class="mapcard-head">
         <h2>🗺️ 서구·동구 한눈에</h2>
-        <span class="map-live">등록 <b id="mapLive">20</b>곳</span>
+        <span class="map-live">등록 <b id="mapLive">28</b>곳</span>
       </div>
       <div class="map-wrap">
-    <svg id="map" viewBox="0 0 400 450" role="img" aria-label="일산서구와 일산동구의 청소년 스팟 지도"></svg>
+    <svg id="map" viewBox="0 0 439 468" role="img" aria-label="일산서구와 일산동구의 청소년 스팟 지도"></svg>
       </div>
       <div class="legend" id="legend"></div>
+      <div class="map-help">
+        <span>동네를 누르면 그 동네만, 핀을 누르면 이름표가 떠요</span>
+        <span id="mapSelName"></span>
+      </div>
     </div>
   </section>
 
@@ -558,14 +587,14 @@
         <button class="btn-big btn-lime" id="randomBtn">🎲 오늘 뭐 하지?</button>
         <button class="btn-big btn-blue" id="copyBtn">📋 코스 복사</button>
       </div>
-      <div class="fun-note">뽑기는 지금 필터 안에서만 돌아가요 · 코스는 카톡에 붙여 넣으면 끝</div>
+      <div class="fun-note" id="funNote">뽑기는 지금 필터 안에서만 · 코스는 찜한 곳 우선, 없으면 필터 상위 3곳</div>
     </div>
   </section>
 
   <section class="section">
     <div class="card gauge">
       <div class="gauge-head">
-        <b>내 도장 <span id="gaugeNum">0</span>/<span id="gaugeTot">20</span></b>
+        <b>내 도장 <span id="gaugeNum">0</span>/<span id="gaugeTot">28</span></b>
         <span id="gaugePct">0%</span>
       </div>
       <div class="bar"><i id="barFill"></i></div>
@@ -575,14 +604,14 @@
 
   <section class="section">
     <div class="section-head">
-      <h2>동네 스팟 <span id="listCount">20</span></h2>
+      <h2>동네 스팟 <span id="listCount">28</span></h2>
       <span class="hint">핀 눌러도 열려요</span>
     </div>
     <div class="cards" id="cards"></div>
   </section>
 
   <footer class="foot">
-    <p>스팟 정보는 2026년 11월 29일 기준 공식 홈페이지·고양시 자료로 확인했어요. 운영시간·요금은 바뀔 수 있으니 방문 전에 한 번 더 확인해 주세요.</p>
+    <p>스팟 정보는 2026년 11월 29일 기준 공식 홈페이지·지도·예약 페이지로 확인했어요. 운영시간·요금은 바뀔 수 있으니 방문 전에 한 번 더 확인해 주세요.</p>
     <p style="margin-top:6px">도장·찜·제보는 이 기기 브라우저에만 저장돼요.</p>
     <div class="foot-actions">
       <button class="btn btn-sm" id="resetBtn">내 기록 지우기</button>
@@ -607,10 +636,10 @@
 <div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-label="스팟 제보">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>+ 우리 동네 스팟 제보</h3>
+      <h3 id="reportTitle">+ 우리 동네 스팟 제보</h3>
       <button class="x" id="closeReport" aria-label="닫기">✕</button>
     </div>
-    <p class="modal-sub">아는 곳을 알려주면 지도에 바로 핀이 꽂혀요.</p>
+    <p class="modal-sub" id="reportSub">아는 곳을 알려주면 지도에 바로 핀이 꽂혀요.</p>
     <form id="reportForm" novalidate>
       <div class="field">
         <label for="rName">스팟 이름 *</label>
@@ -643,7 +672,7 @@
         <textarea id="rLine" maxlength="70" placeholder="예: 2층에 만화책 3000권, 콜라 무료"></textarea>
       </div>
       <p class="form-err" id="formErr">스팟 이름을 적어 주세요!</p>
-      <button type="submit" class="btn btn-lime submit">지도에 핀 꽂기 👣</button>
+      <button type="submit" class="btn btn-lime submit" id="reportSubmit">지도에 핀 꽂기 👣</button>
     </form>
   </div>
 </div>
@@ -680,162 +709,245 @@
 
   const AREAS = {
     '일산서구': ['구산동','가좌동','법곶동','덕이동','대화동','주엽동','탄현동','일산동'],
-    '일산동구': ['정발산동','마두동','장항동','백석동','풍동','중산동','식사동','설문동','성석동','지영동','문봉동','사리현동']
+    '일산동구': ['정발산동','마두동','장항동','백석동','풍동','중산동','식사동','산황동','설문동','성석동','지영동','문봉동','사리현동']
   };
 
-  // 동네 모양 (스타일화한 구획). 좌표는 viewBox 400x444 기준
+  // 동네 모양: 실제 동 경계(위경도)를 기준으로 만든 보로노이 구획을 손질한 스타일화 도형.
+  // viewBox 439x468. 북쪽(위)=설문·지영, 남쪽(아래)=장항·백석·산황, 서쪽(왼쪽)=구산·법곶.
   const NB = {
-    '구산동':  { area:'일산서구', p:[[8,138],[40,128],[74,142],[78,192],[60,238],[20,242],[6,188]], label:[44,156] },
-    '가좌동':  { area:'일산서구', p:[[20,66],[58,58],[74,82],[70,112],[44,120],[20,106]], label:[44,74] },
-    '덕이동':  { area:'일산서구', p:[[66,10],[110,4],[142,20],[140,48],[112,60],[76,56],[60,30]], label:[98,16] },
-    '법곶동':  { area:'일산서구', p:[[12,252],[52,244],[90,258],[96,302],[74,336],[34,332],[10,298]], label:[50,264] },
-    '탄현동':  { area:'일산서구', p:[[104,246],[140,238],[164,258],[160,300],[136,322],[106,314],[98,278]], label:[128,252] },
-    '일산동':  { area:'일산서구', p:[[88,150],[120,142],[146,158],[144,190],[122,212],[94,206],[84,178]], label:[114,152] },
-    '대화동':  { area:'일산서구', p:[[150,10],[196,4],[220,26],[218,78],[196,116],[160,112],[148,74]], label:[183,18] },
-    '주엽동':  { area:'일산서구', p:[[154,126],[190,118],[210,140],[208,196],[186,232],[158,226],[150,184]], label:[180,132] },
-    '장항동':  { area:'일산동구', p:[[230,26],[276,20],[300,42],[298,88],[272,112],[240,108],[226,74]], label:[262,34] },
-    '정발산동':{ area:'일산동구', p:[[220,124],[258,118],[276,140],[272,176],[246,192],[220,186],[212,154]], label:[242,130] },
-    '마두동':  { area:'일산동구', p:[[282,116],[318,110],[340,132],[336,172],[310,188],[284,180],[278,146]], label:[309,124] },
-    '백석동':  { area:'일산동구', p:[[306,24],[342,18],[366,38],[362,74],[336,92],[310,86],[302,54]], label:[334,32] },
-    '풍동':    { area:'일산동구', p:[[352,102],[384,96],[394,122],[390,158],[364,172],[346,150],[344,124]], label:[368,108] },
-    '중산동':  { area:'일산동구', p:[[232,200],[272,192],[300,212],[296,248],[266,264],[236,256],[228,226]], label:[264,208] },
-    '식사동':  { area:'일산동구', p:[[312,196],[352,190],[376,210],[372,248],[342,264],[314,254],[308,222]], label:[342,204] },
-    '설문동':  { area:'일산동구', p:[[240,274],[278,266],[302,286],[298,318],[270,332],[242,324],[234,298]], label:[268,282] },
-    '성석동':  { area:'일산동구', p:[[310,272],[348,266],[370,286],[366,318],[338,334],[312,324],[306,296]], label:[338,280] },
-    '지영동':  { area:'일산동구', p:[[330,340],[368,334],[390,354],[386,386],[356,398],[332,388],[326,362]], label:[358,348] },
-    '문봉동':  { area:'일산동구', p:[[236,342],[272,336],[292,354],[288,380],[260,392],[238,382]], label:[264,350] },
-    '사리현동':{ area:'일산동구', p:[[300,404],[338,398],[358,416],[352,436],[316,438],[298,424]], label:[328,412] }
+    '구산동':   { area:'일산서구', p:[[66,217],[81,280],[66,291],[17,279],[10,225]], label:[54,235] },
+    '가좌동':   { area:'일산서구', p:[[83,280],[69,216],[69,212],[94,181],[114,177],[172,223],[174,238],[94,282]], label:[111,193] },
+    '덕이동':   { area:'일산서구', p:[[185,149],[197,178],[173,221],[116,176],[141,148]], label:[172,158] },
+    '법곶동':   { area:'일산서구', p:[[68,294],[83,283],[94,286],[154,349],[162,366],[145,400],[116,410],[96,408],[56,384],[46,341]], label:[89,303] },
+    '대화동':   { area:'일산서구', p:[[156,347],[95,284],[175,240],[201,258]], label:[176,252] },
+    '주엽동':   { area:'일산서구', p:[[165,365],[157,348],[202,259],[216,261],[228,333],[211,358]], label:[206,284] },
+    '탄현동':   { area:'일산서구', p:[[249,130],[254,152],[229,179],[200,177],[188,148],[196,135]], label:[233,146] },
+    '일산동':   { area:'일산서구', p:[[216,258],[203,255],[178,238],[175,223],[200,180],[229,182],[267,242]], label:[218,197] },
+    '중산동':   { area:'일산동구', p:[[311,196],[274,240],[269,241],[231,181],[256,153],[308,182]], label:[260,173] },
+    '정발산동': { area:'일산동구', p:[[231,332],[218,261],[267,244],[272,247],[263,323]], label:[252,265] },
+    '장항동':   { area:'일산동구', p:[[148,401],[165,368],[212,362],[245,390],[249,446],[221,456],[177,442]], label:[205,379] },
+    '마두동':   { area:'일산동구', p:[[247,388],[214,360],[232,335],[264,326],[331,346],[306,371]], label:[262,339] },
+    '백석동':   { area:'일산동구', p:[[252,445],[248,390],[307,373],[299,447],[273,454]], label:[298,384] },
+    '산황동':   { area:'일산동구', p:[[301,447],[309,372],[333,347],[360,336],[380,374],[381,406],[365,436],[329,454]], label:[353,356] },
+    '풍동':     { area:'일산동구', p:[[359,334],[332,344],[265,323],[270,244],[274,243],[361,328]], label:[283,273] },
+    '식사동':   { area:'일산동구', p:[[362,327],[275,242],[314,198],[355,211],[391,248],[393,255],[376,311]], label:[336,222] },
+    '성석동':   { area:'일산동구', p:[[310,180],[258,151],[253,129],[255,124],[308,104],[318,107],[329,128]], label:[305,121] },
+    '설문동':   { area:'일산동구', p:[[347,63],[319,104],[309,100],[283,63],[314,12]], label:[315,33] },
+    '지영동':   { area:'일산동구', p:[[393,132],[332,126],[321,105],[350,64],[382,62],[403,86],[406,117]], label:[360,79] },
+    '문봉동':   { area:'일산동구', p:[[356,208],[314,195],[312,181],[331,129],[393,135],[394,146]], label:[342,146] },
+    '사리현동': { area:'일산동구', p:[[393,246],[358,209],[396,147],[428,189]], label:[398,175] }
   };
 
-  const NB_FILL = ['#FFF1B8','#FFD9E2','#D9E6FF','#E4D8FF','#DDF7C8','#FFE2C7','#CFF5EA','#F6E0FF','#E9F0C9','#FFD9C9','#D7EEFF','#F0E3D2'];
+  const NB_FILL_S = ['#FFE9EF','#FFDCE6','#FFE4D8','#F7E4FF','#FFEDD6','#E8F3FF','#FFE9EF','#FFDCE6'];
+  const NB_FILL_D = ['#FFF3CC','#FFE7CE','#EAF6D8','#E3F2FF','#F3E6FF','#FFEDD6','#DFF5E8','#FFE7CE','#F4ECD8','#E8EFFE','#FFF0D8','#F1E7FF','#E7F6E4'];
 
   const BASE = [
-    { id:'madoo', name:'마두청소년수련관', area:'일산동구', dong:'마두동', cat:'play', emoji:'🕹️', pin:[292,158],
+    /* ---------- 일산동구 ---------- */
+    { id:'madoo', name:'마두청소년수련관', area:'일산동구', dong:'마두동', cat:'play', emoji:'🕹️', pin:[245,357],
       line:'5층짜리 청소년 아지트. 보드게임·루프탑·암벽장 다 있음',
       why:'1층 "뒹굴"에는 보드게임이랑 소파, 옥상 "마루"는 노을 보기 좋아요. 클라이밍·방송댄스도 여기서 배우고 스터디룸은 무료예요. 하루 종일 있어도 눈치 안 보이는 게 제일 좋음.',
       tip:'월~토 09:00~21:00 · 일·공휴일 휴관 · 이용 무료',
-      addr:'일산동구 일산로 220 (마두1동, 백마학원가 안)', kw:'마두청소년수련관', tag:'무료' },
+      addr:'일산동구 일산로 220 (마두동)', kw:'마두청소년수련관', tag:'무료',
+      tags:['무료','보드게임','자습','스터디룸','암벽','댄스'] },
 
-    { id:'aram', name:'고양아람누리', area:'일산동구', dong:'마두동', cat:'play', emoji:'🎭', pin:[326,172],
+    { id:'aram', name:'고양아람누리', area:'일산동구', dong:'마두동', cat:'play', emoji:'🎭', pin:[281,355],
       line:'정발산역 1분, 공연·전시·도서관이 한 건물에',
       why:'아람극장·음악당·미술관에 도서관까지 있어서 하루 코스로 완벽해요. 청소년 할인 공연이 자주 열리니 예매 전에 가격표를 꼭 확인해 보세요.',
       tip:'정발산역 3번 출구 도보 1분 · 공연 일정은 artgy.or.kr',
-      addr:'일산동구 중앙로 1286 (마두동)', kw:'고양아람누리' },
+      addr:'일산동구 중앙로 1286 (마두동)', kw:'고양아람누리',
+      tags:['공연','전시','도서관','청소년할인'] },
 
-    { id:'heendol', name:'고양시흰돌종합사회복지관', area:'일산동구', dong:'백석동', cat:'work', emoji:'🌱', pin:[330,64],
+    { id:'blueweed', name:'블루위드포터리', area:'일산동구', dong:'마두동', cat:'make', emoji:'🏺', pin:[311,351],
+      line:'마두동 도자기 공방, 전기물레로 머그·찻잔 만들기',
+      why:'원데이 물레체험은 6만 원·2시간 코스로 머그나 찻잔을 직접 만들어요. 손으로 빚는 핸드빌딩 수업도 있어서 처음이어도 부담이 없어요. 작품은 가마를 거쳐 나중에 찾아요.',
+      tip:'정발산로196번길 16-2 1층(마두동 897-17) · 월요일 휴무 · 물레체험 60,000원(2시간) · 031-924-3399',
+      addr:'일산동구 정발산로196번길 16-2 (마두동)', kw:'블루위드포터리', tag:'유료',
+      tags:['공방','도자기','원데이','물레','체험'] },
+
+    { id:'heendol', name:'고양시흰돌종합사회복지관', area:'일산동구', dong:'백석동', cat:'work', emoji:'🌱', pin:[259,400],
       line:'백석동 봉사·진로 창구, 학교 봉사시간 채우기 좋아요',
       why:'지역 행사 스태프, 학습 도우미 같은 봉사가 꾸준히 열려요. 백석역·마두역 사이에 있어서 학원 가는 길에 들르기 좋아요.',
       tip:'봉사 신청은 1365 자원봉사 포털에서 검색 · 031-905-3400',
-      addr:'일산동구 장백로 61 (백석동)', kw:'고양시흰돌종합사회복지관' },
+      addr:'일산동구 장백로 61 (백석동)', kw:'고양시흰돌종합사회복지관',
+      tags:['봉사','1365','진로','봉사시간'] },
 
-    { id:'lake', name:'일산호수공원', area:'일산동구', dong:'장항동', cat:'play', emoji:'🌊', pin:[248,60],
+    { id:'hwaryu', name:'화류목공방', area:'일산동구', dong:'백석동', cat:'make', emoji:'🪵', pin:[273,428],
+      line:'백석동 목공예 공방, 나무 소품 만드는 작업실',
+      why:'강촌마을 골목에 있는 목공방이에요. 원목을 재단하고 다듬어 생활 소품을 만드는 작업을 해요. 수업·체험은 인원과 재료에 따라 달라서 전화로 먼저 물어보는 게 빨라요.',
+      tip:'강촌로26번길 15-4 (백석동 1414-6) · 체험·수업 문의 010-5151-0209',
+      addr:'일산동구 강촌로26번길 15-4 (백석동)', kw:'화류목공방',
+      tags:['공방','목공','체험','원데이'] },
+
+    { id:'lake', name:'일산호수공원', area:'일산동구', dong:'장항동', cat:'play', emoji:'🌊', pin:[176,397],
       line:'노래하는 분수대·자전거·피크닉, 일산의 기본 놀이터',
       why:'친구랑 자전거 타고, 돗자리 펴고 치킨 먹고, 저녁엔 분수 쇼까지. 돈 안 들고 하루 종일 놀 수 있는 곳 1순위예요.',
       tip:'정발산역 1번 출구 도보 10분 · 입장 무료',
-      addr:'일산동구 호수로 595 (장항동)', kw:'일산호수공원', tag:'무료' },
+      addr:'일산동구 호수로 595 (장항동)', kw:'일산호수공원', tag:'무료',
+      tags:['무료','자전거','피크닉','분수','산책'] },
 
-    { id:'lafesta', name:'라페스타·웨스턴돔 카페거리', area:'일산동구', dong:'장항동', cat:'work', emoji:'☕', pin:[282,88],
+    { id:'lafesta', name:'라페스타·웨스턴돔 카페거리', area:'일산동구', dong:'장항동', cat:'work', emoji:'☕', pin:[192,423],
       line:'카페·베이커리·영화관이 모여 있는 서비스 직업 현장',
       why:'커피 만드는 사람, 빵 굽는 사장님, 영화관 스태프가 실제로 어떻게 일하는지 눈으로 볼 수 있는 동네예요. 서비스·외식 분야가 궁금하면 주말에 한 바퀴 돌아보기 좋아요.',
       tip:'정발산역~주엽역 사이 도보 10분 · 가게별 영업시간 확인',
-      addr:'일산동구 장항동 라페스타·웨스턴돔 일대', kw:'라페스타' },
+      addr:'일산동구 장항동 라페스타·웨스턴돔 일대', kw:'라페스타',
+      tags:['카페','진로','서비스직업','영화관'] },
 
-    { id:'bamdani', name:'밤리단보넷길', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨', pin:[242,164],
+    { id:'bamdani', name:'밤리단보넷길', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨', pin:[245,297],
       line:'정발산동 공방·소품샵·카페 골목, 사진 찍기 좋은 거리',
       why:'도자기·가죽·향수 공방이 골목마다 붙어 있어서 원데이 클래스 찾기 좋아요. 고양시 관광특화거리로 지정된 동네라 주말엔 사람이 많으니 오전에 가면 한산해요.',
       tip:'정발산동 1299 일대(밤가시마을) · 공방 클래스는 인스타 DM 예약이 많음',
-      addr:'일산동구 정발산동 1299', kw:'밤리단길' },
+      addr:'일산동구 정발산동 1299', kw:'밤리단길',
+      tags:['공방','원데이','소품샵','사진','가죽','향수'] },
 
-    { id:'poong', name:'풍동도서관', area:'일산동구', dong:'풍동', cat:'study', emoji:'📕', pin:[368,146],
+    { id:'sinaetmul', name:'시냇물공방', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🫖', pin:[235,325],
+      line:'정발산동 도자기 공방, 물레+핸드빌딩 원데이 클래스',
+      why:'한 번에 물레와 핸드빌딩을 둘 다 해보고 컵·접시 두 개를 만드는 원데이 수업이 있어요. 작품은 가마를 거쳐 한 달쯤 뒤에 찾아요. 공방 앞에 주차 두 대 정도 가능해요.',
+      tip:'무궁화로141번길 46 1층 · 화요일 휴무 · 10:00~18:00(토요일 17:00까지) · 원데이 50,000원 · 0507-1371-5351',
+      addr:'일산동구 무궁화로141번길 46 1층 (정발산동 1164-12)', kw:'시냇물공방', tag:'유료',
+      tags:['공방','도자기','원데이','물레','체험'] },
+
+    { id:'poong', name:'풍동도서관', area:'일산동구', dong:'풍동', cat:'study', emoji:'📕', pin:[289,305],
       line:'풍동 숲속마을의 이른 아침부터 열리는 도서관',
       why:'평일 7시에 문을 열어서 등교 전이나 방과 후 짧게 들르기 좋아요. 숲속마을 안이라 주변이 조용해서 집중이 잘 돼요.',
       tip:'평일 07:00~23:00 · 월·일 휴관 · 031-8075-9148',
-      addr:'일산동구 숲속마을로 108 (풍동)', kw:'고양시립 풍동도서관' },
+      addr:'일산동구 숲속마을로 108 (풍동)', kw:'고양시립 풍동도서관',
+      tags:['도서관','자습','독서','시험기간'] },
 
-    { id:'sisa', name:'식사동 구제거리', area:'일산동구', dong:'식사동', cat:'play', emoji:'👕', pin:[342,236],
+    { id:'soyegong', name:'소예공 도자기공방', area:'일산동구', dong:'풍동', cat:'make', emoji:'🍵', pin:[317,317],
+      line:'풍동 숲속마을 도자기 공방, 정규수업·원데이 둘 다',
+      why:'핸드빌딩과 전기물레 정규수업, 하루짜리 원데이 수업을 같이 열어요. 숲속마을 안이라 조용하고 차로 찾아가기 편해요.',
+      tip:'숲속마을1로48번길 50 · 화~토 10:00~18:30(일·월 휴무) · 070-7797-4284',
+      addr:'일산동구 숲속마을1로48번길 50 (풍동)', kw:'소예공 도자기공방', tag:'유료',
+      tags:['공방','도자기','원데이','물레','체험'] },
+
+    { id:'sisa', name:'식사동 구제거리', area:'일산동구', dong:'식사동', cat:'play', emoji:'👕', pin:[307,242],
       line:'한 장에 몇 천 원, 보물찾기하듯 옷 고르는 구제 상가',
       why:'국내 최대 구제의류 거리라 창고형 매장이 수십 개예요. 친구들이랑 서로 옷 골라주면서 놀기 좋고 3만 원이면 한 계절 옷이 나와요. 교환·환불이 안 되니 꼭 입어보고 사기!',
       tip:'대부분 정찰제 · 매장별 주차 가능 · 환불 불가 매장 많음',
-      addr:'일산동구 식사동 구제거리 일대', kw:'식사동 구제거리' },
+      addr:'일산동구 식사동 구제거리 일대', kw:'식사동 구제거리',
+      tags:['구제','쇼핑','보물찾기','옷'] },
 
-    { id:'gobong', name:'고봉산 둘레길', area:'일산동구', dong:'성석동', cat:'play', emoji:'⛰️', pin:[338,312],
+    { id:'mwomandeul', name:'뭐만들까공방', area:'일산동구', dong:'산황동', cat:'make', emoji:'🧶', pin:[327,420],
+      line:'산황동 골목의 공예 공방, 체험은 전화로 예약',
+      why:'고일로252번길 조용한 골목에 있는 공방이에요. 만들기 수업은 인원과 재료에 따라 달라서 전화로 먼저 물어보는 게 빨라요. 버스로 백석동에서 금방 와요.',
+      tip:'고일로252번길 102 (산황동 766-5) · 수업·체험 문의 031-908-8646',
+      addr:'일산동구 고일로252번길 102 (산황동)', kw:'뭐만들까공방',
+      tags:['공방','공예','체험','원데이'] },
+
+    { id:'gobong', name:'고봉산 둘레길', area:'일산동구', dong:'성석동', cat:'play', emoji:'⛰️', pin:[298,147],
       line:'성석동·설문동을 감싸는 동네 뒷산, 왕복 1시간 코스',
       why:'정상에서 일산 아파트 숲이 한눈에 보여서 사진 맛집이에요. 운동화만 있으면 오를 수 있는 난이도라 친구랑 수다 떨며 걷기 좋아요.',
       tip:'성석동·설문동 일대 등산로 · 왕복 1~1.5시간 · 무료',
-      addr:'일산동구 성석동 일대', kw:'고봉산 등산로', tag:'무료' },
+      addr:'일산동구 성석동 일대', kw:'고봉산 등산로', tag:'무료',
+      tags:['무료','등산','산책','사진'] },
 
-    { id:'modang', name:'모당공원작은도서관', area:'일산동구', dong:'중산동', cat:'study', emoji:'🌳', pin:[264,240],
+    { id:'modang', name:'모당공원작은도서관', area:'일산동구', dong:'중산동', cat:'study', emoji:'🌳', pin:[273,207],
       line:'중산동 공원 안 작은도서관, 숙제하러 딱 좋은 곳',
       why:'공원 한가운데라 창밖이 초록색이에요. 규모는 작지만 자리 잡고 숙제하기 좋고, 끝나고 공원에서 놀 수 있어요.',
       tip:'평일·토 09:00~18:00 · 월·일 휴관',
-      addr:'일산동구 중산로 73-2 (중산동)', kw:'모당공원작은도서관' },
+      addr:'일산동구 중산로 73-2 (중산동)', kw:'모당공원작은도서관',
+      tags:['도서관','자습','공원','숙제'] },
 
-    { id:'sg-center', name:'일산서구청소년수련관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🧑‍💼', pin:[98,176],
+    { id:'yongwoo', name:'용우공방', area:'일산동구', dong:'설문동', cat:'make', emoji:'🪑', pin:[314,67],
+      line:'설문동 안쪽 한적한 공방, 방문 전 전화 확인',
+      why:'설문동 끝자락에 있는 공방이에요. 수업·체험 여부와 시간은 그때그때 달라서 방문 전에 전화로 확인하는 게 좋아요. 고봉산 들머리라 산책 겸 들르기 좋아요.',
+      tip:'설문동 356 · 수업·체험 문의 031-946-2441',
+      addr:'일산동구 설문동 356', kw:'용우공방',
+      tags:['공방','체험','고봉산'] },
+
+    /* ---------- 일산서구 ---------- */
+    { id:'sg-center', name:'일산서구청소년수련관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🧑‍💼', pin:[201,225],
       line:'현장직업체험·진로진학상담·창업동아리까지 한 번에',
       why:'진짜 직업을 미리 경험해 보고 싶을 때 가는 곳. 대학생 멘토단 상담이 무료라 진학 고민 들고 가기 좋아요. 청소년 창업·스타트업 프로그램도 여기서 열려요.',
       tip:'진로진학상담은 전화 예약(031-995-4180) · 프로그램은 홈페이지 공지',
-      addr:'일산서구 일산로 586 (일산동)', kw:'일산서구청소년수련관' },
+      addr:'일산서구 일산로 586 (일산동)', kw:'일산서구청소년수련관',
+      tags:['진로','직업체험','진학상담','창업','무료상담'] },
 
-    { id:'ilsan-welfare', name:'고양시일산종합사회복지관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🤝', pin:[130,200],
+    { id:'ilsan-welfare', name:'고양시일산종합사회복지관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🤝', pin:[231,227],
       line:'봉사·실습 경험 쌓기 좋은 동네 복지관',
       why:'청소년 자원봉사로 시작해서 진로 실습까지 이어가기 좋아요. 학교 제출용 봉사 확인서도 챙길 수 있고 일산역에서 걸어서 5분이라 접근성이 좋아요.',
       tip:'일산역 2번 출구 도보 5분 · 봉사 문의 031-975-3322',
-      addr:'일산서구 고양대로 654 (일산동)', kw:'고양시일산종합사회복지관' },
+      addr:'일산서구 고양대로 654 (일산동)', kw:'고양시일산종합사회복지관',
+      tags:['봉사','1365','진로','봉사시간'] },
 
-    { id:'songpo', name:'송포청소년문화의집', area:'일산서구', dong:'대화동', cat:'make', emoji:'🛠️', pin:[162,48],
+    { id:'artspace', name:'일산문화예술창작소', area:'일산서구', dong:'일산동', cat:'make', emoji:'🏛️', pin:[259,239],
+      line:'옛 농협 창고를 고친 시립 창작공간, 도자기·공예 수업',
+      why:'1971년 지은 일산농협 양곡창고를 고양시가 사들여 2024년에 문화공간으로 고쳤어요. 전시장·공유주방·지하 다목적실이 있어서 청소년 동아리 행사나 전시도 열 수 있고, 도자기 같은 원데이 프로그램은 고양시 통합예약에서 무료로 접수해요(정원 20명 안팎).',
+      tip:'일산동 655-209(일중로15번길 43) · 프로그램은 고양시 통합예약(goyang.go.kr)에서 접수 · 무료',
+      addr:'일산서구 일중로15번길 43 (일산동 655-209)', kw:'일산문화예술창작소', tag:'무료',
+      tags:['무료','공방','도자기','원데이','공예','시립'] },
+
+    { id:'songpo', name:'송포청소년문화의집', area:'일산서구', dong:'대화동', cat:'make', emoji:'🛠️', pin:[115,288],
       line:'3D프린터·레고코딩·스마트팜 있는 진짜 만들기 놀이터',
       why:'메이커존에 장비가 다 있어서 손으로 뭔가 만들고 싶은 날 최고예요. 3D 프로그램, 스마트팜, 환경 프로그램까지 취향대로 골라 들을 수 있어요.',
       tip:'프로그램 접수는 홈페이지 공지 확인 · 031-995-4240',
-      addr:'일산서구 대화1로 77 (대화동)', kw:'송포청소년문화의집' },
+      addr:'일산서구 대화1로 77 (대화동)', kw:'송포청소년문화의집',
+      tags:['메이커','3D프린터','코딩','스마트팜','무료'] },
 
-    { id:'aqua', name:'한화 아쿠아플라넷 일산', area:'일산서구', dong:'대화동', cat:'play', emoji:'🐠', pin:[198,52],
+    { id:'aqua', name:'한화 아쿠아플라넷 일산', area:'일산서구', dong:'대화동', cat:'play', emoji:'🐠', pin:[143,300],
       line:'대화동 실내 아쿠아리움, 비 오는 날 플랜 B로 딱',
       why:'더 아쿠아·더 정글·더 스카이팜까지 세 구역이라 2시간은 금방 가요. 실내라 여름·겨울·비 오는 날에도 무조건 성공하는 코스예요.',
       tip:'정상가 35,000원 · 13세 이하 10% 할인 · 주차 3시간 무료',
-      addr:'일산서구 한류월드로 282 (대화동)', kw:'아쿠아플라넷 일산', tag:'유료' },
+      addr:'일산서구 한류월드로 282 (대화동)', kw:'아쿠아플라넷 일산', tag:'유료',
+      tags:['아쿠아리움','실내','비오는날','데이트'] },
 
-    { id:'onemount', name:'원마운트', area:'일산서구', dong:'대화동', cat:'play', emoji:'⛷️', pin:[166,92],
+    { id:'onemount', name:'원마운트', area:'일산서구', dong:'대화동', cat:'play', emoji:'⛷️', pin:[155,328],
       line:'365일 눈·물 테마파크에 쇼핑몰까지 붙은 복합공간',
       why:'스노우파크는 사계절 눈썰매, 워터파크는 여름 필수 코스예요. 놀고 나서 쇼핑몰에서 밥 먹고 영화까지 한 동선으로 끝낼 수 있어요.',
       tip:'주엽역 2번 출구 직진 도보 15분 · 1566-2232',
-      addr:'일산서구 한류월드로 300 (대화동)', kw:'원마운트', tag:'유료' },
+      addr:'일산서구 한류월드로 300 (대화동)', kw:'원마운트', tag:'유료',
+      tags:['스노우파크','워터파크','실내','쇼핑몰'] },
 
-    { id:'kintex', name:'킨텍스', area:'일산서구', dong:'대화동', cat:'make', emoji:'🎪', pin:[200,96],
+    { id:'kintex', name:'킨텍스', area:'일산서구', dong:'대화동', cat:'make', emoji:'🎪', pin:[173,268],
       line:'전시회·박람회·체험 부스가 매주 바뀌는 대형 전시장',
       why:'주말마다 열리는 전시가 달라서 갈 때마다 새로워요. 진로·취업 박람회부터 웹툰·게임·반려동물 전시까지 청소년 취향 행사가 자주 열려요.',
       tip:'행사 일정은 킨텍스 홈페이지 캘린더 확인 · 행사별 입장료 다름',
-      addr:'일산서구 킨텍스로 217-59 (대화동)', kw:'킨텍스' },
+      addr:'일산서구 킨텍스로 217-59 (대화동)', kw:'킨텍스',
+      tags:['전시','박람회','체험부스','진로박람회'] },
 
-    { id:'tanhyeon', name:'탄현청소년문화의집', area:'일산서구', dong:'탄현동', cat:'make', emoji:'🤖', pin:[128,288],
+    { id:'tanhyeon', name:'탄현청소년문화의집', area:'일산서구', dong:'탄현동', cat:'make', emoji:'🤖', pin:[222,162],
       line:'생성형 AI·디지털 교육에 버스킹까지 하는 문화의집',
       why:'요즘 뜨는 AI 툴을 직접 써보는 수업이 열려요. 자율동아리랑 별빛청소년 버스킹도 있어서 만들고 싶은 것도, 보여주고 싶은 것도 여기서 시작해요.',
       tip:'디지털 교육 일정은 홈페이지 공지 · 031-995-4220',
-      addr:'일산서구 일현로 97-11 (탄현동)', kw:'탄현청소년문화의집' },
+      addr:'일산서구 일현로 97-11 (탄현동)', kw:'탄현청소년문화의집',
+      tags:['AI','코딩','버스킹','동아리','무료'] },
 
-    { id:'deogi', name:'덕이도서관', area:'일산서구', dong:'덕이동', cat:'study', emoji:'📖', pin:[106,44],
+    { id:'deogi', name:'덕이도서관', area:'일산서구', dong:'덕이동', cat:'study', emoji:'📖', pin:[139,174],
       line:'아침 7시부터 밤 11시까지 열려 있는 공부 베이스캠프',
       why:'열람석 168석에 장서 8만 권대예요. 학교 끝나고 늦게까지 앉아 있기 좋고, 하이파크시티라 조용해서 집중이 잘 돼요.',
       tip:'평일 07:00~23:00 · 월·일 휴관 · 031-8075-9320',
-      addr:'일산서구 하이파크로 128 (덕이동)', kw:'고양시립 덕이도서관' },
+      addr:'일산서구 하이파크로 128 (덕이동)', kw:'고양시립 덕이도서관',
+      tags:['도서관','자습','독서','시험기간'] },
 
-    { id:'gajwa', name:'가좌도서관', area:'일산서구', dong:'가좌동', cat:'study', emoji:'📚', pin:[44,104],
+    { id:'aria', name:'아리아공방', area:'일산서구', dong:'덕이동', cat:'make', emoji:'🪵', pin:[167,188],
+      line:'덕이동 목공예 공방, 원목 소품 만드는 작업실',
+      why:'하이파크시티 근처 목공방이에요. 원목을 다듬어 생활 소품을 만드는 작업을 해요. 수업·체험은 전화로 문의하면 되고, 평일 낮에 주로 열어요.',
+      tip:'신덕로2번길 34-9 (덕이동 792-1 1층) · 평일 09:00~18:00 · 010-9119-4666',
+      addr:'일산서구 신덕로2번길 34-9 (덕이동)', kw:'아리아공방',
+      tags:['공방','목공','체험','원데이'] },
+
+    { id:'gajwa', name:'가좌도서관', area:'일산서구', dong:'가좌동', cat:'study', emoji:'📚', pin:[94,219],
       line:'가좌동 골목의 조용한 동네 도서관',
       why:'집 근처에서 조용히 숙제하기 좋은 규모예요. 주말엔 좌석이 금방 차니까 오전에 가는 게 이득이에요.',
       tip:'금요일 휴관 · 031-8075-9380',
-      addr:'일산서구 가좌3로 16 (가좌동)', kw:'고양시립 가좌도서관' },
+      addr:'일산서구 가좌3로 16 (가좌동)', kw:'고양시립 가좌도서관',
+      tags:['도서관','자습','독서'] },
 
-    { id:'juyeop-lib', name:'주엽어린이도서관', area:'일산서구', dong:'주엽동', cat:'study', emoji:'🧸', pin:[180,180],
+    { id:'juyeop-lib', name:'주엽어린이도서관', area:'일산서구', dong:'주엽동', cat:'study', emoji:'🧸', pin:[187,340],
       line:'주엽동 3층 도서관, 시험 기간 임시 공부방으로 딱',
       why:'책 10만 권 규모라 자료 찾기 편하고 주엽역 근처라 학원 끝나고 들르기 좋아요. 조용한 열람실이 잘 되어 있어요.',
       tip:'금요일 휴관 · 031-8075-9168',
-      addr:'일산서구 주엽로 104 (주엽동)', kw:'고양시립 주엽어린이도서관' }
+      addr:'일산서구 주엽로 104 (주엽동)', kw:'고양시립 주엽어린이도서관',
+      tags:['도서관','자습','독서','시험기간'] }
   ];
 
   /* ================= 상태 ================= */
   const KEY = 'bom.ilsanYouthMap.v1';
-  const state = { cat:'all', area:'all', dong:null, q:'' };
+  const state = { cat:'all', area:'all', dong:null, q:'', heartOnly:false };
   let S = load();
   let lastDrawn = null;
+  let selectedPin = null;
+  let editingId = null;
 
   function load(){
     try{
@@ -896,26 +1008,38 @@
     defs.appendChild(dots); svg.appendChild(defs);
 
     const bg = document.createElementNS(NS, 'rect');
-    bg.setAttribute('width', '400'); bg.setAttribute('height', '450');
+    bg.setAttribute('width', '439'); bg.setAttribute('height', '468');
     bg.setAttribute('fill', 'url(#dotgrid)');
     svg.appendChild(bg);
 
-    // 구 배경 워시
-    const washes = [
-      { x:2, y:2, w:214, h:394, fill:'#FFEFF5' },
-      { x:220, y:2, w:178, h:446, fill:'#EEF5FF' }
-    ];
-    washes.forEach(function(w){
-      const r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', w.x); r.setAttribute('y', w.y);
-      r.setAttribute('width', w.w); r.setAttribute('height', w.h);
-      r.setAttribute('rx', '16'); r.setAttribute('fill', w.fill);
-      r.setAttribute('stroke', '#111'); r.setAttribute('stroke-width', '1.6');
-      r.setAttribute('stroke-dasharray', '5 5'); r.setAttribute('opacity', '.9');
-      svg.appendChild(r);
+    // 동네 모양 — 일산서구는 보라 테두리, 일산동구는 주황 테두리 (현장 지도 색 구분)
+    const shapes = document.createElementNS(NS, 'g');
+    shapes.setAttribute('id', 'shapes');
+    let si = 0, di = 0;
+    Object.keys(NB).forEach(function(dong){
+      const nb = NB[dong];
+      const west = nb.area === '일산서구';
+      const fill = west ? NB_FILL_S[si++ % NB_FILL_S.length] : NB_FILL_D[di++ % NB_FILL_D.length];
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', roundedPath(nb.p, 6));
+      p.setAttribute('fill', fill);
+      p.setAttribute('stroke', west ? '#7C3AED' : '#E4572E');
+      p.setAttribute('stroke-width', '2.2');
+      p.setAttribute('stroke-linejoin', 'round');
+      p.setAttribute('class', 'nb');
+      p.setAttribute('data-dong', dong);
+      p.setAttribute('role', 'button');
+      p.setAttribute('tabindex', '0');
+      p.setAttribute('aria-label', dong + ' 스팟 보기');
+      shapes.appendChild(p);
     });
+    svg.appendChild(shapes);
 
-    // 구 스티커 태그
+    const labels = document.createElementNS(NS, 'g');
+    labels.setAttribute('id', 'nbLabels');
+    svg.appendChild(labels);
+
+    // 구 스티커
     function regionTag(x, y, text, rot, fill){
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'region-tag');
@@ -933,39 +1057,13 @@
       t.setAttribute('fill', '#111'); t.textContent = text;
       g.appendChild(rect); g.appendChild(t); svg.appendChild(g);
     }
-    // 동네 모양
-    const shapes = document.createElementNS(NS, 'g');
-    shapes.setAttribute('id', 'shapes');
-    Object.keys(NB).forEach(function(dong, i){
-      const nb = NB[dong];
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', roundedPath(nb.p, 6));
-      p.setAttribute('fill', NB_FILL[i % NB_FILL.length]);
-      p.setAttribute('stroke', '#111');
-      p.setAttribute('stroke-width', '2.2');
-      p.setAttribute('stroke-linejoin', 'round');
-      p.setAttribute('class', 'nb');
-      p.setAttribute('data-dong', dong);
-      p.setAttribute('role', 'button');
-      p.setAttribute('tabindex', '0');
-      p.setAttribute('aria-label', dong + ' 스팟 보기');
-      shapes.appendChild(p);
-    });
-    svg.appendChild(shapes);
+    regionTag(56, 137, '일산서구', -5, '#FF9FB4');
+    regionTag(238, 79, '일산동구', -3, '#9CC2FF');
 
-    // 이름 + 개수
-    const labels = document.createElementNS(NS, 'g');
-    labels.setAttribute('id', 'nbLabels');
-    svg.appendChild(labels);
-
-    // 구 스티커 (도형 위에 붙이기)
-    regionTag(56, 372, '일산서구', -5, '#FF9FB4');
-    regionTag(256, 13, '일산동구', -3, '#9CC2FF');
-
-    // 작은 나침판
+    // 나침반
     const comp = document.createElementNS(NS, 'g');
-    comp.setAttribute('transform', 'translate(22,36)');
-    comp.setAttribute('opacity', '.55');
+    comp.setAttribute('transform', 'translate(24,32)');
+    comp.setAttribute('opacity', '.5');
     const cc1 = document.createElementNS(NS, 'path');
     cc1.setAttribute('d', 'M0,-13 L5,4 L0,0 L-5,4 Z');
     cc1.setAttribute('fill', '#111');
@@ -975,10 +1073,13 @@
     cc2.textContent = 'N';
     comp.appendChild(cc1); comp.appendChild(cc2); svg.appendChild(comp);
 
-    // 핀
     const pins = document.createElementNS(NS, 'g');
     pins.setAttribute('id', 'pins');
     svg.appendChild(pins);
+
+    const tipLayer = document.createElementNS(NS, 'g');
+    tipLayer.setAttribute('id', 'pinTip');
+    svg.appendChild(tipLayer);
   }
 
   function renderNbLabels(){
@@ -999,13 +1100,13 @@
       if(c > 0){
         const cg = document.createElementNS(NS, 'g');
         cg.setAttribute('class', 'nb-count');
-        cg.setAttribute('transform', 'translate(' + (lp[0] + dong.length * 5.6 + 6) + ',' + (lp[1] - 3) + ')');
+        cg.setAttribute('transform', 'translate(' + (lp[0] + dong.length * 4.9 + 6.5) + ',' + (lp[1] - 3.5) + ')');
         const cc = document.createElementNS(NS, 'circle');
-        cc.setAttribute('r', '6.5'); cc.setAttribute('fill', '#C8FF00');
-        cc.setAttribute('stroke', '#111'); cc.setAttribute('stroke-width', '1.6');
+        cc.setAttribute('r', '5.6'); cc.setAttribute('fill', '#C8FF00');
+        cc.setAttribute('stroke', '#111'); cc.setAttribute('stroke-width', '1.4');
         const ct = document.createElementNS(NS, 'text');
-        ct.setAttribute('y', '2.8'); ct.setAttribute('text-anchor', 'middle');
-        ct.setAttribute('font-size', '7.5'); ct.setAttribute('font-weight', '900');
+        ct.setAttribute('y', '2.5'); ct.setAttribute('text-anchor', 'middle');
+        ct.setAttribute('font-size', '7'); ct.setAttribute('font-weight', '900');
         ct.setAttribute('fill', '#111');
         ct.textContent = c;
         cg.appendChild(cc); cg.appendChild(ct); g.appendChild(cg);
@@ -1016,61 +1117,117 @@
   function renderPins(){
     const g = $('#pins');
     while(g.firstChild) g.removeChild(g.firstChild);
+    const tipLayer = $('#pinTip');
+    while(tipLayer.firstChild) tipLayer.removeChild(tipLayer.firstChild);
     const NS = 'http://www.w3.org/2000/svg';
-    allSpots().forEach(function(sp){
+    const spots = allSpots().slice().sort(function(a, b){
+      return (a.id === selectedPin ? 1 : 0) - (b.id === selectedPin ? 1 : 0);
+    });
+    spots.forEach(function(sp){
       const on = matches(sp), stamped = S.stamps.indexOf(sp.id) >= 0;
       const color = CATS[sp.cat] ? CATS[sp.cat].color : '#FFF';
+      const sel = selectedPin === sp.id;
       const pg = document.createElementNS(NS, 'g');
-      pg.setAttribute('class', 'pin' + (on ? '' : ' dim') + (stamped ? ' stamped' : ''));
+      pg.setAttribute('class', 'pin' + (on ? '' : ' dim') + (stamped ? ' stamped' : '') + (sel ? ' sel' : ''));
       pg.setAttribute('transform', 'translate(' + sp.pin[0] + ',' + sp.pin[1] + ')');
       pg.setAttribute('data-id', sp.id);
       pg.setAttribute('role', 'button');
       pg.setAttribute('tabindex', on ? '0' : '-1');
       pg.setAttribute('aria-label', sp.name + ' 상세 보기');
 
+      const title = document.createElementNS(NS, 'title');
+      title.textContent = sp.name + ' · ' + sp.dong;
+      pg.appendChild(title);
+
+      const halo = document.createElementNS(NS, 'circle');
+      halo.setAttribute('r', '15.5'); halo.setAttribute('fill', 'none');
+      halo.setAttribute('stroke', '#111'); halo.setAttribute('stroke-width', '1.6');
+      halo.setAttribute('stroke-dasharray', '3 2.5'); halo.setAttribute('class', 'halo');
+      pg.appendChild(halo);
+
       const hit = document.createElementNS(NS, 'circle');
-      hit.setAttribute('r', '19'); hit.setAttribute('fill', 'transparent');
+      hit.setAttribute('r', '17'); hit.setAttribute('fill', 'transparent');
       pg.appendChild(hit);
 
       const body = document.createElementNS(NS, 'circle');
-      body.setAttribute('r', '13'); body.setAttribute('fill', color);
-      body.setAttribute('stroke', '#111'); body.setAttribute('stroke-width', '2.5');
+      body.setAttribute('r', '10.5'); body.setAttribute('fill', color);
+      body.setAttribute('stroke', '#111'); body.setAttribute('stroke-width', '2.2');
       body.setAttribute('class', 'pin-body');
       pg.appendChild(body);
 
+      const disc = document.createElementNS(NS, 'circle');
+      disc.setAttribute('r', '7.6'); disc.setAttribute('fill', '#FFFDF6');
+      disc.setAttribute('class', 'pin-disc');
+      pg.appendChild(disc);
+
       const em = document.createElementNS(NS, 'text');
-      em.setAttribute('text-anchor', 'middle'); em.setAttribute('y', '4.8');
-      em.setAttribute('font-size', '13'); em.setAttribute('class', 'pin-emoji');
+      em.setAttribute('text-anchor', 'middle'); em.setAttribute('y', '3.2');
+      em.setAttribute('font-size', '8.8'); em.setAttribute('class', 'pin-emoji');
       em.textContent = sp.emoji || '📍';
       pg.appendChild(em);
 
       if(stamped){
         const sc = document.createElementNS(NS, 'circle');
-        sc.setAttribute('cx', '10'); sc.setAttribute('cy', '-10'); sc.setAttribute('r', '6');
+        sc.setAttribute('cx', '8'); sc.setAttribute('cy', '-8'); sc.setAttribute('r', '5.2');
         sc.setAttribute('fill', '#C8FF00'); sc.setAttribute('stroke', '#111');
-        sc.setAttribute('stroke-width', '2'); sc.setAttribute('class', 'pin-stamp');
+        sc.setAttribute('stroke-width', '1.8'); sc.setAttribute('class', 'pin-stamp');
         pg.appendChild(sc);
         const st = document.createElementNS(NS, 'text');
-        st.setAttribute('x', '10'); st.setAttribute('y', '-7'); st.setAttribute('text-anchor', 'middle');
-        st.setAttribute('font-size', '7'); st.setAttribute('font-weight', '900');
+        st.setAttribute('x', '8'); st.setAttribute('y', '-5.4'); st.setAttribute('text-anchor', 'middle');
+        st.setAttribute('font-size', '6.2'); st.setAttribute('font-weight', '900');
         st.setAttribute('fill', '#111'); st.setAttribute('class', 'pin-stamp');
         st.textContent = '✓';
         pg.appendChild(st);
       }
       g.appendChild(pg);
     });
+
+    // 선택한 핀의 이름표 — 모든 핀 위에 그린다
+    const sp = selectedPin ? byId(selectedPin) : null;
+    if(sp){
+      const label = sp.name.length > 12 ? sp.name.slice(0, 12) + '…' : sp.name;
+      const w = label.length * 5.9 + 11;
+      const below = sp.pin[1] <= 412;
+      const top = below ? 16 : -29;
+      const tg = document.createElementNS(NS, 'g');
+      tg.setAttribute('class', 'pin-tip');
+      tg.setAttribute('transform', 'translate(' + sp.pin[0] + ',' + sp.pin[1] + ')');
+      const rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('x', -w / 2); rect.setAttribute('y', top);
+      rect.setAttribute('width', w); rect.setAttribute('height', 15);
+      rect.setAttribute('rx', '4.5'); rect.setAttribute('fill', '#111');
+      const tri = document.createElementNS(NS, 'path');
+      const ty = below ? top : top + 15;
+      tri.setAttribute('d', below
+        ? 'M-4,' + ty + ' L4,' + ty + ' L0,' + (ty - 4) + ' Z'
+        : 'M-4,' + ty + ' L4,' + ty + ' L0,' + (ty + 4) + ' Z');
+      tri.setAttribute('fill', '#111');
+      const tt = document.createElementNS(NS, 'text');
+      tt.setAttribute('x', '0'); tt.setAttribute('y', top + 10.2);
+      tt.setAttribute('text-anchor', 'middle'); tt.setAttribute('font-size', '7.6');
+      tt.setAttribute('font-weight', '900'); tt.setAttribute('fill', '#FFF8EC');
+      tt.textContent = label;
+      tg.appendChild(rect); tg.appendChild(tri); tg.appendChild(tt);
+      tipLayer.appendChild(tg);
+    }
+    const el = $('#mapSelName');
+    if(el) el.textContent = sp ? '👆 ' + sp.name : '';
   }
 
   /* ================= 필터 ================= */
+  function haystack(sp){
+    return [sp.name, sp.dong, sp.area, sp.line, sp.why, sp.tip, sp.addr, sp.tag, sp.kw,
+            (sp.tags || []).join(' '), (CATS[sp.cat] || CATS.all).label]
+      .join(' ').toLowerCase();
+  }
   function matches(sp){
     if(state.cat !== 'all' && sp.cat !== state.cat) return false;
     if(state.area !== 'all' && sp.area !== state.area) return false;
     if(state.dong && sp.dong !== state.dong) return false;
+    if(state.heartOnly && S.hearts.indexOf(sp.id) < 0) return false;
     if(state.q && state.q.trim()){
       const q = state.q.trim().toLowerCase();
-      const hay = [sp.name, sp.dong, sp.area, sp.line, sp.why, sp.tip, sp.addr, sp.tag, CATS[sp.cat].label]
-        .join(' ').toLowerCase();
-      if(hay.indexOf(q) < 0) return false;
+      if(haystack(sp).indexOf(q) < 0) return false;
     }
     return true;
   }
@@ -1083,14 +1240,20 @@
     $$('#areaSeg button').forEach(function(b){
       b.classList.toggle('on', b.getAttribute('data-area') === state.area);
     });
+    const hb = $('#heartOnly');
+    hb.classList.toggle('on', state.heartOnly);
+    hb.setAttribute('aria-pressed', state.heartOnly ? 'true' : 'false');
+    const hl = S.hearts.filter(function(id){ return byId(id); }).length;
+    $('#heartCount').textContent = hl;
+    $('#filterNote').textContent = state.heartOnly
+      ? (hl ? '찜한 ' + hl + '곳만 보고 있어요' : '아직 찜한 곳이 없어요')
+      : '보드게임·공방·원데이도 검색돼요';
+
     const box = $('#activeFilters');
-    if(state.dong){
-      box.classList.add('show');
-      box.innerHTML = '<button class="chip chip-dong" id="clearDong">📍 ' + esc(state.dong) + ' ✕</button>';
-    }else{
-      box.classList.remove('show');
-      box.innerHTML = '';
-    }
+    const chips = [];
+    if(state.dong) chips.push('<button class="chip chip-dong" id="clearDong">📍 ' + esc(state.dong) + ' ✕</button>');
+    if(chips.length){ box.classList.add('show'); box.innerHTML = chips.join(''); }
+    else { box.classList.remove('show'); box.innerHTML = ''; }
   }
 
   /* ================= 목록 ================= */
@@ -1099,8 +1262,10 @@
     const list = filtered();
     $('#listCount').textContent = list.length;
     if(!list.length){
-      wrap.innerHTML = '<div class="card empty"><b>여기엔 아직 핀이 없어 😳</b>' +
-        '필터를 풀거나, 아는 곳을 직접 알려줄래요?<br><br>' +
+      const heartEmpty = state.heartOnly && !S.hearts.length;
+      wrap.innerHTML = '<div class="card empty"><b>' + (heartEmpty ? '아직 찜한 곳이 없어요 🤍' : '여기엔 아직 핀이 없어 😳') + '</b>' +
+        (heartEmpty ? '카드나 상세 화면에서 ♡를 눌러 찜해 두면 여기 모여요.'
+                    : '필터를 풀거나, 아는 곳을 직접 알려줄래요?') + '<br><br>' +
         '<button class="btn btn-lime btn-sm" data-open-report="1">+ 스팟 제보하기</button></div>';
       return;
     }
@@ -1117,6 +1282,7 @@
             '<span class="tag tag-cat">' + c.emoji + ' ' + c.label + '</span>' +
             '<span class="tag">' + esc(sp.dong) + '</span>' +
             (stamped ? '<span class="tag tag-stamp">도장 ✓</span>' : '') +
+            (hearted ? '<span class="tag tag-heart">찜 ❤️</span>' : '') +
             (sp.tag ? '<span class="tag">' + esc(sp.tag) + '</span>' : '') +
           '</div>' +
           '<p class="spot-line">' + esc(sp.line) + '</p>' +
@@ -1171,6 +1337,7 @@
   function openSheet(id){
     const sp = byId(id);
     if(!sp) return;
+    selectedPin = sp.id;
     const c = CATS[sp.cat];
     const stamped = S.stamps.indexOf(sp.id) >= 0;
     const hearted = S.hearts.indexOf(sp.id) >= 0;
@@ -1188,24 +1355,30 @@
       '<p class="sheet-line">' + esc(sp.line) + '</p>' +
       (sp.why ? '<div class="block"><h4>청소년이 좋아하는 이유</h4><p>' + esc(sp.why) + '</p></div>' : '') +
       (sp.tip ? '<div class="block"><h4>꿀팁 · 운영 정보</h4><p>' + esc(sp.tip) + '</p></div>' : '') +
+      ((sp.tags && sp.tags.length) ? '<div class="spot-tags" style="margin-top:10px">' +
+        sp.tags.map(function(t){ return '<span class="tag">#' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="addr"><span aria-hidden="true">📍</span><span>' + esc(sp.addr || (sp.area + ' ' + sp.dong)) + '</span></div>' +
       '<div class="sheet-actions">' +
         '<button class="btn ' + (stamped ? 'btn-stamped' : '') + '" id="sheetStamp" data-testid="sheet-stamp">👣 ' + (stamped ? '도장 찍음' : '가봤어요 도장') + '</button>' +
         '<button class="btn ' + (hearted ? 'btn-hearted' : '') + '" id="sheetHeart">' + (hearted ? '❤️ 찜함' : '♡ 찜') + '</button>' +
       '</div>' +
       '<div class="link-row"><a class="btn btn-blue" id="naverLink" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(sp.kw || sp.name) + '">🧭 네이버 지도에서 보기</a></div>' +
+      (sp.custom ? '<div class="edit-row"><button class="btn" id="editSpot">✏️ 내 제보 수정</button></div>' : '') +
       (sp.custom ? '<button class="danger" id="delSpot">내가 올린 스팟 삭제</button>' : '');
 
     const backdrop = $('#backdrop'), sheet = $('#sheet');
     backdrop.classList.add('show');
     sheet.classList.add('open');
     syncBodyLock();
+    renderPins();
 
     totalSheetId = sp.id;
     $('#sheetStamp').addEventListener('click', function(){ toggleStamp(sp.id); });
     $('#sheetHeart').addEventListener('click', function(){ toggleHeart(sp.id); });
     const del = $('#delSpot');
     if(del) del.addEventListener('click', function(){ askDelete(sp.id, del); });
+    const ed = $('#editSpot');
+    if(ed) ed.addEventListener('click', function(){ openReport(sp.id); });
   }
   let totalSheetId = null;
 
@@ -1213,6 +1386,7 @@
     $('#sheet').classList.remove('open');
     totalSheetId = null;
     syncBodyLock();
+    renderPins();
   }
 
   // 열려 있는 시트·모달에 맞춰 스크롤 잠금과 배경 처리
@@ -1226,8 +1400,6 @@
   }
 
   /* ================= 항목별 리스트 시트 ================= */
-  // 78·160은 마두청소년수련관 현장 체험처 지도 기준 숫자(참고값).
-  // 리스트에는 실제 앱에 등록된 스팟만 보여주고, 등록 개수를 함께 밝힌다.
   const FIELD_COUNT = { '일산서구':78, '일산동구':160 };
   let listKind = null;
 
@@ -1280,14 +1452,12 @@
         '아는 곳을 제보해 주면 여기에 바로 쌓여요.<br><br>' +
         '<button type="button" class="btn btn-lime btn-sm" data-open-report="1">+ 스팟 제보하기</button></div>';
     } else if(kind === 'all'){
-      // 구별 그룹핑
       ['일산서구','일산동구'].forEach(function(area){
         h += listGroupHTML(area, scope.filter(function(s){ return s.area === area; }));
       });
       const restAll = scope.filter(function(s){ return s.area !== '일산서구' && s.area !== '일산동구'; });
       if(restAll.length) h += listGroupHTML('기타', restAll);
     } else {
-      // 동네별 그룹핑 (지도에 그린 동네 순서대로)
       const dongs = AREAS[kind] || [];
       dongs.forEach(function(dong){
         h += listGroupHTML(dong, scope.filter(function(s){ return s.dong === dong; }));
@@ -1334,9 +1504,12 @@
   }
   function toggleHeart(id){
     const i = S.hearts.indexOf(id);
-    if(i >= 0){ S.hearts.splice(i, 1); }
-    else { S.hearts.push(id); toast('찜 완료 ❤️'); }
-    save(); renderAll();
+    const sp = byId(id);
+    if(i >= 0){ S.hearts.splice(i, 1); toast('찜을 뺐어요'); }
+    else { S.hearts.push(id); toast('찜 완료 ❤️ ' + (sp ? sp.name : '')); }
+    save();
+    if(state.heartOnly && !S.hearts.length) state.heartOnly = false;
+    renderAll();
     if(totalSheetId === id) openSheet(id);
   }
 
@@ -1412,21 +1585,33 @@
   }
 
   /* ================= 코스 복사 ================= */
+  // 찜한 곳이 있으면 찜한 곳으로, 없으면 지금 필터의 상위 3곳으로 코스를 만든다.
+  function courseSpots(){
+    const hearts = S.hearts.map(byId).filter(Boolean);
+    if(hearts.length) return { spots:hearts.slice(0, 6), from:'heart' };
+    const f = filtered();
+    if(f.length) return { spots:f.slice(0, 3), from:'filter' };
+    return { spots:BASE.slice(0, 3), from:'base' };
+  }
   function buildCourse(){
-    let picked = S.stamps.map(byId).filter(Boolean);
-    if(!picked.length){
-      picked = allSpots().filter(matches).slice(0, 4);
-      if(!picked.length) picked = BASE.slice(0, 4);
-    }
-    picked = picked.slice(0, 5);
-    const lines = picked.map(function(sp, i){
-      return (i + 1) + '. ' + sp.name + ' (' + sp.dong + ') — ' + sp.line;
+    const picked = courseSpots();
+    const head = picked.from === 'heart'
+      ? '일산 청소년 동네 코스 🗺️ (내가 찜한 ' + picked.spots.length + '곳)'
+      : '일산 청소년 동네 코스 🗺️';
+    const lines = picked.spots.map(function(sp, i){
+      return (i + 1) + '. ' + sp.name + ' (' + sp.dong + ')' + '\n   ' + sp.line;
     });
-    return '일산 청소년 동네 코스 🗺️\n' + lines.join('\n') + '\n\n👉 일산 청소년 동네지도에서 골랐어요';
+    const tail = picked.from === 'heart'
+      ? '\n👉 찜한 곳으로 짠 코스 · 일산 청소년 동네지도'
+      : '\n👉 일산 청소년 동네지도에서 골랐어요';
+    return head + '\n' + lines.join('\n') + tail;
   }
   function copyCourse(){
     const text = buildCourse();
-    const done = function(){ toast('복사 완료! 카톡에 붙여 넣어 📋'); };
+    const done = function(){
+      const p = courseSpots();
+      toast(p.from === 'heart' ? '찜한 ' + p.spots.length + '곳 코스 복사 완료 📋' : '코스 복사 완료! 카톡에 붙여 넣어 📋');
+    };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); });
     } else { fallbackCopy(text); }
@@ -1435,22 +1620,39 @@
     const ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); toast('복사 완료! 카톡에 붙여 넣어 📋'); }
+    try{ document.execCommand('copy'); toast('코스 복사 완료! 카톡에 붙여 넣어 📋'); }
     catch(e){ toast('복사가 안 됐어요. 길게 눌러 복사해 주세요'); }
     document.body.removeChild(ta);
   }
 
-  /* ================= 제보 ================= */
+  /* ================= 제보 / 수정 ================= */
   function dongOptions(area){
     return (AREAS[area] || []).map(function(d){
       return '<option value="' + d + '">' + d + '</option>';
     }).join('');
   }
-  function openReport(){
-    $('#rArea').value = state.area === '일산서구' ? '일산서구' : '일산동구';
-    $('#rDong').innerHTML = dongOptions($('#rArea').value);
-    if(state.dong && (AREAS[$('#rArea').value] || []).indexOf(state.dong) >= 0){
-      $('#rDong').value = state.dong;
+  function openReport(editId){
+    const sp = editId ? byId(editId) : null;
+    editingId = sp && sp.custom ? sp.id : null;
+    $('#reportTitle').textContent = editingId ? '✏️ 내 제보 수정' : '+ 우리 동네 스팟 제보';
+    $('#reportSub').textContent = editingId
+      ? '내용을 고치면 지도 핀과 리스트에 바로 반영돼요.'
+      : '아는 곳을 알려주면 지도에 바로 핀이 꽂혀요.';
+    $('#reportSubmit').textContent = editingId ? '수정 저장하기' : '지도에 핀 꽂기 👣';
+    if(editingId){
+      $('#rArea').value = sp.area;
+      $('#rDong').innerHTML = dongOptions(sp.area);
+      $('#rDong').value = sp.dong;
+      $('#rName').value = sp.name;
+      $('#rCat').value = sp.cat;
+      $('#rLine').value = sp.line || '';
+    } else {
+      $('#reportForm').reset();
+      $('#rArea').value = state.area === '일산서구' ? '일산서구' : '일산동구';
+      $('#rDong').innerHTML = dongOptions($('#rArea').value);
+      if(state.dong && (AREAS[$('#rArea').value] || []).indexOf(state.dong) >= 0){
+        $('#rDong').value = state.dong;
+      }
     }
     $('#formErr').classList.remove('show');
     $('#reportModal').classList.add('show');
@@ -1459,6 +1661,7 @@
   }
   function closeReport(){
     $('#reportModal').classList.remove('show');
+    editingId = null;
     syncBodyLock();
   }
   function centroid(dong){
@@ -1467,7 +1670,6 @@
     pts.forEach(function(p){ x += p[0]; y += p[1]; });
     return [x / pts.length, y / pts.length];
   }
-  // 새 핀이 기존 핀과 겹치지 않게 자리 찾기
   function inPoly(x, y, pts){
     let inside = false;
     for(let i = 0, j = pts.length - 1; i < pts.length; j = i++){
@@ -1485,16 +1687,16 @@
     });
     const used = allSpots().map(function(s){ return s.pin; });
     let best = null, bestD = -1;
-    for(let i = 0; i < 90; i++){
-      const x = minx + 16 + Math.random() * Math.max(1, (maxx - minx - 32));
-      const y = miny + 16 + Math.random() * Math.max(1, (maxy - miny - 32));
+    for(let i = 0; i < 140; i++){
+      const x = minx + 14 + Math.random() * Math.max(1, (maxx - minx - 28));
+      const y = miny + 14 + Math.random() * Math.max(1, (maxy - miny - 28));
       if(!inPoly(x, y, pts)) continue;
       let d = 999;
       for(let k = 0; k < used.length; k++){
         d = Math.min(d, Math.hypot(used[k][0] - x, used[k][1] - y));
       }
       if(d > bestD){ bestD = d; best = [Math.round(x), Math.round(y)]; }
-      if(d > 34) break;
+      if(d > 26) break;
     }
     return best || centroid(dong).map(Math.round);
   }
@@ -1510,6 +1712,29 @@
     const dong = $('#rDong').value || (AREAS[area] || ['중산동'])[0];
     const cat = $('#rCat').value;
     const line = $('#rLine').value.trim();
+
+    if(editingId){
+      const sp = S.custom.find(function(s){ return s.id === editingId; });
+      if(sp){
+        const moved = sp.dong !== dong;
+        sp.name = name;
+        sp.area = area;
+        sp.dong = dong;
+        sp.cat = cat;
+        sp.line = line || '우리 동네 친구가 직접 제보한 스팟';
+        sp.emoji = CATS[cat].emoji;
+        sp.tags = ['내 제보'];
+        if(moved) sp.pin = freePin(dong);
+      }
+      save();
+      const id = editingId;
+      closeReport();
+      renderAll();
+      openSheet(id);
+      toast('제보를 수정했어요 ✏️');
+      return;
+    }
+
     const sp = {
       id: 'c' + Date.now(),
       name: name,
@@ -1522,14 +1747,15 @@
       addr: area + ' ' + dong,
       kw: name,
       custom: true,
-      tag: '내 제보'
+      tag: '내 제보',
+      tags: ['내 제보']
     };
     S.custom.push(sp);
     save();
     $('#reportForm').reset();
     $('#rDong').innerHTML = dongOptions($('#rArea').value);
     closeReport();
-    state.cat = 'all'; state.area = 'all'; state.dong = null; state.q = '';
+    state.cat = 'all'; state.area = 'all'; state.dong = null; state.q = ''; state.heartOnly = false;
     $('#q').value = '';
     renderAll();
     setTimeout(function(){ pulsePin(sp.id); }, 60);
@@ -1562,13 +1788,20 @@
       state.q = e.target.value || '';
       renderAll();
     });
+    $('#heartOnly').addEventListener('click', function(){
+      state.heartOnly = !state.heartOnly;
+      renderAll();
+      if(state.heartOnly && !S.hearts.length) toast('아직 찜한 곳이 없어요. 카드에서 ♡를 눌러 보세요');
+    });
     $('#activeFilters').addEventListener('click', function(e){
       if(e.target.closest('#clearDong')){ state.dong = null; renderAll(); }
+      if(e.target.closest('#clearHeartOnly')){ state.heartOnly = false; renderAll(); }
     });
     $('#map').addEventListener('click', function(e){
       const pin = e.target.closest('.pin');
       if(pin){ openSheet(pin.getAttribute('data-id')); return; }
       const nb = e.target.closest('.nb');
+      if(!nb && selectedPin){ selectedPin = null; renderPins(); return; }
       if(nb){
         const dong = nb.getAttribute('data-dong');
         state.dong = (state.dong === dong) ? null : dong;
@@ -1614,7 +1847,7 @@
     });
     $('#randomBtn').addEventListener('click', openRandom);
     $('#copyBtn').addEventListener('click', copyCourse);
-    $('#openReport').addEventListener('click', openReport);
+    $('#openReport').addEventListener('click', function(){ openReport(); });
     $('#closeReport').addEventListener('click', closeReport);
     $('#rArea').addEventListener('change', function(){
       $('#rDong').innerHTML = dongOptions($('#rArea').value);
@@ -1643,6 +1876,7 @@
       resetArmed = false;
       btn.textContent = '내 기록 지우기';
       S = { stamps:[], hearts:[], custom:[] };
+      state.heartOnly = false;
       save(); renderAll();
       toast('내 기록을 지웠어요');
     });
@@ -1670,14 +1904,19 @@
 
   // 테스트/디버그용
   window.__ilsanMap = {
-    state: state, S: S,
+    state: state,
     spots: function(){ return allSpots(); },
     filtered: filtered,
     buildCourse: buildCourse,
+    courseSpots: courseSpots,
+    matches: matches,
+    nb: NB,
     openSheet: openSheet,
     openList: openList,
-    openRandom: openRandom
+    openRandom: openRandom,
+    openReport: openReport
   };
+  Object.defineProperty(window.__ilsanMap, 'S', { get: function(){ return S; } });
 })();
 </script>
 </body>
