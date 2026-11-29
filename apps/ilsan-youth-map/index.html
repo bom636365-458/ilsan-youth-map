@@ -111,13 +111,25 @@
   .hero-sub{margin-top:9px;font-size:13.5px;font-weight:700;color:#3a3a3a;line-height:1.5}
   .stat-row{display:flex;gap:7px;margin-top:13px}
   .stat{
-    flex:1;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;
+    flex:1;min-width:0;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;
     border:var(--bd);border-radius:12px;padding:7px 9px;box-shadow:var(--sh-sm);
     background:var(--paper);
+    font-family:inherit;text-align:left;cursor:pointer;color:inherit;
+    transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
   }
+  .stat:hover{filter:brightness(1.03)}
+  .stat:active{transform:translate(1.5px,1.5px);box-shadow:1px 1px 0 var(--ink)}
+  .stat:focus-visible{outline:2.5px dashed #111;outline-offset:3px}
   .stat-k{font-size:10px;font-weight:900;display:block;width:100%;letter-spacing:-.3px}
   .stat b{font-size:19px;font-weight:900;letter-spacing:-1px}
   .stat-u{font-size:10px;font-weight:800}
+  .stat-hint{
+    display:inline-flex;align-items:center;gap:1px;margin-left:auto;margin-top:3px;
+    font-size:8.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;
+    background:#fff;border:1.5px solid var(--ink);border-radius:999px;
+    padding:1px 6px 2px;box-shadow:1px 1px 0 var(--ink);
+  }
+  .stat-hint i{font-style:normal;font-weight:900;margin-left:1px}
   .stat-coral{background:var(--coral-soft)}
   .stat-blue{background:var(--blue-soft)}
   .stat-lime{background:var(--lime-soft)}
@@ -297,6 +309,65 @@
   .sheet-close:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
   .sheet.open{transform:translateY(0);visibility:visible}
   .grab{width:44px;height:5px;border-radius:99px;background:#d8d0bf;margin:4px auto 12px}
+
+  /* 항목별 리스트 시트 (상세 시트보다 아래 층) */
+  .list-sheet{z-index:78;max-height:89vh;padding:8px 14px 26px}
+  .list-head{padding:0 2px 2px}
+  .list-eyebrow{
+    display:inline-block;background:var(--ink);color:var(--cream);
+    font-size:9.5px;font-weight:900;letter-spacing:-.1px;
+    padding:2px 7px;border-radius:6px;transform:rotate(-1deg);
+  }
+  .list-title{font-size:21px;font-weight:900;letter-spacing:-1px;margin-top:7px}
+  .list-sub{font-size:11.5px;font-weight:800;color:#5d5648;margin-top:5px;line-height:1.45}
+  .list-sub b{font-size:15px;letter-spacing:-.5px}
+  .list-gap{
+    margin-top:7px;font-size:10.5px;font-weight:700;color:#5d5648;line-height:1.5;
+    background:#FFF4E6;border:2px dashed #d8b98a;border-radius:10px;padding:7px 9px;
+  }
+  .list-gap b{font-weight:900;color:var(--ink)}
+  .list-group{margin-top:13px}
+  .list-group-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:0 2px 5px;border-bottom:2px solid var(--ink);
+  }
+  .list-group-head b{font-size:13px;font-weight:900;letter-spacing:-.5px}
+  .list-group-n{
+    font-size:9.5px;font-weight:900;background:var(--lime);border:2px solid var(--ink);
+    border-radius:999px;padding:0 6px;box-shadow:1px 1px 0 var(--ink);
+  }
+  .list-items{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+  .list-item{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 9px;
+    box-shadow:var(--sh-sm);font-family:inherit;color:inherit;
+    transition:transform .07s, box-shadow .07s;
+  }
+  .list-item:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+  .list-item:focus-visible{outline:2.5px dashed #111;outline-offset:2px}
+  .li-emoji{
+    flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;font-size:17px;
+    border:2px solid var(--ink);border-radius:10px;
+  }
+  .li-main{flex:1;min-width:0}
+  .li-name{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.5px;line-height:1.3}
+  .li-new{
+    display:inline-block;font-size:8px;font-weight:900;background:var(--coral);color:#fff;
+    border:1.5px solid var(--ink);border-radius:4px;padding:0 3px;
+    transform:rotate(-3deg);margin-left:4px;vertical-align:1px;
+  }
+  .li-meta{display:block;font-size:9.5px;font-weight:800;color:#7b7466;margin-top:2px;letter-spacing:-.2px}
+  .li-line{
+    display:block;font-size:10px;font-weight:600;color:#5d5648;margin-top:2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .li-go{flex:0 0 auto;font-size:17px;font-weight:900;color:#8a8073;line-height:1}
+  .list-empty-dongs{
+    margin-top:13px;font-size:10.5px;font-weight:700;color:#5d5648;line-height:1.55;
+    background:#F1EBDD;border:2px dashed #c9c0ad;border-radius:10px;padding:8px 10px;
+  }
+  .list-foot{margin-top:13px;display:flex;gap:6px;flex-wrap:wrap}
+  .list-foot .btn{flex:1}
   .sheet-cat{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .sheet-emoji{font-size:34px;line-height:1}
   .sheet-title{font-size:22px;font-weight:900;letter-spacing:-1.1px;margin-top:6px}
@@ -418,9 +489,18 @@
     <h1 class="hero-title"><span class="hl">일산</span> 청소년<br>동네지도<span class="spark">✦</span></h1>
     <p class="hero-sub">공방도, 놀 곳도, 공부방도, 진로도.<br>발로 뛰어 찾은 스팟 <b id="heroSpotWord">20</b>곳을 한 장에 담았어요.</p>
     <div class="stat-row">
-      <div class="stat stat-coral"><span class="stat-k">일산서구</span><b>78</b><span class="stat-u">곳</span></div>
-      <div class="stat stat-blue"><span class="stat-k">일산동구</span><b>160</b><span class="stat-u">곳</span></div>
-      <div class="stat stat-lime"><span class="stat-k">지도 등록</span><b id="statSpots">20</b><span class="stat-u">곳</span></div>
+      <button type="button" class="stat stat-coral" data-list="일산서구" data-testid="stat-seogu" aria-label="일산서구 스팟 리스트 보기">
+        <span class="stat-k">일산서구</span><b>78</b><span class="stat-u">곳</span>
+        <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
+      </button>
+      <button type="button" class="stat stat-blue" data-list="일산동구" data-testid="stat-donggu" aria-label="일산동구 스팟 리스트 보기">
+        <span class="stat-k">일산동구</span><b>160</b><span class="stat-u">곳</span>
+        <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
+      </button>
+      <button type="button" class="stat stat-lime" data-list="all" data-testid="stat-all" aria-label="지도 등록 스팟 리스트 보기">
+        <span class="stat-k">지도 등록</span><b id="statSpots">20</b><span class="stat-u">곳</span>
+        <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
+      </button>
     </div>
     <div class="hero-note">* 서구 78·동구 160은 마두청소년수련관 현장 체험처 지도 기준 숫자예요</div>
   </section>
@@ -516,6 +596,12 @@
   <div class="grab"></div>
   <button class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
   <div id="sheetBody"></div>
+</div>
+
+<div class="sheet list-sheet" id="listSheet" role="dialog" aria-modal="true" aria-label="항목별 스팟 리스트">
+  <div class="grab"></div>
+  <button class="sheet-close" id="listClose" aria-label="닫기">✕</button>
+  <div id="listBody"></div>
 </div>
 
 <div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-label="스팟 제보">
@@ -1065,6 +1151,7 @@
     renderCards();
     renderStats();
     syncFilters();
+    if(listKind && $('#listSheet').classList.contains('open')) renderList(listKind);
     $$('#shapes .nb').forEach(function(p){
       p.classList.toggle('on', !!state.dong && p.getAttribute('data-dong') === state.dong);
     });
@@ -1112,7 +1199,7 @@
     const backdrop = $('#backdrop'), sheet = $('#sheet');
     backdrop.classList.add('show');
     sheet.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    syncBodyLock();
 
     totalSheetId = sp.id;
     $('#sheetStamp').addEventListener('click', function(){ toggleStamp(sp.id); });
@@ -1123,11 +1210,118 @@
   let totalSheetId = null;
 
   function closeSheet(){
-    $('#backdrop').classList.remove('show');
     $('#sheet').classList.remove('open');
     totalSheetId = null;
-    const otherOpen = $('#reportModal').classList.contains('show') || $('#randomModal').classList.contains('show');
-    document.body.style.overflow = otherOpen ? 'hidden' : '';
+    syncBodyLock();
+  }
+
+  // 열려 있는 시트·모달에 맞춰 스크롤 잠금과 배경 처리
+  function syncBodyLock(){
+    const sheetOpen = $('#sheet').classList.contains('open');
+    const listOpen = $('#listSheet').classList.contains('open');
+    const locked = sheetOpen || listOpen ||
+      $('#reportModal').classList.contains('show') || $('#randomModal').classList.contains('show');
+    document.body.style.overflow = locked ? 'hidden' : '';
+    $('#backdrop').classList.toggle('show', sheetOpen || listOpen);
+  }
+
+  /* ================= 항목별 리스트 시트 ================= */
+  // 78·160은 마두청소년수련관 현장 체험처 지도 기준 숫자(참고값).
+  // 리스트에는 실제 앱에 등록된 스팟만 보여주고, 등록 개수를 함께 밝힌다.
+  const FIELD_COUNT = { '일산서구':78, '일산동구':160 };
+  let listKind = null;
+
+  function listScope(kind){
+    const all = allSpots();
+    return kind === 'all' ? all : all.filter(function(s){ return s.area === kind; });
+  }
+
+  function listItemHTML(sp){
+    const c = CATS[sp.cat] || CATS.all;
+    const stamped = S.stamps.indexOf(sp.id) >= 0;
+    return '<button type="button" class="list-item" data-goto="' + esc(sp.id) + '" data-testid="list-item-' + esc(sp.id) + '">' +
+      '<span class="li-emoji" style="background:' + c.color + '">' + (sp.emoji || '📍') + '</span>' +
+      '<span class="li-main">' +
+        '<span class="li-name">' + esc(sp.name) + (sp.custom ? '<span class="li-new">NEW</span>' : '') + '</span>' +
+        '<span class="li-meta">' + c.emoji + ' ' + c.label + ' · ' + esc(sp.dong) + ' · ' + esc(sp.area) +
+          (stamped ? ' · 도장 ✓' : '') + '</span>' +
+        '<span class="li-line">' + esc(sp.line) + '</span>' +
+      '</span>' +
+      '<span class="li-go" aria-hidden="true">›</span>' +
+    '</button>';
+  }
+
+  function listGroupHTML(label, spots){
+    if(!spots.length) return '';
+    return '<div class="list-group" data-group="' + esc(label) + '">' +
+      '<div class="list-group-head"><b>' + esc(label) + '</b><span class="list-group-n">' + spots.length + '곳</span></div>' +
+      '<div class="list-items">' + spots.map(listItemHTML).join('') + '</div>' +
+    '</div>';
+  }
+
+  function renderList(kind){
+    const scope = listScope(kind);
+    const field = FIELD_COUNT[kind];
+    const title = kind === 'all' ? '지도 등록 스팟' : kind + ' 스팟';
+    let h = '<div class="list-head">' +
+      '<span class="list-eyebrow">항목별 리스트</span>' +
+      '<h2 class="list-title" data-testid="list-title">' + esc(title) + '</h2>' +
+      '<p class="list-sub" data-testid="list-sum">지도에 등록된 <b id="listReal" data-testid="list-real">' + scope.length + '</b>곳' +
+        (field ? ' · 현장 체험처 지도 기준 ' + field + '곳' : '') + '</p>';
+    if(field){
+      h += '<p class="list-gap">' + (field > scope.length
+        ? '체험처 지도 ' + field + '곳 가운데 ' + scope.length + '곳을 지도에 올렸어요. 아는 곳은 <b>+ 제보</b>로 채워 주세요.'
+        : '체험처 지도 기준 ' + field + '곳을 모두 올렸어요.') + '</p>';
+    }
+    h += '</div>';
+
+    if(!scope.length){
+      h += '<div class="card empty" style="margin-top:11px"><b>아직 등록된 스팟이 없어요 😳</b>' +
+        '아는 곳을 제보해 주면 여기에 바로 쌓여요.<br><br>' +
+        '<button type="button" class="btn btn-lime btn-sm" data-open-report="1">+ 스팟 제보하기</button></div>';
+    } else if(kind === 'all'){
+      // 구별 그룹핑
+      ['일산서구','일산동구'].forEach(function(area){
+        h += listGroupHTML(area, scope.filter(function(s){ return s.area === area; }));
+      });
+      const restAll = scope.filter(function(s){ return s.area !== '일산서구' && s.area !== '일산동구'; });
+      if(restAll.length) h += listGroupHTML('기타', restAll);
+    } else {
+      // 동네별 그룹핑 (지도에 그린 동네 순서대로)
+      const dongs = AREAS[kind] || [];
+      dongs.forEach(function(dong){
+        h += listGroupHTML(dong, scope.filter(function(s){ return s.dong === dong; }));
+      });
+      const restDong = scope.filter(function(s){ return dongs.indexOf(s.dong) < 0; });
+      if(restDong.length) h += listGroupHTML('기타', restDong);
+      const emptyDongs = dongs.filter(function(d){
+        return !scope.some(function(s){ return s.dong === d; });
+      });
+      if(emptyDongs.length){
+        h += '<p class="list-empty-dongs">📍 지도에 핀이 아직 없는 동네: <b>' + emptyDongs.join(' · ') + '</b><br>아는 곳이 있으면 제보로 채워 주세요.</p>';
+      }
+    }
+
+    if(scope.length){
+      h += '<div class="list-foot">' +
+        '<button type="button" class="btn btn-sm btn-lime" data-open-report="1">+ 스팟 제보하기</button>' +
+        '<button type="button" class="btn btn-sm" data-list-close="1">닫기</button>' +
+      '</div>';
+    }
+    $('#listBody').innerHTML = h;
+  }
+
+  function openList(kind){
+    listKind = kind;
+    renderList(kind);
+    const el = $('#listSheet');
+    el.classList.add('open');
+    el.scrollTop = 0;
+    syncBodyLock();
+  }
+  function closeList(){
+    $('#listSheet').classList.remove('open');
+    syncBodyLock();
   }
 
   function toggleStamp(id){
@@ -1176,7 +1370,7 @@
     if(!pool.length){ toast('이 조건엔 스팟이 없어 😢 필터를 풀어줘'); return; }
     const modal = $('#randomModal');
     modal.classList.add('show');
-    document.body.style.overflow = 'hidden';
+    syncBodyLock();
     spin(pool);
   }
   function spin(pool){
@@ -1214,7 +1408,7 @@
   function closeRandom(){
     clearTimeout(cycling);
     $('#randomModal').classList.remove('show');
-    if(!$('#sheet').classList.contains('open')) document.body.style.overflow = '';
+    syncBodyLock();
   }
 
   /* ================= 코스 복사 ================= */
@@ -1260,14 +1454,12 @@
     }
     $('#formErr').classList.remove('show');
     $('#reportModal').classList.add('show');
-    document.body.style.overflow = 'hidden';
+    syncBodyLock();
     setTimeout(function(){ $('#rName').focus(); }, 60);
   }
   function closeReport(){
     $('#reportModal').classList.remove('show');
-    if(!$('#sheet').classList.contains('open') && !$('#randomModal').classList.contains('show')){
-      document.body.style.overflow = '';
-    }
+    syncBodyLock();
   }
   function centroid(dong){
     const pts = (NB[dong] || {p:[[200,200]]}).p;
@@ -1404,8 +1596,22 @@
       const card = e.target.closest('.spot-card');
       if(card) openSheet(card.getAttribute('data-id'));
     });
-    $('#backdrop').addEventListener('click', closeSheet);
+    $('#backdrop').addEventListener('click', function(){
+      if($('#sheet').classList.contains('open')) closeSheet();
+      else if($('#listSheet').classList.contains('open')) closeList();
+    });
     $('#sheetClose').addEventListener('click', closeSheet);
+    $('#listClose').addEventListener('click', closeList);
+    $('#listBody').addEventListener('click', function(e){
+      if(e.target.closest('[data-list-close]')){ closeList(); return; }
+      const go = e.target.closest('[data-goto]');
+      if(go){ openSheet(go.getAttribute('data-goto')); }
+    });
+    $('.stat-row').addEventListener('click', function(e){
+      const card = e.target.closest('[data-list]');
+      if(!card) return;
+      openList(card.getAttribute('data-list'));
+    });
     $('#randomBtn').addEventListener('click', openRandom);
     $('#copyBtn').addEventListener('click', copyCourse);
     $('#openReport').addEventListener('click', openReport);
@@ -1422,7 +1628,7 @@
       if(e.target === $('#reportModal')) closeReport();
     });
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape'){ closeSheet(); closeRandom(); closeReport(); }
+      if(e.key === 'Escape'){ closeSheet(); closeRandom(); closeReport(); closeList(); }
     });
     let resetArmed = false, resetTimer = null;
     $('#resetBtn').addEventListener('click', function(e){
@@ -1469,6 +1675,7 @@
     filtered: filtered,
     buildCourse: buildCourse,
     openSheet: openSheet,
+    openList: openList,
     openRandom: openRandom
   };
 })();
