@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>일산 청소년 동네지도 🗺️</title>
-<meta name="description" content="일산서구·일산동구 청소년 체험처·놀이·공부·알바 스팟을 한 장에 담은 인터랙티브 지도">
+<meta name="description" content="일산서구·일산동구 청소년 체험처·놀이·공부·진로 스팟을 한 장에 담은 인터랙티브 지도">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C8FF00' stroke='%23111' stroke-width='7'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle'%3E%F0%9F%97%BA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -416,7 +416,7 @@
   <section class="hero">
     <div class="hero-eyebrow">마두청소년수련관 기획 프로젝트 · 고양시 일산</div>
     <h1 class="hero-title"><span class="hl">일산</span> 청소년<br>동네지도<span class="spark">✦</span></h1>
-    <p class="hero-sub">공방도, 놀 곳도, 공부방도, 알바도.<br>발로 뛰어 찾은 스팟 <b id="heroSpotWord">20</b>곳을 한 장에 담았어요.</p>
+    <p class="hero-sub">공방도, 놀 곳도, 공부방도, 진로도.<br>발로 뛰어 찾은 스팟 <b id="heroSpotWord">20</b>곳을 한 장에 담았어요.</p>
     <div class="stat-row">
       <div class="stat stat-coral"><span class="stat-k">일산서구</span><b>78</b><span class="stat-u">곳</span></div>
       <div class="stat stat-blue"><span class="stat-k">일산동구</span><b>160</b><span class="stat-u">곳</span></div>
@@ -428,8 +428,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-in">
-    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>💼 알바</span><span>✦</span><span>👣 도장 꾹</span><span>✦</span>
-    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>💼 알바</span><span>✦</span><span>👣 도장 꾹</span><span>✦</span>
+    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>👣 도장 꾹</span><span>✦</span>
+    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>👣 도장 꾹</span><span>✦</span>
   </div>
 </div>
 
@@ -442,7 +442,7 @@
         <button class="chip" data-cat="make">🎨 체험·공방</button>
         <button class="chip" data-cat="play">🎮 노는 곳</button>
         <button class="chip" data-cat="study">📚 공부·독서</button>
-        <button class="chip" data-cat="work">💼 알바·실습</button>
+        <button class="chip" data-cat="work">🧭 진로·봉사</button>
       </div>
       <div class="filter-sub">
         <div class="seg" id="areaSeg" role="group" aria-label="구 필터">
@@ -549,7 +549,7 @@
           <option value="make">🎨 체험·공방</option>
           <option value="play">🎮 노는 곳</option>
           <option value="study">📚 공부·독서</option>
-          <option value="work">💼 알바·실습</option>
+          <option value="work">🧭 진로·봉사</option>
         </select>
       </div>
       <div class="field">
@@ -589,7 +589,7 @@
     make:  { label:'체험·공방', emoji:'🎨', color:'#C8FF00' },
     play:  { label:'노는 곳',   emoji:'🎮', color:'#FF5E7E' },
     study: { label:'공부·독서', emoji:'📚', color:'#7FB2FF' },
-    work:  { label:'알바·실습', emoji:'💼', color:'#B79CFF' }
+    work:  { label:'진로·봉사', emoji:'🧭', color:'#B79CFF' }
   };
 
   const AREAS = {
@@ -637,7 +637,7 @@
       addr:'일산동구 중앙로 1286 (마두동)', kw:'고양아람누리' },
 
     { id:'heendol', name:'고양시흰돌종합사회복지관', area:'일산동구', dong:'백석동', cat:'work', emoji:'🌱', pin:[330,64],
-      line:'백석동 봉사·실습 창구, 학교 봉사시간 채우기 좋아요',
+      line:'백석동 봉사·진로 창구, 학교 봉사시간 채우기 좋아요',
       why:'지역 행사 스태프, 학습 도우미 같은 봉사가 꾸준히 열려요. 백석역·마두역 사이에 있어서 학원 가는 길에 들르기 좋아요.',
       tip:'봉사 신청은 1365 자원봉사 포털에서 검색 · 031-905-3400',
       addr:'일산동구 장백로 61 (백석동)', kw:'고양시흰돌종합사회복지관' },
@@ -649,9 +649,9 @@
       addr:'일산동구 호수로 595 (장항동)', kw:'일산호수공원', tag:'무료' },
 
     { id:'lafesta', name:'라페스타·웨스턴돔 카페거리', area:'일산동구', dong:'장항동', cat:'work', emoji:'☕', pin:[282,88],
-      line:'카페·베이커리·영화관 알바 자리가 가장 많은 상권',
-      why:'주말마다 구인 공고가 가장 많이 붙는 동네예요. 첫 알바 시작할 때 여기서 이력서를 돌리면 선택지가 제일 많아요. 면접 동선은 정발산역~주엽역 사이로 잡으면 편해요.',
-      tip:'구인 공고는 매장 앞·알바천국 확인 · 만 15세 이상 근로계약서 꼭 받기',
+      line:'카페·베이커리·영화관이 모여 있는 서비스 직업 현장',
+      why:'커피 만드는 사람, 빵 굽는 사장님, 영화관 스태프가 실제로 어떻게 일하는지 눈으로 볼 수 있는 동네예요. 서비스·외식 분야가 궁금하면 주말에 한 바퀴 돌아보기 좋아요.',
+      tip:'정발산역~주엽역 사이 도보 10분 · 가게별 영업시간 확인',
       addr:'일산동구 장항동 라페스타·웨스턴돔 일대', kw:'라페스타' },
 
     { id:'bamdani', name:'밤리단보넷길', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨', pin:[242,164],
@@ -686,7 +686,7 @@
 
     { id:'sg-center', name:'일산서구청소년수련관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🧑‍💼', pin:[98,176],
       line:'현장직업체험·진로진학상담·창업동아리까지 한 번에',
-      why:'알바 말고 진짜 직업을 미리 해보고 싶을 때 가는 곳. 대학생 멘토단 상담이 무료라 진학 고민 들고 가기 좋아요. 청소년 창업·스타트업 프로그램도 여기서 열려요.',
+      why:'진짜 직업을 미리 경험해 보고 싶을 때 가는 곳. 대학생 멘토단 상담이 무료라 진학 고민 들고 가기 좋아요. 청소년 창업·스타트업 프로그램도 여기서 열려요.',
       tip:'진로진학상담은 전화 예약(031-995-4180) · 프로그램은 홈페이지 공지',
       addr:'일산서구 일산로 586 (일산동)', kw:'일산서구청소년수련관' },
 
