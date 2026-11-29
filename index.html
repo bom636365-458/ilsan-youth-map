@@ -15,11 +15,13 @@
     --lime-soft:#E9FF9B;
     --coral:#FF5E7E;
     --coral-soft:#FFD6DF;
-    --blue:#3B82F6;
+    --blue:#2D9CFF;
     --blue-soft:#D8E6FF;
     --purple:#8B5CF6;
     --purple-soft:#E6DAFF;
-    --yellow:#FFD84D;
+    --yellow:#FFD400;
+    --mint:#5EE8B5;
+    --sky:#4FC3FF;
     --bd:2.5px solid var(--ink);
     --sh:3px 3px 0 var(--ink);
     --sh-sm:2px 2px 0 var(--ink);
@@ -33,7 +35,7 @@
     background:var(--cream);
     color:var(--ink);
     font-family:var(--font);
-    font-size:15px;
+    font-size:16px;
     line-height:1.45;
     letter-spacing:-.2px;
     -webkit-font-smoothing:antialiased;
@@ -65,28 +67,28 @@
   }
   .brand{display:flex;align-items:center;gap:7px}
   .brand-mark{
-    width:34px;height:34px;display:grid;place-items:center;font-size:17px;
-    background:var(--lime);border:var(--bd);border-radius:10px;box-shadow:var(--sh-sm);
+    width:38px;height:38px;display:grid;place-items:center;font-size:19px;
+    background:var(--lime);border:var(--bd);border-radius:11px;box-shadow:var(--sh-sm);
     transform:rotate(-6deg);
   }
-  .brand-txt{font-weight:900;font-size:13px;line-height:1.05;letter-spacing:-.4px}
-  .brand-txt small{display:block;font-size:9px;font-weight:800;color:#666;letter-spacing:0}
+  .brand-txt{font-weight:900;font-size:15px;line-height:1.05;letter-spacing:-.5px}
+  .brand-txt small{display:block;font-size:10.5px;font-weight:800;color:#5d5648;letter-spacing:0}
   .top-actions{display:flex;align-items:center;gap:7px}
-  .stamp-chip{
-    display:flex;align-items:center;gap:2px;
+  .wish-chip{
+    display:flex;align-items:center;gap:3px;
     background:var(--paper);border:var(--bd);border-radius:999px;box-shadow:var(--sh-sm);
-    padding:4px 9px 4px 7px;font-size:12px;font-weight:900;
+    padding:5px 11px 5px 8px;font-size:14px;font-weight:900;
   }
-  .stamp-chip .slash{color:#999;margin:0 1px}
+  .wish-chip .wc-k{font-size:11px;font-weight:900;color:#6b6455;letter-spacing:-.3px}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:5px;
     background:var(--paper);border:var(--bd);border-radius:12px;
-    padding:9px 13px;font-size:13.5px;font-weight:900;letter-spacing:-.4px;
+    padding:9px 13px;font-size:15px;font-weight:900;letter-spacing:-.5px;
     box-shadow:var(--sh);text-decoration:none;
     transition:transform .07s ease, box-shadow .07s ease;
   }
   .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-  .btn-sm{padding:6px 10px;font-size:12px;border-radius:10px;box-shadow:var(--sh-sm)}
+  .btn-sm{padding:7px 11px;font-size:13.5px;border-radius:10px;box-shadow:var(--sh-sm)}
   .btn-lime{background:var(--lime)}
   .btn-coral{background:var(--coral);color:#fff}
   .btn-blue{background:var(--blue);color:#fff}
@@ -98,21 +100,21 @@
   .hero{padding:18px 2px 6px}
   .hero-eyebrow{
     display:inline-block;background:var(--ink);color:var(--cream);
-    font-size:10.5px;font-weight:800;letter-spacing:-.1px;
-    padding:3px 8px;border-radius:6px;margin-bottom:9px;transform:rotate(-1deg);
+    font-size:12px;font-weight:800;letter-spacing:-.1px;
+    padding:4px 9px;border-radius:6px;margin-bottom:9px;transform:rotate(-1deg);
   }
-  .hero-title{font-size:33px;font-weight:900;letter-spacing:-2px;line-height:1.06}
+  .hero-title{font-size:35px;font-weight:900;letter-spacing:-2px;line-height:1.06}
   .hero-title .hl{position:relative;display:inline-block;z-index:0}
   .hero-title .hl::after{
     content:"";position:absolute;left:-3px;right:-3px;bottom:1px;height:44%;background:var(--lime);
     z-index:-1;transform:rotate(-1.2deg);border-radius:2px;
   }
-  .hero-title .spark{color:var(--coral);font-size:22px;vertical-align:9px;margin-left:2px}
-  .hero-sub{margin-top:9px;font-size:13.5px;font-weight:700;color:#3a3a3a;line-height:1.5}
+  .hero-title .spark{color:var(--coral);font-size:23px;vertical-align:9px;margin-left:2px}
+  .hero-sub{margin-top:10px;font-size:15.5px;font-weight:700;color:#2a2723;line-height:1.5}
   .stat-row{display:flex;gap:7px;margin-top:13px}
   .stat{
     flex:1;min-width:0;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;
-    border:var(--bd);border-radius:12px;padding:7px 9px;box-shadow:var(--sh-sm);
+    border:var(--bd);border-radius:12px;padding:8px 9px;box-shadow:var(--sh-sm);
     background:var(--paper);
     font-family:inherit;text-align:left;cursor:pointer;color:inherit;
     transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
@@ -120,25 +122,25 @@
   .stat:hover{filter:brightness(1.03)}
   .stat:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
   .stat:focus-visible{outline:2.5px dashed #111;outline-offset:2px}
-  .stat b{font-size:20px;font-weight:900;letter-spacing:-1px;line-height:1}
-  .stat-k{font-size:9.5px;font-weight:900;letter-spacing:-.4px;width:100%;color:#5d5648}
-  .stat-u{font-size:9.5px;font-weight:900;color:#7b7466}
+  .stat b{font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1}
+  .stat-k{font-size:11px;font-weight:900;letter-spacing:-.4px;width:100%;color:#4f4a3d}
+  .stat-u{font-size:11px;font-weight:900;color:#6b6455}
   .stat-hint{
     width:100%;display:flex;align-items:center;justify-content:flex-end;gap:2px;
-    font-size:8.5px;font-weight:900;color:#8a8073;margin-top:2px;
+    font-size:10px;font-weight:900;color:#7b7466;margin-top:3px;
   }
-  .stat-hint i{font-style:normal;font-size:11px;line-height:.8}
+  .stat-hint i{font-style:normal;font-size:12px;line-height:.8}
   .stat-coral{background:#FFE4EA}
   .stat-blue{background:#E2ECFF}
   .stat-lime{background:#F0FFC2}
-  .hero-note{margin-top:8px;font-size:9px;font-weight:700;color:#8a8073}
+  .hero-note{margin-top:8px;font-size:10.5px;font-weight:700;color:#7b7466}
 
   .marquee{
     margin-top:12px;background:var(--ink);color:var(--cream);
     border-top:var(--bd);border-bottom:var(--bd);overflow:hidden;
   }
   .marquee-in{
-    display:flex;gap:14px;white-space:nowrap;padding:7px 0;font-size:11.5px;font-weight:900;
+    display:flex;gap:16px;white-space:nowrap;padding:8px 0;font-size:13.5px;font-weight:900;
     width:max-content;animation:marq 26s linear infinite;
   }
   @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -149,18 +151,18 @@
   }
   .section{margin-top:16px}
   .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 9px}
-  .section-head h2{font-size:16.5px;font-weight:900;letter-spacing:-.8px}
-  .section-head .hint{font-size:10px;font-weight:700;color:#7b7466}
+  .section-head h2{font-size:19px;font-weight:900;letter-spacing:-.8px}
+  .section-head .hint{font-size:12px;font-weight:700;color:#6b6455}
 
   /* ---------- filters ---------- */
-  .filters{padding:11px 12px}
+  .filters{padding:12px}
   /* 카테고리 칩: 2줄 그리드 (첫 줄 2개 / 둘째 줄 3개) */
   .chiprow{
     display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0;
   }
   .chip{
     background:var(--paper);border:var(--bd);border-radius:999px;
-    padding:8px 4px;font-size:11.5px;font-weight:900;letter-spacing:-.5px;
+    padding:9px 4px;font-size:13.5px;font-weight:900;letter-spacing:-.6px;
     box-shadow:var(--sh-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     text-align:center;min-width:0;
     transition:transform .07s, box-shadow .07s;
@@ -173,7 +175,7 @@
   .filter-sub{display:flex;gap:7px;margin-top:9px;align-items:center}
   .seg{display:flex;border:var(--bd);border-radius:10px;overflow:hidden;box-shadow:var(--sh-sm);background:var(--paper)}
   .seg button{
-    border:0;background:transparent;padding:7px 9px;font-size:11.5px;font-weight:900;
+    border:0;background:transparent;padding:8px 10px;font-size:13px;font-weight:900;
     border-right:2px solid var(--ink);letter-spacing:-.5px;
   }
   .seg button:last-child{border-right:0}
@@ -182,123 +184,132 @@
     flex:1;display:flex;align-items:center;gap:5px;min-width:0;
     background:#fff;border:var(--bd);border-radius:10px;padding:0 9px;
   }
-  .search span{font-size:12px;opacity:.6}
+  .search span{font-size:13px;opacity:.6}
   .search input{
     border:0;outline:none;background:transparent;width:100%;min-width:0;
-    font-family:inherit;font-size:16px;font-weight:700;padding:7px 0;letter-spacing:-.5px;
+    font-family:inherit;font-size:16px;font-weight:700;padding:8px 0;letter-spacing:-.5px;
   }
-  .search input::placeholder{font-size:11.5px;font-weight:700;color:#a89f8f}
-  .filter-foot{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}
-  .chip-heart{
-    display:inline-flex;align-items:center;gap:5px;padding:6px 11px;font-size:11.5px;
+  .search input::placeholder{font-size:13px;font-weight:700;color:#a89f8f}
+  .filter-foot{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap}
+  .chip-wish{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 12px;font-size:13.5px;
   }
-  .chip-heart .h-n{
+  .chip-wish .w-n{
     display:inline-flex;align-items:center;justify-content:center;
-    min-width:17px;height:17px;padding:0 4px;border-radius:99px;
+    min-width:19px;height:19px;padding:0 5px;border-radius:99px;
     background:var(--coral);color:#fff;border:1.5px solid var(--ink);
-    font-size:9.5px;font-weight:900;line-height:1;
+    font-size:11px;font-weight:900;line-height:1;
   }
-  .chip-heart.on{background:var(--coral-soft);box-shadow:1px 1px 0 var(--ink)}
-  .chip-heart.on .h-n{background:var(--ink);color:var(--cream)}
-  .filter-note{font-size:9.5px;font-weight:700;color:#8a8073;margin-left:auto}
+  .chip-wish.on{background:var(--coral-soft);box-shadow:1px 1px 0 var(--ink)}
+  .chip-wish.on .w-n{background:var(--ink);color:var(--cream)}
+  .filter-note{font-size:11px;font-weight:700;color:#7b7466;margin-left:auto}
   .active-filters{display:none;margin-top:8px}
   .active-filters.show{display:flex;flex-wrap:wrap;gap:5px}
-  .chip-dong{background:var(--lime-soft);font-size:11px;padding:5px 9px}
+  .chip-dong{background:var(--lime-soft);font-size:13px;padding:6px 10px}
 
   /* ---------- map ---------- */
   .mapcard{padding:10px 8px 8px;position:relative}
-  .mapcard-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 7px;gap:6px}
-  .mapcard-head h2{font-size:15.5px;font-weight:900;letter-spacing:-.9px}
+  .mapcard-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px;gap:6px}
+  .mapcard-head h2{font-size:17.5px;font-weight:900;letter-spacing:-.9px}
   .map-live{
-    font-size:9.5px;font-weight:900;background:var(--lime);border:2px solid var(--ink);
-    border-radius:999px;padding:2px 7px;box-shadow:1px 1px 0 var(--ink);
+    font-size:11.5px;font-weight:900;background:var(--lime);border:2px solid var(--ink);
+    border-radius:999px;padding:3px 9px;box-shadow:1.5px 1.5px 0 var(--ink);
   }
-  .map-wrap{position:relative;border:var(--bd);border-radius:12px;overflow:hidden;background:#fffdf8}
+  .map-wrap{
+    position:relative;border:var(--bd);border-radius:14px;overflow:hidden;
+    background:#FFF1BE;
+  }
   #map{display:block;width:100%;height:auto;touch-action:manipulation}
-  .nb{cursor:pointer;transition:filter .12s;filter:drop-shadow(1.5px 1.5px 0 rgba(17,17,17,.16))}
-  .nb:hover{filter:drop-shadow(1.5px 1.5px 0 rgba(17,17,17,.16)) brightness(1.04)}
-  .nb.on{stroke-width:3.6;filter:drop-shadow(1.5px 1.5px 0 rgba(17,17,17,.16)) brightness(1.05) saturate(1.25)}
+  .nb{cursor:pointer;stroke:var(--ink);stroke-width:2.8;stroke-linejoin:round;
+      transition:filter .12s}
+  .nb:hover{filter:brightness(1.05)}
+  .nb.on{stroke-width:4.2;filter:brightness(1.06) saturate(1.15)}
+  .nb-halo,.nb-shadow{pointer-events:none}
   #map :focus{outline:none}
   #map .nb:focus-visible{outline:2.5px dashed #111;outline-offset:3px}
   #map .pin:focus-visible{outline:2.5px dashed #111;outline-offset:2px}
-  .nb-label{font-size:9px;font-weight:900;letter-spacing:-.6px;pointer-events:none;paint-order:stroke;stroke:#FFFDF6;stroke-width:1.4px;stroke-linejoin:round;fill:#111}
+  .nb-label{
+    font-size:15.5px;font-weight:900;letter-spacing:-1.1px;pointer-events:none;
+    paint-order:stroke;stroke:#FFFDF6;stroke-width:4.4px;stroke-linejoin:round;fill:#111;
+  }
   .nb-count{pointer-events:none}
+  .map-spark{pointer-events:none}
+  .region-tag{pointer-events:none}
   .pin{cursor:pointer;transition:opacity .18s}
-  .pin .pin-body{filter:drop-shadow(0 1px 0 rgba(0,0,0,.25));transition:r .12s}
-  .pin.dim{opacity:.13;pointer-events:none}
-  .pin.stamped .pin-body{stroke-dasharray:none}
-  .pin.sel .pin-body{stroke-width:3.4}
+  .pin .pin-body{filter:drop-shadow(1.6px 2.2px 0 var(--ink));transition:r .12s}
+  .pin.dim{opacity:.14;pointer-events:none}
+  .pin.sel .pin-body{stroke-width:3.6}
   .pin.sel .halo{opacity:1}
+  .pin .pin-ring{pointer-events:none}
   .halo{opacity:0;transition:opacity .15s}
   .pin.pulse .pin-body{animation:pinPulse .6s ease-out 3}
   @keyframes pinPulse{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
   .pin .pin-emoji{pointer-events:none;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
-  .pin .pin-stamp{pointer-events:none}
   .pin-tip{pointer-events:none}
-  .pin-tip rect{filter:drop-shadow(1.5px 1.5px 0 rgba(17,17,17,.28))}
+  .pin-tip rect{filter:drop-shadow(1.5px 1.5px 0 rgba(255,255,255,.9))}
   .pin.pop .pin-body{animation:pinPop .45s cubic-bezier(.2,1.6,.4,1)}
   @keyframes pinPop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
-  .region-tag{pointer-events:none}
-  .legend{display:flex;flex-wrap:wrap;gap:8px;padding:9px 4px 2px}
-  .legend i{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;font-style:normal;color:#4a4438}
-  .legend b{width:9px;height:9px;border:2px solid var(--ink);border-radius:50%;display:inline-block}
-  .map-help{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 4px 0;font-size:9.5px;font-weight:700;color:#8a8073}
+  .legend{display:flex;flex-wrap:wrap;gap:9px;padding:10px 4px 2px}
+  .legend i{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;font-style:normal;color:#3a352b}
+  .legend b{width:11px;height:11px;border:2px solid var(--ink);border-radius:50%;display:inline-block}
+  .map-help{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 4px 0;font-size:11.5px;font-weight:700;color:#7b7466}
 
   /* ---------- fun block ---------- */
-  .fun{display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--paper)}
+  .fun{display:flex;flex-direction:column;gap:9px;padding:12px;background:var(--paper)}
   .fun-row{display:flex;gap:8px}
   .btn-big{
-    flex:1;border:var(--bd);border-radius:14px;padding:14px 10px;
-    font-size:15px;font-weight:900;letter-spacing:-.7px;box-shadow:var(--sh);
+    flex:1;border:var(--bd);border-radius:14px;padding:15px 10px;
+    font-size:17px;font-weight:900;letter-spacing:-.7px;box-shadow:var(--sh);
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
-  .fun-note{font-size:9.5px;font-weight:700;color:#8a8073;text-align:center}
+  .fun-note{font-size:11.5px;font-weight:700;color:#7b7466;text-align:center}
 
-  /* ---------- gauge ---------- */
-  .gauge{padding:13px}
-  .gauge-head{display:flex;align-items:baseline;justify-content:space-between}
-  .gauge-head b{font-size:15px;font-weight:900;letter-spacing:-.6px}
-  .gauge-head span{font-size:12px;font-weight:900;color:#7b7466}
-  .bar{height:13px;border:var(--bd);border-radius:999px;background:#fff;margin-top:8px;overflow:hidden;box-shadow:var(--sh-sm)}
-  .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--lime) 0 7px,#b7ef00 7px 14px);transition:width .35s ease}
-  .gauge-msg{font-size:11.5px;font-weight:700;color:#5d5648;margin-top:7px}
+  /* ---------- wish card ---------- */
+  .wishcard{padding:14px}
+  .wish-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .wish-head b{font-size:17px;font-weight:900;letter-spacing:-.6px}
+  .wish-head b em{font-style:normal;color:var(--coral);font-size:20px;margin:0 1px}
+  .wish-head span{font-size:13.5px;font-weight:900;color:#6b6455}
+  .bar{height:15px;border:var(--bd);border-radius:999px;background:#fff;margin-top:9px;overflow:hidden;box-shadow:var(--sh-sm)}
+  .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--coral) 0 8px,#FF8FA8 8px 16px);transition:width .35s ease}
+  .wish-msg{font-size:13.5px;font-weight:700;color:#4f4a3d;margin-top:8px}
 
   /* ---------- spot cards ---------- */
   .cards{display:flex;flex-direction:column;gap:9px}
-  .spot-card{display:flex;gap:10px;align-items:flex-start;padding:10px;cursor:pointer;position:relative}
+  .spot-card{display:flex;gap:10px;align-items:flex-start;padding:11px;cursor:pointer;position:relative}
   .spot-card:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
   .spot-emoji{
-    flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;font-size:22px;
-    border:var(--bd);border-radius:12px;box-shadow:var(--sh-sm);
+    flex:0 0 auto;width:50px;height:50px;display:grid;place-items:center;font-size:24px;
+    border:var(--bd);border-radius:13px;box-shadow:var(--sh-sm);
   }
   .spot-main{flex:1;min-width:0}
   .spot-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  .spot-top h3{font-size:14.5px;font-weight:900;letter-spacing:-.7px}
+  .spot-top h3{font-size:16.5px;font-weight:900;letter-spacing:-.7px}
   .badge-new{
-    font-size:8.5px;font-weight:900;background:var(--coral);color:#fff;
+    font-size:9.5px;font-weight:900;background:var(--coral);color:#fff;
     border:2px solid var(--ink);border-radius:5px;padding:0 4px;transform:rotate(-3deg);
   }
-  .spot-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+  .spot-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
   .tag{
-    font-size:9.5px;font-weight:800;background:#F1EBDD;border:1.5px solid #111;
-    border-radius:5px;padding:1px 5px;letter-spacing:-.2px;
+    font-size:11px;font-weight:800;background:#F1EBDD;border:1.5px solid #111;
+    border-radius:5px;padding:1px 6px;letter-spacing:-.2px;
   }
-  .tag-stamp{background:var(--lime)}
+  .tag-wish{background:var(--coral-soft)}
   .tag-cat{background:#fff}
-  .tag-heart{background:var(--coral-soft)}
-  .spot-line{font-size:11.5px;font-weight:600;color:#5d5648;margin-top:5px;line-height:1.4}
-  .heart{
-    flex:0 0 auto;background:transparent;border:0;font-size:21px;font-weight:900;line-height:1;padding:0 2px;
-    align-self:flex-start;color:#111;
+  .spot-line{font-size:13.5px;font-weight:600;color:#4f4a3d;margin-top:6px;line-height:1.45}
+  .wish-btn{
+    flex:0 0 auto;background:transparent;border:0;font-size:24px;line-height:1;padding:0 2px;
+    align-self:flex-start;color:#111;filter:grayscale(1);opacity:.35;transition:transform .12s, opacity .12s;
   }
+  .wish-btn.on{filter:none;opacity:1;transform:rotate(-8deg) scale(1.05)}
   .empty{
-    text-align:center;padding:20px 10px;font-size:12.5px;font-weight:700;color:#7b7466;
+    text-align:center;padding:20px 10px;font-size:14px;font-weight:700;color:#6b6455;
   }
-  .empty b{display:block;font-size:14px;color:var(--ink);margin-bottom:5px}
+  .empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}
 
   /* ---------- footer ---------- */
   .foot{margin-top:22px;padding:14px 4px;border-top:2px dashed #cfc7b6}
-  .foot p{font-size:10px;font-weight:600;color:#8a8073;line-height:1.6}
+  .foot p{font-size:11.5px;font-weight:600;color:#7b7466;line-height:1.6}
   .foot-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 
   /* ---------- backdrop / sheet ---------- */
@@ -318,9 +329,9 @@
   }
   .sheet-close{
     position:absolute;top:12px;right:14px;z-index:2;
-    width:32px;height:32px;display:grid;place-items:center;
+    width:34px;height:34px;display:grid;place-items:center;
     background:#fff;border:2px solid var(--ink);border-radius:10px;
-    font-size:14px;font-weight:900;box-shadow:var(--sh-sm);
+    font-size:15px;font-weight:900;box-shadow:var(--sh-sm);
   }
   .sheet-close:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
   .sheet.open{transform:translateY(0);visibility:visible}
@@ -331,83 +342,82 @@
   .list-head{padding:0 2px 2px}
   .list-eyebrow{
     display:inline-block;background:var(--ink);color:var(--cream);
-    font-size:9.5px;font-weight:900;letter-spacing:-.1px;
-    padding:2px 7px;border-radius:6px;transform:rotate(-1deg);
+    font-size:11px;font-weight:900;letter-spacing:-.1px;
+    padding:3px 8px;border-radius:6px;transform:rotate(-1deg);
   }
-  .list-title{font-size:21px;font-weight:900;letter-spacing:-1px;margin-top:7px}
-  .list-sub{font-size:11.5px;font-weight:800;color:#5d5648;margin-top:5px;line-height:1.45}
-  .list-sub b{font-size:15px;letter-spacing:-.5px}
+  .list-title{font-size:23px;font-weight:900;letter-spacing:-1px;margin-top:8px}
+  .list-sub{font-size:13px;font-weight:800;color:#4f4a3d;margin-top:5px;line-height:1.45}
+  .list-sub b{font-size:17px;letter-spacing:-.5px}
   .list-gap{
-    margin-top:7px;font-size:10.5px;font-weight:700;color:#5d5648;line-height:1.5;
-    background:#FFF4E6;border:2px dashed #d8b98a;border-radius:10px;padding:7px 9px;
+    margin-top:8px;font-size:12px;font-weight:700;color:#4f4a3d;line-height:1.5;
+    background:#FFF4E6;border:2px dashed #d8b98a;border-radius:10px;padding:8px 10px;
   }
   .list-gap b{font-weight:900;color:var(--ink)}
-  .list-group{margin-top:13px}
+  .list-group{margin-top:14px}
   .list-group-head{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     padding:0 2px 5px;border-bottom:2px solid var(--ink);
   }
-  .list-group-head b{font-size:13px;font-weight:900;letter-spacing:-.5px}
+  .list-group-head b{font-size:14.5px;font-weight:900;letter-spacing:-.5px}
   .list-group-n{
-    font-size:9.5px;font-weight:900;background:var(--lime);border:2px solid var(--ink);
-    border-radius:999px;padding:0 6px;box-shadow:1px 1px 0 var(--ink);
+    font-size:11px;font-weight:900;background:var(--lime);border:2px solid var(--ink);
+    border-radius:999px;padding:0 7px;box-shadow:1px 1px 0 var(--ink);
   }
   .list-items{display:flex;flex-direction:column;gap:6px;margin-top:7px}
   .list-item{
     display:flex;align-items:center;gap:9px;width:100%;text-align:left;
-    background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 9px;
+    background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 10px;
     box-shadow:var(--sh-sm);font-family:inherit;color:inherit;
     transition:transform .07s, box-shadow .07s;
   }
   .list-item:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
   .list-item:focus-visible{outline:2.5px dashed #111;outline-offset:2px}
   .li-emoji{
-    flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;font-size:17px;
+    flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;font-size:19px;
     border:2px solid var(--ink);border-radius:10px;
   }
   .li-main{flex:1;min-width:0}
-  .li-name{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.5px;line-height:1.3}
+  .li-name{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.5px;line-height:1.3}
   .li-new{
-    display:inline-block;font-size:8px;font-weight:900;background:var(--coral);color:#fff;
+    display:inline-block;font-size:9px;font-weight:900;background:var(--coral);color:#fff;
     border:1.5px solid var(--ink);border-radius:4px;padding:0 3px;
     transform:rotate(-3deg);margin-left:4px;vertical-align:1px;
   }
-  .li-meta{display:block;font-size:9.5px;font-weight:800;color:#7b7466;margin-top:2px;letter-spacing:-.2px}
+  .li-meta{display:block;font-size:11px;font-weight:800;color:#6b6455;margin-top:2px;letter-spacing:-.2px}
   .li-line{
-    display:block;font-size:10px;font-weight:600;color:#5d5648;margin-top:2px;
+    display:block;font-size:11.5px;font-weight:600;color:#4f4a3d;margin-top:2px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
-  .li-go{flex:0 0 auto;font-size:17px;font-weight:900;color:#8a8073;line-height:1}
+  .li-go{flex:0 0 auto;font-size:19px;font-weight:900;color:#7b7466;line-height:1}
   .list-empty-dongs{
-    margin-top:13px;font-size:10.5px;font-weight:700;color:#5d5648;line-height:1.55;
-    background:#F1EBDD;border:2px dashed #c9c0ad;border-radius:10px;padding:8px 10px;
+    margin-top:13px;font-size:12px;font-weight:700;color:#4f4a3d;line-height:1.55;
+    background:#F1EBDD;border:2px dashed #c9c0ad;border-radius:10px;padding:9px 11px;
   }
   .list-foot{margin-top:13px;display:flex;gap:6px;flex-wrap:wrap}
   .list-foot .btn{flex:1}
   .sheet-cat{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .sheet-emoji{font-size:34px;line-height:1}
-  .sheet-title{font-size:22px;font-weight:900;letter-spacing:-1.1px;margin-top:6px}
-  .sheet-meta{font-size:11px;font-weight:800;color:#6b6455;margin-top:3px}
+  .sheet-emoji{font-size:38px;line-height:1}
+  .sheet-title{font-size:25px;font-weight:900;letter-spacing:-1.1px;margin-top:6px}
+  .sheet-meta{font-size:12.5px;font-weight:800;color:#5d5648;margin-top:4px}
   .sheet-line{
-    margin-top:11px;font-size:14px;font-weight:800;line-height:1.45;
-    background:var(--lime-soft);border:2px solid var(--ink);border-radius:10px;padding:9px 11px;
+    margin-top:11px;font-size:15.5px;font-weight:800;line-height:1.45;
+    background:var(--lime-soft);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;
   }
   .block{margin-top:11px;border:2px solid #111;border-radius:12px;padding:10px 11px;background:#fff}
-  .block h4{font-size:10.5px;font-weight:900;letter-spacing:-.2px;margin-bottom:5px;color:#7b7466}
-  .block p{font-size:12.5px;font-weight:600;line-height:1.55;color:#2a2723}
-  .addr{display:flex;gap:6px;font-size:11px;font-weight:700;color:#5d5648;margin-top:11px;line-height:1.5}
+  .block h4{font-size:12px;font-weight:900;letter-spacing:-.2px;margin-bottom:5px;color:#6b6455}
+  .block p{font-size:14px;font-weight:600;line-height:1.55;color:#2a2723}
+  .addr{display:flex;gap:6px;font-size:12.5px;font-weight:700;color:#4f4a3d;margin-top:11px;line-height:1.5}
   .sheet-actions{display:flex;gap:7px;margin-top:13px}
-  .sheet-actions .btn{flex:1;padding:12px 8px;font-size:13px}
-  .btn-stamped{background:var(--lime)}
-  .btn-hearted{background:var(--coral-soft)}
+  .sheet-actions .btn{flex:1;padding:13px 8px;font-size:15px}
+  .btn-wished{background:var(--coral-soft)}
   .link-row{margin-top:9px}
-  .link-row .btn{width:100%;padding:12px;font-size:13.5px}
+  .link-row .btn{width:100%;padding:13px;font-size:15px}
   .danger{
     margin-top:12px;background:transparent;border:2px dashed #b3261e;color:#b3261e;
-    border-radius:10px;padding:9px;font-size:11px;font-weight:900;width:100%;
+    border-radius:10px;padding:10px;font-size:12.5px;font-weight:900;width:100%;
   }
   .edit-row{margin-top:9px}
-  .edit-row .btn{width:100%;padding:10px;font-size:12px}
+  .edit-row .btn{width:100%;padding:11px;font-size:13.5px}
 
   /* ---------- modals ---------- */
   .modal{
@@ -423,14 +433,14 @@
   }
   @keyframes modalIn{from{transform:scale(.9) translateY(10px);opacity:0}to{transform:none;opacity:1}}
   .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-  .modal-head h3{font-size:17px;font-weight:900;letter-spacing:-.8px}
+  .modal-head h3{font-size:19px;font-weight:900;letter-spacing:-.8px}
   .x{
-    width:30px;height:30px;display:grid;place-items:center;background:#fff;
-    border:2px solid var(--ink);border-radius:9px;font-size:14px;font-weight:900;box-shadow:var(--sh-sm);
+    width:32px;height:32px;display:grid;place-items:center;background:#fff;
+    border:2px solid var(--ink);border-radius:9px;font-size:15px;font-weight:900;box-shadow:var(--sh-sm);
   }
-  .modal-sub{font-size:11px;font-weight:700;color:#7b7466;margin-bottom:11px}
+  .modal-sub{font-size:12.5px;font-weight:700;color:#6b6455;margin-bottom:11px}
   .field{margin-top:10px}
-  .field label{display:block;font-size:11px;font-weight:900;margin-bottom:4px;letter-spacing:-.3px}
+  .field label{display:block;font-size:12.5px;font-weight:900;margin-bottom:4px;letter-spacing:-.3px}
   .field input,.field select,.field textarea{
     width:100%;font-family:inherit;font-size:16px;font-weight:700;
     border:2px solid var(--ink);border-radius:10px;padding:9px 10px;background:#fff;
@@ -440,9 +450,9 @@
   .field input:focus,.field select:focus,.field textarea:focus{box-shadow:var(--sh-sm)}
   .field-row{display:flex;gap:7px}
   .field-row .field{flex:1}
-  .form-err{display:none;color:#b3261e;font-size:11px;font-weight:800;margin-top:8px}
+  .form-err{display:none;color:#b3261e;font-size:12.5px;font-weight:800;margin-top:8px}
   .form-err.show{display:block}
-  .submit{margin-top:14px;width:100%;padding:13px;font-size:15px}
+  .submit{margin-top:14px;width:100%;padding:14px;font-size:16px}
 
   /* random modal */
   .rnd-card{
@@ -455,33 +465,36 @@
     background:repeating-conic-gradient(from 0deg, var(--lime) 0 12deg, transparent 12deg 24deg);
     opacity:.35;pointer-events:none}
   .rnd-label{
-    position:relative;display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.2px;color:#111;
-    background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;
+    position:relative;display:inline-block;font-size:12px;font-weight:900;letter-spacing:.2px;color:#111;
+    background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 11px;
     box-shadow:1.5px 1.5px 0 var(--ink);
   }
-  .rnd-meta{position:relative;font-size:10.5px;font-weight:900;color:#6b6455;margin-top:4px;min-height:14px}
-  .rnd-emoji{position:relative;font-size:46px;line-height:1;margin:8px 0 4px}
-  .rnd-name{position:relative;font-size:21px;font-weight:900;letter-spacing:-1px;min-height:26px}
-  .rnd-line{position:relative;font-size:11.5px;font-weight:700;color:#5d5648;margin-top:6px;min-height:32px;line-height:1.4}
+  .rnd-meta{position:relative;font-size:12px;font-weight:900;color:#5d5648;margin-top:4px;min-height:15px}
+  .rnd-emoji{position:relative;font-size:50px;line-height:1;margin:8px 0 4px}
+  .rnd-name{position:relative;font-size:23px;font-weight:900;letter-spacing:-1px;min-height:28px}
+  .rnd-line{position:relative;font-size:13px;font-weight:700;color:#4f4a3d;margin-top:6px;min-height:34px;line-height:1.45}
   .rnd-actions{position:relative;display:flex;gap:6px;margin-top:13px}
-  .rnd-actions .btn{flex:1;font-size:12px;padding:10px 6px}
-  .rnd-again{width:100%;margin-top:7px;font-size:11.5px;padding:8px}
+  .rnd-actions .btn{flex:1;font-size:13.5px;padding:11px 6px}
+  .rnd-again{width:100%;margin-top:7px;font-size:13px;padding:9px}
 
   /* toast */
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
-    background:var(--ink);color:var(--cream);font-size:12.5px;font-weight:900;
-    padding:10px 16px;border-radius:999px;border:2px solid var(--cream);
+    background:var(--ink);color:var(--cream);font-size:14px;font-weight:900;
+    padding:11px 17px;border-radius:999px;border:2px solid var(--cream);
     box-shadow:0 4px 0 rgba(0,0,0,.25);z-index:120;opacity:0;pointer-events:none;
     transition:opacity .2s, transform .2s;max-width:88vw;text-align:center;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:360px){
-    .hero-title{font-size:28px}
-    .stat b{font-size:17px}
-    .btn-big{font-size:13.5px;padding:12px 8px}
-    .chip{font-size:10.5px;padding:7px 2px}
+    .hero-title{font-size:30px}
+    .stat b{font-size:20px}
+    .stat-k,.stat-u{font-size:10.5px}
+    .btn-big{font-size:15px;padding:13px 8px}
+    .chip{font-size:12.5px;padding:8px 2px}
+    .brand-txt{font-size:13.5px}
+    .wish-chip{font-size:13px;padding:4px 9px 4px 7px}
   }
 </style>
 </head>
@@ -495,8 +508,8 @@
         <div class="brand-txt">일산<small>청소년 동네지도</small></div>
       </div>
       <div class="top-actions">
-        <div class="stamp-chip" aria-label="내 도장 개수">
-          <span>👣</span><b id="chipStamp">0</b><span class="slash">/</span><b id="chipTotal">28</b>
+        <div class="wish-chip" aria-label="가볼 곳으로 저장한 개수" data-testid="wish-chip">
+          <span>📌</span><b id="chipWish">0</b><span class="wc-k">곳</span>
         </div>
         <button class="btn btn-sm btn-lime" id="openReport">+ 제보</button>
       </div>
@@ -527,8 +540,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-in">
-    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>👣 도장 꾹</span><span>✦</span>
-    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>👣 도장 꾹</span><span>✦</span>
+    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>📌 가볼 곳 저장</span><span>✦</span>
+    <span>🎨 공방</span><span>✦</span><span>🎮 놀이</span><span>✦</span><span>📚 스터디</span><span>✦</span><span>🧭 진로</span><span>✦</span><span>📌 가볼 곳 저장</span><span>✦</span>
   </div>
 </div>
 
@@ -555,8 +568,8 @@
         </label>
       </div>
       <div class="filter-foot">
-        <button class="chip chip-heart" id="heartOnly" aria-pressed="false" data-testid="heart-filter">
-          ❤️ 찜만 보기 <span class="h-n" id="heartCount">0</span>
+        <button class="chip chip-wish" id="wishOnly" aria-pressed="false" data-testid="wish-filter">
+          📌 가볼 곳만 보기 <span class="w-n" id="wishCount">0</span>
         </button>
         <span class="filter-note" id="filterNote">보드게임·공방·원데이도 검색돼요</span>
       </div>
@@ -571,7 +584,7 @@
         <span class="map-live">등록 <b id="mapLive">28</b>곳</span>
       </div>
       <div class="map-wrap">
-    <svg id="map" viewBox="0 0 439 468" role="img" aria-label="일산서구와 일산동구의 청소년 스팟 지도"></svg>
+    <svg id="map" viewBox="13.6 3 411.1 470.5" role="img" aria-label="일산서구와 일산동구의 청소년 스팟 지도"></svg>
       </div>
       <div class="legend" id="legend"></div>
       <div class="map-help">
@@ -587,18 +600,18 @@
         <button class="btn-big btn-lime" id="randomBtn">🎲 오늘 뭐 하지?</button>
         <button class="btn-big btn-blue" id="copyBtn">📋 코스 복사</button>
       </div>
-      <div class="fun-note" id="funNote">뽑기는 지금 필터 안에서만 · 코스는 찜한 곳 우선, 없으면 필터 상위 3곳</div>
+      <div class="fun-note" id="funNote">뽑기는 지금 필터 안에서만 · 코스는 저장한 곳 우선, 없으면 필터 상위 3곳</div>
     </div>
   </section>
 
   <section class="section">
-    <div class="card gauge">
-      <div class="gauge-head">
-        <b>내 도장 <span id="gaugeNum">0</span>/<span id="gaugeTot">28</span></b>
-        <span id="gaugePct">0%</span>
+    <div class="card wishcard">
+      <div class="wish-head">
+        <b>다음에 가볼 곳 <em id="wishNum">0</em>곳</b>
+        <span id="wishTot">지도 28곳</span>
       </div>
       <div class="bar"><i id="barFill"></i></div>
-      <p class="gauge-msg" id="gaugeMsg">아직 0개! 마음에 드는 곳부터 도장 꾹 👣</p>
+      <p class="wish-msg" id="wishMsg">마음에 드는 곳에 📌를 눌러 두면 여기 모여요.</p>
     </div>
   </section>
 
@@ -612,7 +625,7 @@
 
   <footer class="foot">
     <p>스팟 정보는 2026년 11월 29일 기준 공식 홈페이지·지도·예약 페이지로 확인했어요. 운영시간·요금은 바뀔 수 있으니 방문 전에 한 번 더 확인해 주세요.</p>
-    <p style="margin-top:6px">도장·찜·제보는 이 기기 브라우저에만 저장돼요.</p>
+    <p style="margin-top:6px">저장한 곳·제보는 이 기기 브라우저에만 저장돼요.</p>
     <div class="foot-actions">
       <button class="btn btn-sm" id="resetBtn">내 기록 지우기</button>
       <button class="btn btn-sm" id="topBtn">맨 위로 ↑</button>
@@ -685,7 +698,7 @@
     <div class="rnd-meta" id="rndMeta"></div>
     <div class="rnd-line" id="rndLine"></div>
     <div class="rnd-actions">
-      <button class="btn btn-lime" id="rndStamp">👣 가봤어요</button>
+      <button class="btn btn-lime" id="rndWish">📌 가볼래요</button>
       <button class="btn" id="rndDetail">자세히 보기</button>
     </div>
     <button class="btn btn-ghost rnd-again" id="rndAgain">🎲 다시 뽑기</button>
@@ -715,140 +728,138 @@
   // 동네 모양: 실제 동 경계(위경도)를 기준으로 만든 보로노이 구획을 손질한 스타일화 도형.
   // viewBox 439x468. 북쪽(위)=설문·지영, 남쪽(아래)=장항·백석·산황, 서쪽(왼쪽)=구산·법곶.
   const NB = {
-    '구산동':   { area:'일산서구', p:[[66,217],[81,280],[66,291],[17,279],[10,225]], label:[54,235] },
-    '가좌동':   { area:'일산서구', p:[[83,280],[69,216],[69,212],[94,181],[114,177],[172,223],[174,238],[94,282]], label:[111,193] },
-    '덕이동':   { area:'일산서구', p:[[185,149],[197,178],[173,221],[116,176],[141,148]], label:[172,158] },
-    '법곶동':   { area:'일산서구', p:[[68,294],[83,283],[94,286],[154,349],[162,366],[145,400],[116,410],[96,408],[56,384],[46,341]], label:[89,303] },
-    '대화동':   { area:'일산서구', p:[[156,347],[95,284],[175,240],[201,258]], label:[176,252] },
-    '주엽동':   { area:'일산서구', p:[[165,365],[157,348],[202,259],[216,261],[228,333],[211,358]], label:[206,284] },
-    '탄현동':   { area:'일산서구', p:[[249,130],[254,152],[229,179],[200,177],[188,148],[196,135]], label:[233,146] },
-    '일산동':   { area:'일산서구', p:[[216,258],[203,255],[178,238],[175,223],[200,180],[229,182],[267,242]], label:[218,197] },
-    '중산동':   { area:'일산동구', p:[[311,196],[274,240],[269,241],[231,181],[256,153],[308,182]], label:[260,173] },
-    '정발산동': { area:'일산동구', p:[[231,332],[218,261],[267,244],[272,247],[263,323]], label:[252,265] },
-    '장항동':   { area:'일산동구', p:[[148,401],[165,368],[212,362],[245,390],[249,446],[221,456],[177,442]], label:[205,379] },
-    '마두동':   { area:'일산동구', p:[[247,388],[214,360],[232,335],[264,326],[331,346],[306,371]], label:[262,339] },
-    '백석동':   { area:'일산동구', p:[[252,445],[248,390],[307,373],[299,447],[273,454]], label:[298,384] },
-    '산황동':   { area:'일산동구', p:[[301,447],[309,372],[333,347],[360,336],[380,374],[381,406],[365,436],[329,454]], label:[353,356] },
-    '풍동':     { area:'일산동구', p:[[359,334],[332,344],[265,323],[270,244],[274,243],[361,328]], label:[283,273] },
-    '식사동':   { area:'일산동구', p:[[362,327],[275,242],[314,198],[355,211],[391,248],[393,255],[376,311]], label:[336,222] },
-    '성석동':   { area:'일산동구', p:[[310,180],[258,151],[253,129],[255,124],[308,104],[318,107],[329,128]], label:[305,121] },
-    '설문동':   { area:'일산동구', p:[[347,63],[319,104],[309,100],[283,63],[314,12]], label:[315,33] },
-    '지영동':   { area:'일산동구', p:[[393,132],[332,126],[321,105],[350,64],[382,62],[403,86],[406,117]], label:[360,79] },
-    '문봉동':   { area:'일산동구', p:[[356,208],[314,195],[312,181],[331,129],[393,135],[394,146]], label:[342,146] },
-    '사리현동': { area:'일산동구', p:[[393,246],[358,209],[396,147],[428,189]], label:[398,175] }
+    '구산동': { area:'일산서구', p:[[59.8,228],[70.3,272.1],[59.8,279.8],[25.5,271.4],[20.6,233.6]], label:[41,258] },
+    '가좌동': { area:'일산서구', p:[[81.7,282.1],[67.2,215.5],[67.2,211.3],[93.2,179.1],[114,174.9],[174.3,222.8],[176.4,238.4],[93.2,284.1]], label:[99,253] },
+    '덕이동': { area:'일산서구', p:[[190.3,142.7],[205,178],[175.7,230.5],[106.2,175.6],[136.7,141.4]], label:[146,153] },
+    '법곶동': { area:'일산서구', p:[[77.7,311.6],[88.2,303.9],[95.9,306],[137.9,350.1],[143.5,362],[131.6,385.8],[111.3,392.8],[97.3,391.4],[69.3,374.6],[62.3,344.5]], label:[92,346] },
+    '대화동': { area:'일산서구', p:[[156.8,360],[82.4,283.2],[180,229.5],[211.7,251.4]], label:[176,292] },
+    '주엽동': { area:'일산서구', p:[[158,374.9],[148.3,354.2],[203.2,245.6],[220.3,248.1],[234.9,335.9],[214.2,366.4]], label:[184,312] },
+    '탄현동': { area:'일산서구', p:[[255.2,124.9],[261.3,151.7],[230.8,184.7],[195.4,182.2],[180.8,146.9],[190.5,131]], label:[213,145] },
+    '일산동': { area:'일산서구', p:[[215.8,266.1],[199.9,262.4],[169.4,241.7],[165.7,223.4],[196.2,170.9],[231.6,173.3],[278,246.5]], label:[210,203] },
+    '중산동': { area:'일산동구', p:[[312.6,196.1],[274.1,241.8],[268.9,242.9],[229.4,180.5],[255.4,151.4],[309.5,181.5]], label:[265,181] },
+    '정발산동': { area:'일산동구', p:[[227.7,342],[211.8,255.4],[271.6,234.7],[277.7,238.3],[266.7,331.1]], label:[243,262] },
+    '장항동': { area:'일산동구', p:[[136,399.4],[156.8,359.2],[214.1,351.9],[254.4,386],[259.2,454.3],[225.1,466.5],[171.4,449.5]], label:[180,374] },
+    '마두동': { area:'일산동구', p:[[242.4,395.1],[202.2,361],[224.1,330.5],[263.2,319.5],[344.9,343.9],[314.4,374.4]], label:[268,340] },
+    '백석동': { area:'일산동구', p:[[246.4,451.7],[241.5,384.6],[313.5,363.9],[303.7,454.2],[272,462.7]], label:[302,392] },
+    '산황동': { area:'일산동구', p:[[299.4,449],[307.7,371],[332.7,345],[360.8,333.5],[381.6,373],[382.6,406.3],[366,437.5],[328.5,456.2]], label:[367,388] },
+    '풍동': { area:'일산동구', p:[[371.3,340.7],[338.4,352.9],[256.6,327.3],[262.7,230.9],[267.6,229.7],[373.7,333.4]], label:[289,286] },
+    '식사동': { area:'일산동구', p:[[362.9,329.8],[272.4,241.4],[313,195.7],[355.6,209.2],[393,247.7],[395.1,255],[377.4,313.2]], label:[368,246] },
+    '성석동': { area:'일산동구', p:[[310.7,181.7],[256.6,151.5],[251.4,128.6],[253.5,123.4],[308.6,102.6],[319,105.7],[330.4,127.6]], label:[309,125] },
+    '설문동': { area:'일산동구', p:[[348.3,63.1],[319.2,105.7],[308.8,101.6],[281.7,63.1],[314,10]], label:[309,46] },
+    '지영동': { area:'일산동구', p:[[385.1,122.1],[342.4,117.9],[334.7,103.2],[355,74.5],[377.4,73.1],[392.1,89.9],[394.2,111.6]], label:[369,103] },
+    '문봉동': { area:'일산동구', p:[[354.3,195.1],[324.9,186],[323.5,176.2],[336.8,139.8],[380.2,144],[380.9,151.7]], label:[358,160] },
+    '사리현동': { area:'일산동구', p:[[393.2,231.4],[368.7,205.5],[395.3,162.1],[417.7,191.5]], label:[381,198] }
   };
 
-  const NB_FILL_S = ['#FFE9EF','#FFDCE6','#FFE4D8','#F7E4FF','#FFEDD6','#E8F3FF','#FFE9EF','#FFDCE6'];
-  const NB_FILL_D = ['#FFF3CC','#FFE7CE','#EAF6D8','#E3F2FF','#F3E6FF','#FFEDD6','#DFF5E8','#FFE7CE','#F4ECD8','#E8EFFE','#FFF0D8','#F1E7FF','#E7F6E4'];
 
   const BASE = [
     /* ---------- 일산동구 ---------- */
-    { id:'madoo', name:'마두청소년수련관', area:'일산동구', dong:'마두동', cat:'play', emoji:'🕹️', pin:[245,357],
+    { id:'madoo', name:'마두청소년수련관', area:'일산동구', dong:'마두동', cat:'play', emoji:'🕹️', pin:[238,367.3],
       line:'5층짜리 청소년 아지트. 보드게임·루프탑·암벽장 다 있음',
       why:'1층 "뒹굴"에는 보드게임이랑 소파, 옥상 "마루"는 노을 보기 좋아요. 클라이밍·방송댄스도 여기서 배우고 스터디룸은 무료예요. 하루 종일 있어도 눈치 안 보이는 게 제일 좋음.',
       tip:'월~토 09:00~21:00 · 일·공휴일 휴관 · 이용 무료',
       addr:'일산동구 일산로 220 (마두동)', kw:'마두청소년수련관', tag:'무료',
       tags:['무료','보드게임','자습','스터디룸','암벽','댄스'] },
 
-    { id:'aram', name:'고양아람누리', area:'일산동구', dong:'마두동', cat:'play', emoji:'🎭', pin:[281,355],
+    { id:'aram', name:'고양아람누리', area:'일산동구', dong:'마두동', cat:'play', emoji:'🎭', pin:[273.9,368.9],
       line:'정발산역 1분, 공연·전시·도서관이 한 건물에',
       why:'아람극장·음악당·미술관에 도서관까지 있어서 하루 코스로 완벽해요. 청소년 할인 공연이 자주 열리니 예매 전에 가격표를 꼭 확인해 보세요.',
       tip:'정발산역 3번 출구 도보 1분 · 공연 일정은 artgy.or.kr',
       addr:'일산동구 중앙로 1286 (마두동)', kw:'고양아람누리',
       tags:['공연','전시','도서관','청소년할인'] },
 
-    { id:'blueweed', name:'블루위드포터리', area:'일산동구', dong:'마두동', cat:'make', emoji:'🏺', pin:[311,351],
+    { id:'blueweed', name:'블루위드포터리', area:'일산동구', dong:'마두동', cat:'make', emoji:'🏺', pin:[314.5,360],
       line:'마두동 도자기 공방, 전기물레로 머그·찻잔 만들기',
       why:'원데이 물레체험은 6만 원·2시간 코스로 머그나 찻잔을 직접 만들어요. 손으로 빚는 핸드빌딩 수업도 있어서 처음이어도 부담이 없어요. 작품은 가마를 거쳐 나중에 찾아요.',
       tip:'정발산로196번길 16-2 1층(마두동 897-17) · 월요일 휴무 · 물레체험 60,000원(2시간) · 031-924-3399',
       addr:'일산동구 정발산로196번길 16-2 (마두동)', kw:'블루위드포터리', tag:'유료',
       tags:['공방','도자기','원데이','물레','체험'] },
 
-    { id:'heendol', name:'고양시흰돌종합사회복지관', area:'일산동구', dong:'백석동', cat:'work', emoji:'🌱', pin:[259,400],
+    { id:'heendol', name:'고양시흰돌종합사회복지관', area:'일산동구', dong:'백석동', cat:'work', emoji:'🌱', pin:[256.9,400.8],
       line:'백석동 봉사·진로 창구, 학교 봉사시간 채우기 좋아요',
       why:'지역 행사 스태프, 학습 도우미 같은 봉사가 꾸준히 열려요. 백석역·마두역 사이에 있어서 학원 가는 길에 들르기 좋아요.',
       tip:'봉사 신청은 1365 자원봉사 포털에서 검색 · 031-905-3400',
       addr:'일산동구 장백로 61 (백석동)', kw:'고양시흰돌종합사회복지관',
       tags:['봉사','1365','진로','봉사시간'] },
 
-    { id:'hwaryu', name:'화류목공방', area:'일산동구', dong:'백석동', cat:'make', emoji:'🪵', pin:[273,428],
+    { id:'hwaryu', name:'화류목공방', area:'일산동구', dong:'백석동', cat:'make', emoji:'🪵', pin:[272,431],
       line:'백석동 목공예 공방, 나무 소품 만드는 작업실',
       why:'강촌마을 골목에 있는 목공방이에요. 원목을 재단하고 다듬어 생활 소품을 만드는 작업을 해요. 수업·체험은 인원과 재료에 따라 달라서 전화로 먼저 물어보는 게 빨라요.',
       tip:'강촌로26번길 15-4 (백석동 1414-6) · 체험·수업 문의 010-5151-0209',
       addr:'일산동구 강촌로26번길 15-4 (백석동)', kw:'화류목공방',
       tags:['공방','목공','체험','원데이'] },
 
-    { id:'lake', name:'일산호수공원', area:'일산동구', dong:'장항동', cat:'play', emoji:'🌊', pin:[176,397],
+    { id:'lake', name:'일산호수공원', area:'일산동구', dong:'장항동', cat:'play', emoji:'🌊', pin:[164.2,402.6],
       line:'노래하는 분수대·자전거·피크닉, 일산의 기본 놀이터',
       why:'친구랑 자전거 타고, 돗자리 펴고 치킨 먹고, 저녁엔 분수 쇼까지. 돈 안 들고 하루 종일 놀 수 있는 곳 1순위예요.',
       tip:'정발산역 1번 출구 도보 10분 · 입장 무료',
       addr:'일산동구 호수로 595 (장항동)', kw:'일산호수공원', tag:'무료',
       tags:['무료','자전거','피크닉','분수','산책'] },
 
-    { id:'lafesta', name:'라페스타·웨스턴돔 카페거리', area:'일산동구', dong:'장항동', cat:'work', emoji:'☕', pin:[192,423],
+    { id:'lafesta', name:'라페스타·웨스턴돔 카페거리', area:'일산동구', dong:'장항동', cat:'work', emoji:'☕', pin:[189.7,426.3],
       line:'카페·베이커리·영화관이 모여 있는 서비스 직업 현장',
       why:'커피 만드는 사람, 빵 굽는 사장님, 영화관 스태프가 실제로 어떻게 일하는지 눈으로 볼 수 있는 동네예요. 서비스·외식 분야가 궁금하면 주말에 한 바퀴 돌아보기 좋아요.',
       tip:'정발산역~주엽역 사이 도보 10분 · 가게별 영업시간 확인',
       addr:'일산동구 장항동 라페스타·웨스턴돔 일대', kw:'라페스타',
       tags:['카페','진로','서비스직업','영화관'] },
 
-    { id:'bamdani', name:'밤리단보넷길', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨', pin:[245,297],
+    { id:'bamdani', name:'밤리단보넷길', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨', pin:[244.8,299.3],
       line:'정발산동 공방·소품샵·카페 골목, 사진 찍기 좋은 거리',
       why:'도자기·가죽·향수 공방이 골목마다 붙어 있어서 원데이 클래스 찾기 좋아요. 고양시 관광특화거리로 지정된 동네라 주말엔 사람이 많으니 오전에 가면 한산해요.',
       tip:'정발산동 1299 일대(밤가시마을) · 공방 클래스는 인스타 DM 예약이 많음',
       addr:'일산동구 정발산동 1299', kw:'밤리단길',
       tags:['공방','원데이','소품샵','사진','가죽','향수'] },
 
-    { id:'sinaetmul', name:'시냇물공방', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🫖', pin:[235,325],
+    { id:'sinaetmul', name:'시냇물공방', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🫖', pin:[236.6,327.5],
       line:'정발산동 도자기 공방, 물레+핸드빌딩 원데이 클래스',
       why:'한 번에 물레와 핸드빌딩을 둘 다 해보고 컵·접시 두 개를 만드는 원데이 수업이 있어요. 작품은 가마를 거쳐 한 달쯤 뒤에 찾아요. 공방 앞에 주차 두 대 정도 가능해요.',
       tip:'무궁화로141번길 46 1층 · 화요일 휴무 · 10:00~18:00(토요일 17:00까지) · 원데이 50,000원 · 0507-1371-5351',
       addr:'일산동구 무궁화로141번길 46 1층 (정발산동 1164-12)', kw:'시냇물공방', tag:'유료',
       tags:['공방','도자기','원데이','물레','체험'] },
 
-    { id:'poong', name:'풍동도서관', area:'일산동구', dong:'풍동', cat:'study', emoji:'📕', pin:[289,305],
+    { id:'poong', name:'풍동도서관', area:'일산동구', dong:'풍동', cat:'study', emoji:'📕', pin:[285.9,315.4],
       line:'풍동 숲속마을의 이른 아침부터 열리는 도서관',
       why:'평일 7시에 문을 열어서 등교 전이나 방과 후 짧게 들르기 좋아요. 숲속마을 안이라 주변이 조용해서 집중이 잘 돼요.',
       tip:'평일 07:00~23:00 · 월·일 휴관 · 031-8075-9148',
       addr:'일산동구 숲속마을로 108 (풍동)', kw:'고양시립 풍동도서관',
       tags:['도서관','자습','독서','시험기간'] },
 
-    { id:'soyegong', name:'소예공 도자기공방', area:'일산동구', dong:'풍동', cat:'make', emoji:'🍵', pin:[317,317],
+    { id:'soyegong', name:'소예공 도자기공방', area:'일산동구', dong:'풍동', cat:'make', emoji:'🍵', pin:[320.1,314],
       line:'풍동 숲속마을 도자기 공방, 정규수업·원데이 둘 다',
       why:'핸드빌딩과 전기물레 정규수업, 하루짜리 원데이 수업을 같이 열어요. 숲속마을 안이라 조용하고 차로 찾아가기 편해요.',
       tip:'숲속마을1로48번길 50 · 화~토 10:00~18:30 · 월요일 휴무 · 070-7797-4284',
       addr:'일산동구 숲속마을1로48번길 50 (풍동)', kw:'소예공 도자기공방', tag:'유료',
       tags:['공방','도자기','원데이','물레','체험'] },
 
-    { id:'sisa', name:'식사동 구제거리', area:'일산동구', dong:'식사동', cat:'play', emoji:'👕', pin:[307,242],
+    { id:'sisa', name:'식사동 구제거리', area:'일산동구', dong:'식사동', cat:'play', emoji:'👕', pin:[305.7,241.4],
       line:'한 장에 몇 천 원, 보물찾기하듯 옷 고르는 구제 상가',
       why:'국내 최대 구제의류 거리라 창고형 매장이 수십 개예요. 친구들이랑 서로 옷 골라주면서 놀기 좋고 3만 원이면 한 계절 옷이 나와요. 교환·환불이 안 되니 꼭 입어보고 사기!',
       tip:'대부분 정찰제 · 매장별 주차 가능 · 환불 불가 매장 많음',
       addr:'일산동구 식사동 구제거리 일대', kw:'식사동 구제거리',
       tags:['구제','쇼핑','보물찾기','옷'] },
 
-    { id:'mwomandeul', name:'뭐만들까공방', area:'일산동구', dong:'산황동', cat:'make', emoji:'🧶', pin:[327,420],
+    { id:'mwomandeul', name:'뭐만들까공방', area:'일산동구', dong:'산황동', cat:'make', emoji:'🧶', pin:[326.4,420.9],
       line:'산황동 골목의 공예 공방, 체험은 전화로 예약',
       why:'고일로252번길 조용한 골목에 있는 공방이에요. 만들기 수업은 인원과 재료에 따라 달라서 전화로 먼저 물어보는 게 빨라요. 버스로 백석동에서 금방 와요.',
       tip:'고일로252번길 102 (산황동 766-5) · 수업·체험 문의 031-908-8646',
       addr:'일산동구 고일로252번길 102 (산황동)', kw:'뭐만들까공방',
       tags:['공방','공예','체험','원데이'] },
 
-    { id:'gobong', name:'고봉산 둘레길', area:'일산동구', dong:'성석동', cat:'play', emoji:'⛰️', pin:[298,147],
+    { id:'gobong', name:'고봉산 둘레길', area:'일산동구', dong:'성석동', cat:'play', emoji:'⛰️', pin:[300.2,153.3],
       line:'성석동·설문동을 감싸는 동네 뒷산, 왕복 1시간 코스',
       why:'정상에서 일산 아파트 숲이 한눈에 보여서 사진 맛집이에요. 운동화만 있으면 오를 수 있는 난이도라 친구랑 수다 떨며 걷기 좋아요.',
       tip:'성석동·설문동 일대 등산로 · 왕복 1~1.5시간 · 무료',
       addr:'일산동구 성석동 일대', kw:'고봉산 등산로', tag:'무료',
       tags:['무료','등산','산책','사진'] },
 
-    { id:'modang', name:'모당공원작은도서관', area:'일산동구', dong:'중산동', cat:'study', emoji:'🌳', pin:[273,207],
+    { id:'modang', name:'모당공원작은도서관', area:'일산동구', dong:'중산동', cat:'study', emoji:'🌳', pin:[275.1,209.5],
       line:'중산동 공원 안 작은도서관, 숙제하러 딱 좋은 곳',
       why:'공원 한가운데라 창밖이 초록색이에요. 규모는 작지만 자리 잡고 숙제하기 좋고, 끝나고 공원에서 놀 수 있어요.',
       tip:'평일·토 09:00~18:00 · 월·일 휴관',
       addr:'일산동구 중산로 73-2 (중산동)', kw:'모당공원작은도서관',
       tags:['도서관','자습','공원','숙제'] },
 
-    { id:'yongwoo', name:'용우공방', area:'일산동구', dong:'설문동', cat:'make', emoji:'🪑', pin:[314,67],
+    { id:'yongwoo', name:'용우공방', area:'일산동구', dong:'설문동', cat:'make', emoji:'🪑', pin:[314,67.2],
       line:'설문동 안쪽 한적한 공방, 방문 전 전화 확인',
       why:'설문동 안쪽에 있는 공방이에요. 수업·체험 여부와 시간은 그때그때 달라서 방문 전에 전화로 확인하는 게 좋아요. 동네가 한적해서 조용히 작업하기 좋아요.',
       tip:'설문동 356 · 수업·체험 문의 031-946-2441',
@@ -856,84 +867,84 @@
       tags:['공방','체험','고봉산'] },
 
     /* ---------- 일산서구 ---------- */
-    { id:'sg-center', name:'일산서구청소년수련관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🧑‍💼', pin:[201,225],
+    { id:'sg-center', name:'일산서구청소년수련관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🧑‍💼', pin:[196,228],
       line:'현장직업체험·진로진학상담·창업동아리까지 한 번에',
       why:'진짜 직업을 미리 경험해 보고 싶을 때 가는 곳. 대학생 멘토단 상담이 무료라 진학 고민 들고 가기 좋아요. 청소년 창업·스타트업 프로그램도 여기서 열려요.',
       tip:'진로진학상담은 전화 예약(031-995-4180) · 프로그램은 홈페이지 공지',
       addr:'일산서구 일산로 586 (일산동)', kw:'일산서구청소년수련관',
       tags:['진로','직업체험','진학상담','창업','무료상담'] },
 
-    { id:'ilsan-welfare', name:'고양시일산종합사회복지관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🤝', pin:[231,227],
+    { id:'ilsan-welfare', name:'고양시일산종합사회복지관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🤝', pin:[230.1,236.2],
       line:'봉사·실습 경험 쌓기 좋은 동네 복지관',
       why:'청소년 자원봉사로 시작해서 진로 실습까지 이어가기 좋아요. 학교 제출용 봉사 확인서도 챙길 수 있고 일산역에서 걸어서 5분이라 접근성이 좋아요.',
       tip:'일산역 2번 출구 도보 5분 · 봉사 문의 031-975-3322',
       addr:'일산서구 고양대로 654 (일산동)', kw:'고양시일산종합사회복지관',
       tags:['봉사','1365','진로','봉사시간'] },
 
-    { id:'artspace', name:'일산문화예술창작소', area:'일산서구', dong:'일산동', cat:'make', emoji:'🏛️', pin:[259,239],
+    { id:'artspace', name:'일산문화예술창작소', area:'일산서구', dong:'일산동', cat:'make', emoji:'🏛️', pin:[262.2,240.9],
       line:'옛 농협 창고를 고친 시립 창작공간, 도자기·공예 수업',
       why:'1971년 지은 일산농협 양곡창고를 고양시가 사들여 2024년에 문화공간으로 고쳤어요. 전시장·공유주방·지하 다목적실이 있어서 청소년 동아리 행사나 전시도 열 수 있고, 도자기 같은 원데이 프로그램은 고양시 통합예약에서 무료로 접수해요(정원 20명 안팎).',
       tip:'일산동 655-209(일중로15번길 43) · 프로그램은 고양시 통합예약(goyang.go.kr)에서 접수 · 무료',
       addr:'일산서구 일중로15번길 43 (일산동 655-209)', kw:'일산문화예술창작소', tag:'무료',
       tags:['무료','공방','도자기','원데이','공예','시립'] },
 
-    { id:'songpo', name:'송포청소년문화의집', area:'일산서구', dong:'대화동', cat:'make', emoji:'🛠️', pin:[115,288],
+    { id:'songpo', name:'송포청소년문화의집', area:'일산서구', dong:'대화동', cat:'make', emoji:'🛠️', pin:[110.8,288],
       line:'3D프린터·레고코딩·스마트팜 있는 진짜 만들기 놀이터',
       why:'메이커존에 장비가 다 있어서 손으로 뭔가 만들고 싶은 날 최고예요. 3D 프로그램, 스마트팜, 환경 프로그램까지 취향대로 골라 들을 수 있어요.',
       tip:'프로그램 접수는 홈페이지 공지 확인 · 031-995-4240',
       addr:'일산서구 대화1로 77 (대화동)', kw:'송포청소년문화의집',
       tags:['메이커','3D프린터','코딩','스마트팜','무료'] },
 
-    { id:'aqua', name:'한화 아쿠아플라넷 일산', area:'일산서구', dong:'대화동', cat:'play', emoji:'🐠', pin:[143,300],
+    { id:'aqua', name:'한화 아쿠아플라넷 일산', area:'일산서구', dong:'대화동', cat:'play', emoji:'🐠', pin:[133,310.7],
       line:'대화동 실내 아쿠아리움, 비 오는 날 플랜 B로 딱',
       why:'더 아쿠아·더 정글·더 스카이팜까지 세 구역이라 2시간은 금방 가요. 실내라 여름·겨울·비 오는 날에도 무조건 성공하는 코스예요.',
       tip:'정상가 35,000원 · 13세 이하 10% 할인 · 주차 3시간 무료',
       addr:'일산서구 한류월드로 282 (대화동)', kw:'아쿠아플라넷 일산', tag:'유료',
       tags:['아쿠아리움','실내','비오는날','데이트'] },
 
-    { id:'onemount', name:'원마운트', area:'일산서구', dong:'대화동', cat:'play', emoji:'⛷️', pin:[155,328],
+    { id:'onemount', name:'원마운트', area:'일산서구', dong:'대화동', cat:'play', emoji:'⛷️', pin:[153.6,332.8],
       line:'365일 눈·물 테마파크에 쇼핑몰까지 붙은 복합공간',
       why:'스노우파크는 사계절 눈썰매, 워터파크는 여름 필수 코스예요. 놀고 나서 쇼핑몰에서 밥 먹고 영화까지 한 동선으로 끝낼 수 있어요.',
       tip:'주엽역 2번 출구 직진 도보 15분 · 1566-2232',
       addr:'일산서구 한류월드로 300 (대화동)', kw:'원마운트', tag:'유료',
       tags:['스노우파크','워터파크','실내','쇼핑몰'] },
 
-    { id:'kintex', name:'킨텍스', area:'일산서구', dong:'대화동', cat:'make', emoji:'🎪', pin:[173,268],
+    { id:'kintex', name:'킨텍스', area:'일산서구', dong:'대화동', cat:'make', emoji:'🎪', pin:[177.6,253.6],
       line:'전시회·박람회·체험 부스가 매주 바뀌는 대형 전시장',
       why:'주말마다 열리는 전시가 달라서 갈 때마다 새로워요. 진로·취업 박람회부터 웹툰·게임·반려동물 전시까지 청소년 취향 행사가 자주 열려요.',
       tip:'행사 일정은 킨텍스 홈페이지 캘린더 확인 · 행사별 입장료 다름',
       addr:'일산서구 킨텍스로 217-59 (대화동)', kw:'킨텍스',
       tags:['전시','박람회','체험부스','진로박람회'] },
 
-    { id:'tanhyeon', name:'탄현청소년문화의집', area:'일산서구', dong:'탄현동', cat:'make', emoji:'🤖', pin:[222,162],
+    { id:'tanhyeon', name:'탄현청소년문화의집', area:'일산서구', dong:'탄현동', cat:'make', emoji:'🤖', pin:[224.2,169.9],
       line:'생성형 AI·디지털 교육에 버스킹까지 하는 문화의집',
       why:'요즘 뜨는 AI 툴을 직접 써보는 수업이 열려요. 자율동아리랑 별빛청소년 버스킹도 있어서 만들고 싶은 것도, 보여주고 싶은 것도 여기서 시작해요.',
       tip:'디지털 교육 일정은 홈페이지 공지 · 031-995-4220',
       addr:'일산서구 일현로 97-11 (탄현동)', kw:'탄현청소년문화의집',
       tags:['AI','코딩','버스킹','동아리','무료'] },
 
-    { id:'deogi', name:'덕이도서관', area:'일산서구', dong:'덕이동', cat:'study', emoji:'📖', pin:[139,174],
+    { id:'deogi', name:'덕이도서관', area:'일산서구', dong:'덕이동', cat:'study', emoji:'📖', pin:[136.2,181.2],
       line:'아침 7시부터 밤 11시까지 열려 있는 공부 베이스캠프',
       why:'열람석 168석에 장서 8만 권대예요. 학교 끝나고 늦게까지 앉아 있기 좋고, 하이파크시티라 조용해서 집중이 잘 돼요.',
       tip:'평일 07:00~23:00 · 월·일 휴관 · 031-8075-9320',
       addr:'일산서구 하이파크로 128 (덕이동)', kw:'고양시립 덕이도서관',
       tags:['도서관','자습','독서','시험기간'] },
 
-    { id:'aria', name:'아리아공방', area:'일산서구', dong:'덕이동', cat:'make', emoji:'🪵', pin:[167,188],
+    { id:'aria', name:'아리아공방', area:'일산서구', dong:'덕이동', cat:'make', emoji:'🪵', pin:[168.4,190.2],
       line:'덕이동 목공예 공방, 원목 소품 만드는 작업실',
       why:'하이파크시티 근처 목공방이에요. 원목을 다듬어 생활 소품을 만드는 작업을 해요. 수업·체험은 전화로 문의하면 되고, 평일 낮에 주로 열어요.',
       tip:'신덕로2번길 34-9 (덕이동 792-1 1층) · 평일 09:00~18:00 · 010-9119-4666',
       addr:'일산서구 신덕로2번길 34-9 (덕이동)', kw:'아리아공방',
       tags:['공방','목공','체험','원데이'] },
 
-    { id:'gajwa', name:'가좌도서관', area:'일산서구', dong:'가좌동', cat:'study', emoji:'📚', pin:[94,219],
+    { id:'gajwa', name:'가좌도서관', area:'일산서구', dong:'가좌동', cat:'study', emoji:'📚', pin:[91.2,214.6],
       line:'가좌동 골목의 조용한 동네 도서관',
       why:'집 근처에서 조용히 숙제하기 좋은 규모예요. 주말엔 좌석이 금방 차니까 오전에 가는 게 이득이에요.',
       tip:'금요일 휴관 · 031-8075-9380',
       addr:'일산서구 가좌3로 16 (가좌동)', kw:'고양시립 가좌도서관',
       tags:['도서관','자습','독서'] },
 
-    { id:'juyeop-lib', name:'주엽어린이도서관', area:'일산서구', dong:'주엽동', cat:'study', emoji:'🧸', pin:[187,340],
+    { id:'juyeop-lib', name:'주엽어린이도서관', area:'일산서구', dong:'주엽동', cat:'study', emoji:'🧸', pin:[188.9,344.4],
       line:'주엽동 3층 도서관, 시험 기간 임시 공부방으로 딱',
       why:'책 10만 권 규모라 자료 찾기 편하고 주엽역 근처라 학원 끝나고 들르기 좋아요. 조용한 열람실이 잘 되어 있어요.',
       tip:'금요일 휴관 · 031-8075-9168',
@@ -943,7 +954,7 @@
 
   /* ================= 상태 ================= */
   const KEY = 'bom.ilsanYouthMap.v1';
-  const state = { cat:'all', area:'all', dong:null, q:'', heartOnly:false };
+  const state = { cat:'all', area:'all', dong:null, q:'', wishOnly:false };
   let S = load();
   let lastDrawn = null;
   let selectedPin = null;
@@ -952,14 +963,17 @@
   function load(){
     try{
       const raw = localStorage.getItem(KEY);
-      if(!raw) return { stamps:[], hearts:[], custom:[] };
+      if(!raw) return { wish:[], custom:[] };
       const o = JSON.parse(raw) || {};
+      // 예전 '도장(stamps) + 찜(hearts)' 기록은 '가볼 곳(wish)' 하나로 합쳐서 이어받는다
+      const wish = Array.isArray(o.wish) ? o.wish.slice() : [];
+      [].concat(Array.isArray(o.stamps) ? o.stamps : [], Array.isArray(o.hearts) ? o.hearts : [])
+        .forEach(function(id){ if(wish.indexOf(id) < 0) wish.push(id); });
       return {
-        stamps: Array.isArray(o.stamps) ? o.stamps : [],
-        hearts: Array.isArray(o.hearts) ? o.hearts : [],
+        wish: wish,
         custom: Array.isArray(o.custom) ? o.custom : []
       };
-    }catch(e){ return { stamps:[], hearts:[], custom:[] }; }
+    }catch(e){ return { wish:[], custom:[] }; }
   }
   function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
@@ -993,39 +1007,76 @@
     return d + 'Z';
   }
 
+  /* 동별 스티커 색 — 쨍한 팝 컬러 (서구=핑크·라임 계열 / 동구=민트·스카이 계열) */
+  const NB_FILL = {
+    '구산동':'#A98BFF','가좌동':'#FF9AC8','법곶동':'#6BE3E0','덕이동':'#FFD400',
+    '대화동':'#C8FF00','주엽동':'#FF6F91','탄현동':'#5FD0FF','일산동':'#FFA04D',
+    '정발산동':'#5EF0BE','마두동':'#C8FF00','장항동':'#5FD0FF','백석동':'#FFD400',
+    '산황동':'#FF9AC8','풍동':'#A98BFF','중산동':'#FFE680','식사동':'#FFE680',
+    '성석동':'#5EF0BE','설문동':'#FFC08A','지영동':'#FFE680','문봉동':'#A8E0FF',
+    '사리현동':'#FFC08A'
+  };
+
+  function polyArea(pts){
+    let s = 0;
+    for(let i = 0; i < pts.length; i++){
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      s += a[0] * b[1] - b[0] * a[1];
+    }
+    return Math.abs(s / 2);
+  }
+
   function buildMap(){
     const svg = $('#map');
     const NS = 'http://www.w3.org/2000/svg';
+    const vb = (svg.getAttribute('viewBox') || '0 0 439 468').trim().split(/\s+/).map(Number);
+    const VX = vb[0], VY = vb[1], VW = vb[2], VH = vb[3];
+
+    // 배경 — 버터옐로우 종이 위 점 격자
     const dots = document.createElementNS(NS, 'pattern');
     dots.setAttribute('id', 'dotgrid');
-    dots.setAttribute('width', '12'); dots.setAttribute('height', '12');
+    dots.setAttribute('width', '13'); dots.setAttribute('height', '13');
     dots.setAttribute('patternUnits', 'userSpaceOnUse');
     const dc = document.createElementNS(NS, 'circle');
-    dc.setAttribute('cx', '2'); dc.setAttribute('cy', '2'); dc.setAttribute('r', '1');
-    dc.setAttribute('fill', '#111'); dc.setAttribute('opacity', '.09');
+    dc.setAttribute('cx', '2.4'); dc.setAttribute('cy', '2.4'); dc.setAttribute('r', '1.15');
+    dc.setAttribute('fill', '#111'); dc.setAttribute('opacity', '.13');
     dots.appendChild(dc);
     const defs = document.createElementNS(NS, 'defs');
     defs.appendChild(dots); svg.appendChild(defs);
 
     const bg = document.createElementNS(NS, 'rect');
-    bg.setAttribute('width', '439'); bg.setAttribute('height', '468');
+    bg.setAttribute('x', VX); bg.setAttribute('y', VY);
+    bg.setAttribute('width', VW); bg.setAttribute('height', VH);
     bg.setAttribute('fill', 'url(#dotgrid)');
     svg.appendChild(bg);
 
-    // 동네 모양 — 일산서구는 보라 테두리, 일산동구는 주황 테두리 (현장 지도 색 구분)
+    // 동네 스티커 — 넓은 외곽부터 깔고, 작은 핵심 동네를 맨 위에 올린다
     const shapes = document.createElementNS(NS, 'g');
     shapes.setAttribute('id', 'shapes');
-    let si = 0, di = 0;
-    Object.keys(NB).forEach(function(dong){
+    const order = Object.keys(NB).slice().sort(function(a, b){
+      return polyArea(NB[b].p) - polyArea(NB[a].p);
+    });
+    order.forEach(function(dong){
       const nb = NB[dong];
-      const west = nb.area === '일산서구';
-      const fill = west ? NB_FILL_S[si++ % NB_FILL_S.length] : NB_FILL_D[di++ % NB_FILL_D.length];
+      const d = roundedPath(nb.p, 11);
+      const fill = NB_FILL[dong] || '#FFE14D';
+
+      const shadow = document.createElementNS(NS, 'path');
+      shadow.setAttribute('d', d); shadow.setAttribute('fill', '#111');
+      shadow.setAttribute('class', 'nb-shadow');
+      shadow.setAttribute('transform', 'translate(3.4,4.2)');
+      shapes.appendChild(shadow);
+
+      const halo = document.createElementNS(NS, 'path');
+      halo.setAttribute('d', d); halo.setAttribute('fill', '#FFFDF6');
+      halo.setAttribute('stroke', '#FFFDF6'); halo.setAttribute('stroke-width', '8');
+      halo.setAttribute('stroke-linejoin', 'round');
+      halo.setAttribute('class', 'nb-halo');
+      shapes.appendChild(halo);
+
       const p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', roundedPath(nb.p, 6));
+      p.setAttribute('d', d);
       p.setAttribute('fill', fill);
-      p.setAttribute('stroke', west ? '#7C3AED' : '#E4572E');
-      p.setAttribute('stroke-width', '2.2');
-      p.setAttribute('stroke-linejoin', 'round');
       p.setAttribute('class', 'nb');
       p.setAttribute('data-dong', dong);
       p.setAttribute('role', 'button');
@@ -1035,47 +1086,69 @@
     });
     svg.appendChild(shapes);
 
-    const labels = document.createElementNS(NS, 'g');
-    labels.setAttribute('id', 'nbLabels');
-    svg.appendChild(labels);
-
-    // 구 스티커
-    function regionTag(x, y, text, rot, fill){
+    // 구 스티커 (두 구를 나눠 주는 큰 스티커)
+    function regionTag(x, y, text, rot, fill, ink){
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'region-tag');
       g.setAttribute('transform', 'translate(' + x + ',' + y + ') rotate(' + rot + ')');
-      const rw = text.length * 11 + 16;
+      const rw = text.length * 12.6 + 20;
+      const sh = document.createElementNS(NS, 'rect');
+      sh.setAttribute('x', -rw / 2 + 2.6); sh.setAttribute('y', -12 + 3);
+      sh.setAttribute('width', rw); sh.setAttribute('height', 26);
+      sh.setAttribute('rx', '8'); sh.setAttribute('fill', '#111');
       const rect = document.createElementNS(NS, 'rect');
-      rect.setAttribute('x', -rw / 2); rect.setAttribute('y', -11);
-      rect.setAttribute('width', rw); rect.setAttribute('height', 22);
-      rect.setAttribute('rx', '6'); rect.setAttribute('fill', fill);
-      rect.setAttribute('stroke', '#111'); rect.setAttribute('stroke-width', '2');
+      rect.setAttribute('x', -rw / 2); rect.setAttribute('y', -12);
+      rect.setAttribute('width', rw); rect.setAttribute('height', 26);
+      rect.setAttribute('rx', '8'); rect.setAttribute('fill', fill);
+      rect.setAttribute('stroke', '#111'); rect.setAttribute('stroke-width', '2.6');
       const t = document.createElementNS(NS, 'text');
-      t.setAttribute('x', '0'); t.setAttribute('y', '4.5');
-      t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '11');
-      t.setAttribute('font-weight', '900'); t.setAttribute('letter-spacing', '-.6');
-      t.setAttribute('fill', '#111'); t.textContent = text;
-      g.appendChild(rect); g.appendChild(t); svg.appendChild(g);
+      t.setAttribute('x', '0'); t.setAttribute('y', '5.4');
+      t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '12');
+      t.setAttribute('font-weight', '900'); t.setAttribute('letter-spacing', '-.7');
+      t.setAttribute('fill', ink || '#111'); t.textContent = text;
+      g.appendChild(sh); g.appendChild(rect); g.appendChild(t); svg.appendChild(g);
     }
-    regionTag(56, 137, '일산서구', -5, '#FF9FB4');
-    regionTag(238, 79, '일산동구', -3, '#9CC2FF');
+    regionTag(72, 38, '일산서구', -6, '#FF6F91', '#FFFDF6');
+    regionTag(381, 16, '일산동구', 3, '#2D9CFF', '#FFFDF6');
+
+    // 빈 모서리 장식 스파클
+    function spark(x, y, s, color, rot){
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'map-spark');
+      t.setAttribute('x', x); t.setAttribute('y', y);
+      t.setAttribute('font-size', s); t.setAttribute('fill', color);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('transform', 'rotate(' + (rot || 0) + ' ' + x + ' ' + y + ')');
+      t.textContent = '✦';
+      svg.appendChild(t);
+    }
+    spark(30, 120, 20, '#FF5E7E', -8);
+    spark(118, 40, 14, '#2D9CFF', 10);
+    spark(330, 78, 16, '#FF5E7E', 0);
+    spark(40, 400, 15, '#8B5CF6', 12);
+    spark(404, 300, 18, '#8B5CF6', -6);
 
     // 나침반
     const comp = document.createElementNS(NS, 'g');
-    comp.setAttribute('transform', 'translate(24,32)');
-    comp.setAttribute('opacity', '.5');
+    comp.setAttribute('transform', 'translate(30,432)');
+    comp.setAttribute('opacity', '.45');
     const cc1 = document.createElementNS(NS, 'path');
-    cc1.setAttribute('d', 'M0,-13 L5,4 L0,0 L-5,4 Z');
+    cc1.setAttribute('d', 'M0,-15 L6,5 L0,0 L-6,5 Z');
     cc1.setAttribute('fill', '#111');
     const cc2 = document.createElementNS(NS, 'text');
-    cc2.setAttribute('y', '-16'); cc2.setAttribute('text-anchor', 'middle');
-    cc2.setAttribute('font-size', '7'); cc2.setAttribute('font-weight', '900');
+    cc2.setAttribute('y', '-18'); cc2.setAttribute('text-anchor', 'middle');
+    cc2.setAttribute('font-size', '9'); cc2.setAttribute('font-weight', '900');
     cc2.textContent = 'N';
     comp.appendChild(cc1); comp.appendChild(cc2); svg.appendChild(comp);
 
     const pins = document.createElementNS(NS, 'g');
     pins.setAttribute('id', 'pins');
     svg.appendChild(pins);
+
+    // 동네 이름은 핀 위에 올린다 — 작은 동네에서도 이름이 가려지지 않게
+    const labels = document.createElementNS(NS, 'g');
+    labels.setAttribute('id', 'nbLabels');
+    svg.appendChild(labels);
 
     const tipLayer = document.createElementNS(NS, 'g');
     tipLayer.setAttribute('id', 'pinTip');
@@ -1100,13 +1173,13 @@
       if(c > 0){
         const cg = document.createElementNS(NS, 'g');
         cg.setAttribute('class', 'nb-count');
-        cg.setAttribute('transform', 'translate(' + (lp[0] + dong.length * 4.9 + 6.5) + ',' + (lp[1] - 3.5) + ')');
+        cg.setAttribute('transform', 'translate(' + (lp[0] + dong.length * 7.4 + 10) + ',' + (lp[1] - 5.2) + ')');
         const cc = document.createElementNS(NS, 'circle');
-        cc.setAttribute('r', '5.6'); cc.setAttribute('fill', '#C8FF00');
-        cc.setAttribute('stroke', '#111'); cc.setAttribute('stroke-width', '1.4');
+        cc.setAttribute('r', '8.6'); cc.setAttribute('fill', '#C8FF00');
+        cc.setAttribute('stroke', '#111'); cc.setAttribute('stroke-width', '1.8');
         const ct = document.createElementNS(NS, 'text');
-        ct.setAttribute('y', '2.5'); ct.setAttribute('text-anchor', 'middle');
-        ct.setAttribute('font-size', '7'); ct.setAttribute('font-weight', '900');
+        ct.setAttribute('y', '3.7'); ct.setAttribute('text-anchor', 'middle');
+        ct.setAttribute('font-size', '10.5'); ct.setAttribute('font-weight', '900');
         ct.setAttribute('fill', '#111');
         ct.textContent = c;
         cg.appendChild(cc); cg.appendChild(ct); g.appendChild(cg);
@@ -1124,11 +1197,11 @@
       return (a.id === selectedPin ? 1 : 0) - (b.id === selectedPin ? 1 : 0);
     });
     spots.forEach(function(sp){
-      const on = matches(sp), stamped = S.stamps.indexOf(sp.id) >= 0;
+      const on = matches(sp), wished = S.wish.indexOf(sp.id) >= 0;
       const color = CATS[sp.cat] ? CATS[sp.cat].color : '#FFF';
       const sel = selectedPin === sp.id;
       const pg = document.createElementNS(NS, 'g');
-      pg.setAttribute('class', 'pin' + (on ? '' : ' dim') + (stamped ? ' stamped' : '') + (sel ? ' sel' : ''));
+      pg.setAttribute('class', 'pin' + (on ? '' : ' dim') + (wished ? ' wished' : '') + (sel ? ' sel' : ''));
       pg.setAttribute('transform', 'translate(' + sp.pin[0] + ',' + sp.pin[1] + ')');
       pg.setAttribute('data-id', sp.id);
       pg.setAttribute('role', 'button');
@@ -1140,71 +1213,66 @@
       pg.appendChild(title);
 
       const halo = document.createElementNS(NS, 'circle');
-      halo.setAttribute('r', '15.5'); halo.setAttribute('fill', 'none');
-      halo.setAttribute('stroke', '#111'); halo.setAttribute('stroke-width', '1.6');
-      halo.setAttribute('stroke-dasharray', '3 2.5'); halo.setAttribute('class', 'halo');
+      halo.setAttribute('r', '19'); halo.setAttribute('fill', 'none');
+      halo.setAttribute('stroke', '#111'); halo.setAttribute('stroke-width', '2');
+      halo.setAttribute('stroke-dasharray', '3.5 3'); halo.setAttribute('class', 'halo');
       pg.appendChild(halo);
 
       const hit = document.createElementNS(NS, 'circle');
-      hit.setAttribute('r', '17'); hit.setAttribute('fill', 'transparent');
+      hit.setAttribute('r', '21'); hit.setAttribute('fill', 'transparent');
       pg.appendChild(hit);
 
+      if(wished){
+        const ring = document.createElementNS(NS, 'circle');
+        ring.setAttribute('r', '17.4'); ring.setAttribute('fill', 'none');
+        ring.setAttribute('stroke', '#FF5E7E'); ring.setAttribute('stroke-width', '3.4');
+        ring.setAttribute('class', 'pin-ring');
+        pg.appendChild(ring);
+      }
+
       const body = document.createElementNS(NS, 'circle');
-      body.setAttribute('r', '10.5'); body.setAttribute('fill', color);
-      body.setAttribute('stroke', '#111'); body.setAttribute('stroke-width', '2.2');
+      body.setAttribute('r', '13.6'); body.setAttribute('fill', color);
+      body.setAttribute('stroke', '#111'); body.setAttribute('stroke-width', '3');
       body.setAttribute('class', 'pin-body');
       pg.appendChild(body);
 
       const disc = document.createElementNS(NS, 'circle');
-      disc.setAttribute('r', '7.6'); disc.setAttribute('fill', '#FFFDF6');
+      disc.setAttribute('r', '9.4'); disc.setAttribute('fill', '#FFFDF6');
       disc.setAttribute('class', 'pin-disc');
       pg.appendChild(disc);
 
       const em = document.createElementNS(NS, 'text');
-      em.setAttribute('text-anchor', 'middle'); em.setAttribute('y', '3.2');
-      em.setAttribute('font-size', '8.8'); em.setAttribute('class', 'pin-emoji');
+      em.setAttribute('text-anchor', 'middle'); em.setAttribute('y', '4.1');
+      em.setAttribute('font-size', '11.6'); em.setAttribute('class', 'pin-emoji');
       em.textContent = sp.emoji || '📍';
       pg.appendChild(em);
 
-      if(stamped){
-        const sc = document.createElementNS(NS, 'circle');
-        sc.setAttribute('cx', '8'); sc.setAttribute('cy', '-8'); sc.setAttribute('r', '5.2');
-        sc.setAttribute('fill', '#C8FF00'); sc.setAttribute('stroke', '#111');
-        sc.setAttribute('stroke-width', '1.8'); sc.setAttribute('class', 'pin-stamp');
-        pg.appendChild(sc);
-        const st = document.createElementNS(NS, 'text');
-        st.setAttribute('x', '8'); st.setAttribute('y', '-5.4'); st.setAttribute('text-anchor', 'middle');
-        st.setAttribute('font-size', '6.2'); st.setAttribute('font-weight', '900');
-        st.setAttribute('fill', '#111'); st.setAttribute('class', 'pin-stamp');
-        st.textContent = '✓';
-        pg.appendChild(st);
-      }
       g.appendChild(pg);
     });
 
     // 선택한 핀의 이름표 — 모든 핀 위에 그린다
     const sp = selectedPin ? byId(selectedPin) : null;
     if(sp){
-      const label = sp.name.length > 12 ? sp.name.slice(0, 12) + '…' : sp.name;
-      const w = label.length * 5.9 + 11;
-      const below = sp.pin[1] <= 412;
-      const top = below ? 16 : -29;
+      const label = sp.name.length > 11 ? sp.name.slice(0, 11) + '…' : sp.name;
+      const w = label.length * 8.1 + 15;
+      const below = sp.pin[1] <= 410;
+      const top = below ? 21 : -38;
       const tg = document.createElementNS(NS, 'g');
       tg.setAttribute('class', 'pin-tip');
       tg.setAttribute('transform', 'translate(' + sp.pin[0] + ',' + sp.pin[1] + ')');
       const rect = document.createElementNS(NS, 'rect');
       rect.setAttribute('x', -w / 2); rect.setAttribute('y', top);
-      rect.setAttribute('width', w); rect.setAttribute('height', 15);
-      rect.setAttribute('rx', '4.5'); rect.setAttribute('fill', '#111');
+      rect.setAttribute('width', w); rect.setAttribute('height', 20);
+      rect.setAttribute('rx', '6'); rect.setAttribute('fill', '#111');
       const tri = document.createElementNS(NS, 'path');
-      const ty = below ? top : top + 15;
+      const ty = below ? top : top + 20;
       tri.setAttribute('d', below
-        ? 'M-4,' + ty + ' L4,' + ty + ' L0,' + (ty - 4) + ' Z'
-        : 'M-4,' + ty + ' L4,' + ty + ' L0,' + (ty + 4) + ' Z');
+        ? 'M-5,' + ty + ' L5,' + ty + ' L0,' + (ty - 5) + ' Z'
+        : 'M-5,' + ty + ' L5,' + ty + ' L0,' + (ty + 5) + ' Z');
       tri.setAttribute('fill', '#111');
       const tt = document.createElementNS(NS, 'text');
-      tt.setAttribute('x', '0'); tt.setAttribute('y', top + 10.2);
-      tt.setAttribute('text-anchor', 'middle'); tt.setAttribute('font-size', '7.6');
+      tt.setAttribute('x', '0'); tt.setAttribute('y', top + 13.6);
+      tt.setAttribute('text-anchor', 'middle'); tt.setAttribute('font-size', '10.5');
       tt.setAttribute('font-weight', '900'); tt.setAttribute('fill', '#FFF8EC');
       tt.textContent = label;
       tg.appendChild(rect); tg.appendChild(tri); tg.appendChild(tt);
@@ -1224,7 +1292,7 @@
     if(state.cat !== 'all' && sp.cat !== state.cat) return false;
     if(state.area !== 'all' && sp.area !== state.area) return false;
     if(state.dong && sp.dong !== state.dong) return false;
-    if(state.heartOnly && S.hearts.indexOf(sp.id) < 0) return false;
+    if(state.wishOnly && S.wish.indexOf(sp.id) < 0) return false;
     if(state.q && state.q.trim()){
       const q = state.q.trim().toLowerCase();
       if(haystack(sp).indexOf(q) < 0) return false;
@@ -1240,13 +1308,13 @@
     $$('#areaSeg button').forEach(function(b){
       b.classList.toggle('on', b.getAttribute('data-area') === state.area);
     });
-    const hb = $('#heartOnly');
-    hb.classList.toggle('on', state.heartOnly);
-    hb.setAttribute('aria-pressed', state.heartOnly ? 'true' : 'false');
-    const hl = S.hearts.filter(function(id){ return byId(id); }).length;
-    $('#heartCount').textContent = hl;
-    $('#filterNote').textContent = state.heartOnly
-      ? (hl ? '찜한 ' + hl + '곳만 보고 있어요' : '아직 찜한 곳이 없어요')
+    const hb = $('#wishOnly');
+    hb.classList.toggle('on', state.wishOnly);
+    hb.setAttribute('aria-pressed', state.wishOnly ? 'true' : 'false');
+    const wl = S.wish.filter(function(id){ return byId(id); }).length;
+    $('#wishCount').textContent = wl;
+    $('#filterNote').textContent = state.wishOnly
+      ? (wl ? '저장한 ' + wl + '곳만 보고 있어요' : '아직 담아둔 곳이 없어요')
       : '보드게임·공방·원데이도 검색돼요';
 
     const box = $('#activeFilters');
@@ -1262,16 +1330,15 @@
     const list = filtered();
     $('#listCount').textContent = list.length;
     if(!list.length){
-      const heartEmpty = state.heartOnly && !S.hearts.length;
-      wrap.innerHTML = '<div class="card empty"><b>' + (heartEmpty ? '아직 찜한 곳이 없어요 🤍' : '여기엔 아직 핀이 없어 😳') + '</b>' +
-        (heartEmpty ? '카드나 상세 화면에서 ♡를 눌러 찜해 두면 여기 모여요.'
+      const wishEmpty = state.wishOnly && !S.wish.length;
+      wrap.innerHTML = '<div class="card empty"><b>' + (wishEmpty ? '아직 담아둔 곳이 없어요 🤍' : '여기엔 아직 핀이 없어 😳') + '</b>' +
+        (wishEmpty ? '카드나 상세 화면에서 📌를 눌러 두면 여기 모여요.'
                     : '필터를 풀거나, 아는 곳을 직접 알려줄래요?') + '<br><br>' +
         '<button class="btn btn-lime btn-sm" data-open-report="1">+ 스팟 제보하기</button></div>';
       return;
     }
     wrap.innerHTML = list.map(function(sp){
-      const stamped = S.stamps.indexOf(sp.id) >= 0;
-      const hearted = S.hearts.indexOf(sp.id) >= 0;
+      const wished = S.wish.indexOf(sp.id) >= 0;
       const c = CATS[sp.cat];
       return '<article class="card spot-card" data-id="' + esc(sp.id) + '" data-testid="card-' + esc(sp.id) + '">' +
         '<div class="spot-emoji" style="background:' + c.color + '">' + (sp.emoji || '📍') + '</div>' +
@@ -1281,34 +1348,31 @@
           '<div class="spot-tags">' +
             '<span class="tag tag-cat">' + c.emoji + ' ' + c.label + '</span>' +
             '<span class="tag">' + esc(sp.dong) + '</span>' +
-            (stamped ? '<span class="tag tag-stamp">도장 ✓</span>' : '') +
-            (hearted ? '<span class="tag tag-heart">찜 ❤️</span>' : '') +
+            (wished ? '<span class="tag tag-wish">📌 가볼래요</span>' : '') +
             (sp.tag ? '<span class="tag">' + esc(sp.tag) + '</span>' : '') +
           '</div>' +
           '<p class="spot-line">' + esc(sp.line) + '</p>' +
         '</div>' +
-        '<button class="heart" data-heart="' + esc(sp.id) + '" aria-label="찜하기" aria-pressed="' + (hearted ? 'true' : 'false') + '">' + (hearted ? '❤️' : '♡') + '</button>' +
+        '<button class="wish-btn' + (wished ? ' on' : '') + '" data-wish="' + esc(sp.id) + '" aria-label="가볼 곳으로 저장" aria-pressed="' + (wished ? 'true' : 'false') + '">📌</button>' +
       '</article>';
     }).join('');
   }
 
   function renderStats(){
     const total = allSpots().length;
-    $('#chipTotal').textContent = total;
     $('#statSpots').textContent = total;
     $('#mapLive').textContent = total;
     $('#heroSpotWord').textContent = total;
-    $('#gaugeTot').textContent = total;
-    const st = S.stamps.filter(function(id){ return byId(id); }).length;
-    $('#chipStamp').textContent = st;
-    $('#gaugeNum').textContent = st;
-    const pct = total ? Math.round(st / total * 100) : 0;
-    $('#gaugePct').textContent = pct + '%';
+    $('#wishTot').textContent = '지도 ' + total + '곳';
+    const n = S.wish.filter(function(id){ return byId(id); }).length;
+    $('#chipWish').textContent = n;
+    $('#wishNum').textContent = n;
+    const pct = total ? Math.round(n / total * 100) : 0;
     $('#barFill').style.width = pct + '%';
-    let msg = '아직 0개! 마음에 드는 곳부터 도장 꾹 👣';
-    if(st > 0 && st < total) msg = total - st + '곳 남았어요. 이번 주말에 한 곳 더?';
-    if(total > 0 && st === total) msg = '전부 도장 완성! 이제 일산 동네 박사 🏆';
-    $('#gaugeMsg').textContent = msg;
+    let msg = '마음에 드는 곳에 📌를 눌러 두면 여기 모여요.';
+    if(n > 0 && n < total) msg = n + '곳 담아뒀어요 · 주말 코스로 묶어 볼까요?';
+    if(total > 0 && n === total) msg = '일산의 모든 스팟을 담았어요! 천천히 하나씩 🎉';
+    $('#wishMsg').textContent = msg;
   }
 
   function renderAll(){
@@ -1339,8 +1403,7 @@
     if(!sp) return;
     selectedPin = sp.id;
     const c = CATS[sp.cat];
-    const stamped = S.stamps.indexOf(sp.id) >= 0;
-    const hearted = S.hearts.indexOf(sp.id) >= 0;
+    const wished = S.wish.indexOf(sp.id) >= 0;
     const body = $('#sheetBody');
     body.innerHTML =
       '<div class="sheet-cat">' +
@@ -1359,8 +1422,7 @@
         sp.tags.map(function(t){ return '<span class="tag">#' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="addr"><span aria-hidden="true">📍</span><span>' + esc(sp.addr || (sp.area + ' ' + sp.dong)) + '</span></div>' +
       '<div class="sheet-actions">' +
-        '<button class="btn ' + (stamped ? 'btn-stamped' : '') + '" id="sheetStamp" data-testid="sheet-stamp">👣 ' + (stamped ? '도장 찍음' : '가봤어요 도장') + '</button>' +
-        '<button class="btn ' + (hearted ? 'btn-hearted' : '') + '" id="sheetHeart">' + (hearted ? '❤️ 찜함' : '♡ 찜') + '</button>' +
+        '<button class="btn ' + (wished ? 'btn-wished' : 'btn-lime') + '" id="sheetWish" data-testid="sheet-wish">' + (wished ? '📌 가볼 곳에 담았어요' : '📌 가볼래요') + '</button>' +
       '</div>' +
       '<div class="link-row"><a class="btn btn-blue" id="naverLink" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(sp.kw || sp.name) + '">🧭 네이버 지도에서 보기</a></div>' +
       (sp.custom ? '<div class="edit-row"><button class="btn" id="editSpot">✏️ 내 제보 수정</button></div>' : '') +
@@ -1373,8 +1435,7 @@
     renderPins();
 
     totalSheetId = sp.id;
-    $('#sheetStamp').addEventListener('click', function(){ toggleStamp(sp.id); });
-    $('#sheetHeart').addEventListener('click', function(){ toggleHeart(sp.id); });
+    $('#sheetWish').addEventListener('click', function(){ toggleWish(sp.id); });
     const del = $('#delSpot');
     if(del) del.addEventListener('click', function(){ askDelete(sp.id, del); });
     const ed = $('#editSpot');
@@ -1410,13 +1471,13 @@
 
   function listItemHTML(sp){
     const c = CATS[sp.cat] || CATS.all;
-    const stamped = S.stamps.indexOf(sp.id) >= 0;
+    const wished = S.wish.indexOf(sp.id) >= 0;
     return '<button type="button" class="list-item" data-goto="' + esc(sp.id) + '" data-testid="list-item-' + esc(sp.id) + '">' +
       '<span class="li-emoji" style="background:' + c.color + '">' + (sp.emoji || '📍') + '</span>' +
       '<span class="li-main">' +
         '<span class="li-name">' + esc(sp.name) + (sp.custom ? '<span class="li-new">NEW</span>' : '') + '</span>' +
         '<span class="li-meta">' + c.emoji + ' ' + c.label + ' · ' + esc(sp.dong) + ' · ' + esc(sp.area) +
-          (stamped ? ' · 도장 ✓' : '') + '</span>' +
+          (wished ? ' · 📌 가볼래요' : '') + '</span>' +
         '<span class="li-line">' + esc(sp.line) + '</span>' +
       '</span>' +
       '<span class="li-go" aria-hidden="true">›</span>' +
@@ -1494,23 +1555,19 @@
     syncBodyLock();
   }
 
-  function toggleStamp(id){
-    const i = S.stamps.indexOf(id);
-    if(i >= 0){ S.stamps.splice(i, 1); toast('도장을 뺐어요'); }
-    else { S.stamps.push(id); toast('도장 꾹! 👣 ' + (byId(id) ? byId(id).name : '')); }
-    save(); renderAll();
-    if(totalSheetId === id) openSheet(id);
-    pulsePin(id);
-  }
-  function toggleHeart(id){
-    const i = S.hearts.indexOf(id);
+  function toggleWish(id){
+    const i = S.wish.indexOf(id);
     const sp = byId(id);
-    if(i >= 0){ S.hearts.splice(i, 1); toast('찜을 뺐어요'); }
-    else { S.hearts.push(id); toast('찜 완료 ❤️ ' + (sp ? sp.name : '')); }
+    if(i >= 0){ S.wish.splice(i, 1); toast('목록에서 뺐어요'); }
+    else {
+      S.wish.push(id);
+      toast('가볼 곳에 담았어요 📌 ' + (sp ? sp.name : ''));
+    }
     save();
-    if(state.heartOnly && !S.hearts.length) state.heartOnly = false;
+    if(state.wishOnly && !S.wish.length) state.wishOnly = false;
     renderAll();
     if(totalSheetId === id) openSheet(id);
+    pulsePin(id);
   }
 
   function pulsePin(id){
@@ -1530,8 +1587,7 @@
       return;
     }
     S.custom = S.custom.filter(function(s){ return s.id !== id; });
-    S.stamps = S.stamps.filter(function(x){ return x !== id; });
-    S.hearts = S.hearts.filter(function(x){ return x !== id; });
+    S.wish = S.wish.filter(function(x){ return x !== id; });
     save(); closeSheet(); renderAll();
     toast('스팟을 지웠어요');
   }
@@ -1549,7 +1605,7 @@
   function spin(pool){
     clearTimeout(cycling);
     const nameEl = $('#rndName'), emEl = $('#rndEmoji'), lineEl = $('#rndLine'), metaEl = $('#rndMeta');
-    $('#rndStamp').disabled = true;
+    $('#rndWish').disabled = true;
     $('#rndDetail').disabled = true;
     let n = 0;
     const total = 12 + Math.floor(Math.random() * 6);
@@ -1569,10 +1625,13 @@
         nameEl.textContent = pick.name;
         metaEl.textContent = CATS[pick.cat].emoji + ' ' + CATS[pick.cat].label + ' · ' + pick.dong;
         lineEl.textContent = pick.line;
-        $('#rndStamp').disabled = false;
+        $('#rndWish').disabled = false;
         $('#rndDetail').disabled = false;
-        $('#rndStamp').textContent = S.stamps.indexOf(pick.id) >= 0 ? '👣 도장 찍음' : '👣 가봤어요';
-        $('#rndStamp').onclick = function(){ toggleStamp(pick.id); $('#rndStamp').textContent = '👣 도장 찍음'; };
+        $('#rndWish').textContent = S.wish.indexOf(pick.id) >= 0 ? '📌 담아둠' : '📌 가볼래요';
+        $('#rndWish').onclick = function(){
+          toggleWish(pick.id);
+          $('#rndWish').textContent = S.wish.indexOf(pick.id) >= 0 ? '📌 담아둠' : '📌 가볼래요';
+        };
         $('#rndDetail').onclick = function(){ closeRandom(); openSheet(pick.id); };
         pulsePin(pick.id);
       }
@@ -1585,24 +1644,24 @@
   }
 
   /* ================= 코스 복사 ================= */
-  // 찜한 곳이 있으면 찜한 곳으로, 없으면 지금 필터의 상위 3곳으로 코스를 만든다.
+  // 저장(📌)한 곳이 있으면 그곳으로, 없으면 지금 필터의 상위 3곳으로 코스를 만든다.
   function courseSpots(){
-    const hearts = S.hearts.map(byId).filter(Boolean);
-    if(hearts.length) return { spots:hearts.slice(0, 6), from:'heart' };
+    const wished = S.wish.map(byId).filter(Boolean);
+    if(wished.length) return { spots:wished.slice(0, 6), from:'wish' };
     const f = filtered();
     if(f.length) return { spots:f.slice(0, 3), from:'filter' };
     return { spots:BASE.slice(0, 3), from:'base' };
   }
   function buildCourse(){
     const picked = courseSpots();
-    const head = picked.from === 'heart'
-      ? '일산 청소년 동네 코스 🗺️ (내가 찜한 ' + picked.spots.length + '곳)'
+    const head = picked.from === 'wish'
+      ? '일산 청소년 동네 코스 🗺️ (담아둔 ' + picked.spots.length + '곳)'
       : '일산 청소년 동네 코스 🗺️';
     const lines = picked.spots.map(function(sp, i){
       return (i + 1) + '. ' + sp.name + ' (' + sp.dong + ')' + '\n   ' + sp.line;
     });
-    const tail = picked.from === 'heart'
-      ? '\n👉 찜한 곳으로 짠 코스 · 일산 청소년 동네지도'
+    const tail = picked.from === 'wish'
+      ? '\n👉 담아둔 곳으로 짠 코스 · 일산 청소년 동네지도'
       : '\n👉 일산 청소년 동네지도에서 골랐어요';
     return head + '\n' + lines.join('\n') + tail;
   }
@@ -1610,7 +1669,7 @@
     const text = buildCourse();
     const done = function(){
       const p = courseSpots();
-      toast(p.from === 'heart' ? '찜한 ' + p.spots.length + '곳 코스 복사 완료 📋' : '코스 복사 완료! 카톡에 붙여 넣어 📋');
+      toast(p.from === 'wish' ? '담아둔 ' + p.spots.length + '곳 코스 복사 완료 📋' : '코스 복사 완료! 카톡에 붙여 넣어 📋');
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); });
@@ -1638,7 +1697,7 @@
     $('#reportSub').textContent = editingId
       ? '내용을 고치면 지도 핀과 리스트에 바로 반영돼요.'
       : '아는 곳을 알려주면 지도에 바로 핀이 꽂혀요.';
-    $('#reportSubmit').textContent = editingId ? '수정 저장하기' : '지도에 핀 꽂기 👣';
+    $('#reportSubmit').textContent = editingId ? '수정 저장하기' : '지도에 핀 꽂기 📍';
     if(editingId){
       $('#rArea').value = sp.area;
       $('#rDong').innerHTML = dongOptions(sp.area);
@@ -1755,7 +1814,7 @@
     $('#reportForm').reset();
     $('#rDong').innerHTML = dongOptions($('#rArea').value);
     closeReport();
-    state.cat = 'all'; state.area = 'all'; state.dong = null; state.q = ''; state.heartOnly = false;
+    state.cat = 'all'; state.area = 'all'; state.dong = null; state.q = ''; state.wishOnly = false;
     $('#q').value = '';
     renderAll();
     setTimeout(function(){ pulsePin(sp.id); }, 60);
@@ -1788,14 +1847,14 @@
       state.q = e.target.value || '';
       renderAll();
     });
-    $('#heartOnly').addEventListener('click', function(){
-      state.heartOnly = !state.heartOnly;
+    $('#wishOnly').addEventListener('click', function(){
+      state.wishOnly = !state.wishOnly;
       renderAll();
-      if(state.heartOnly && !S.hearts.length) toast('아직 찜한 곳이 없어요. 카드에서 ♡를 눌러 보세요');
+      if(state.wishOnly && !S.wish.length) toast('아직 담아둔 곳이 없어요. 카드에서 📌를 눌러 보세요');
     });
     $('#activeFilters').addEventListener('click', function(e){
       if(e.target.closest('#clearDong')){ state.dong = null; renderAll(); }
-      if(e.target.closest('#clearHeartOnly')){ state.heartOnly = false; renderAll(); }
+      if(e.target.closest('#clearWishOnly')){ state.wishOnly = false; renderAll(); }
     });
     $('#map').addEventListener('click', function(e){
       const pin = e.target.closest('.pin');
@@ -1819,10 +1878,10 @@
       if(pin){ e.preventDefault(); openSheet(pin.getAttribute('data-id')); }
     });
     $('#cards').addEventListener('click', function(e){
-      const heart = e.target.closest('[data-heart]');
-      if(heart){
+      const wish = e.target.closest('[data-wish]');
+      if(wish){
         e.stopPropagation();
-        toggleHeart(heart.getAttribute('data-heart'));
+        toggleWish(wish.getAttribute('data-wish'));
         return;
       }
       if(e.target.closest('[data-open-report]')){ openReport(); return; }
@@ -1875,8 +1934,8 @@
       clearTimeout(resetTimer);
       resetArmed = false;
       btn.textContent = '내 기록 지우기';
-      S = { stamps:[], hearts:[], custom:[] };
-      state.heartOnly = false;
+      S = { wish:[], custom:[] };
+      state.wishOnly = false;
       save(); renderAll();
       toast('내 기록을 지웠어요');
     });
