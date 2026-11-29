@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>일산 청소년 동네지도 🗺️</title>
-<meta name="description" content="일산서구·일산동구 청소년 체험처·놀이·공부·진로 스팟을 한 장에 담은 인터랙티브 지도">
+<title>일산·덕양 청소년 동네지도 🗺️</title>
+<meta name="description" content="일산서구·일산동구·덕양구 청소년 체험처·놀이·공부·진로 스팟을 한 장에 담은 인터랙티브 지도">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C8FF00' stroke='%23111' stroke-width='7'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle'%3E%F0%9F%97%BA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -111,10 +111,10 @@
   }
   .hero-title .spark{color:var(--coral);font-size:23px;vertical-align:9px;margin-left:2px}
   .hero-sub{margin-top:10px;font-size:15.5px;font-weight:700;color:#2a2723;line-height:1.5}
-  .stat-row{display:flex;gap:7px;margin-top:13px}
+  .stat-row{display:flex;gap:5px;margin-top:13px}
   .stat{
-    flex:1;min-width:0;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;
-    border:var(--bd);border-radius:12px;padding:8px 9px;box-shadow:var(--sh-sm);
+    flex:1;min-width:0;display:flex;align-items:baseline;gap:2px;flex-wrap:wrap;
+    border:var(--bd);border-radius:12px;padding:7px 6px;box-shadow:var(--sh-sm);
     background:var(--paper);
     font-family:inherit;text-align:left;cursor:pointer;color:inherit;
     transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
@@ -122,17 +122,18 @@
   .stat:hover{filter:brightness(1.03)}
   .stat:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
   .stat:focus-visible{outline:2.5px dashed #111;outline-offset:2px}
-  .stat b{font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1}
-  .stat-k{font-size:11px;font-weight:900;letter-spacing:-.4px;width:100%;color:#4f4a3d}
+  .stat b{font-size:18.5px;font-weight:900;letter-spacing:-.8px;line-height:1}
+  .stat-k{font-size:10.5px;font-weight:900;letter-spacing:-.5px;width:100%;color:#4f4a3d;white-space:nowrap}
   .stat-u{font-size:11px;font-weight:900;color:#6b6455}
   .stat-hint{
     width:100%;display:flex;align-items:center;justify-content:flex-end;gap:2px;
-    font-size:10px;font-weight:900;color:#7b7466;margin-top:3px;
+    font-size:9px;font-weight:900;color:#7b7466;margin-top:3px;
   }
-  .stat-hint i{font-style:normal;font-size:12px;line-height:.8}
+  .stat-hint i{font-style:normal;font-size:11px;line-height:.8}
   .stat-coral{background:#FFE4EA}
   .stat-blue{background:#E2ECFF}
   .stat-lime{background:#F0FFC2}
+  .stat-purple{background:#EEE4FF}
   .hero-note{margin-top:8px;font-size:10.5px;font-weight:700;color:#7b7466}
 
   .marquee{
@@ -172,16 +173,22 @@
   .chip.on-lime{background:var(--lime);color:var(--ink)}
   .chip[data-cat="all"],.chip[data-cat="make"]{grid-column:span 3}
   .chip[data-cat="play"],.chip[data-cat="study"],.chip[data-cat="work"]{grid-column:span 2}
-  .filter-sub{display:flex;gap:7px;margin-top:9px;align-items:center}
-  .seg{display:flex;border:var(--bd);border-radius:10px;overflow:hidden;box-shadow:var(--sh-sm);background:var(--paper)}
+  .filter-sub{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:var(--bd);border-radius:10px;overflow:hidden;box-shadow:var(--sh-sm);background:var(--paper)}
   .seg button{
-    border:0;background:transparent;padding:8px 10px;font-size:13px;font-weight:900;
-    border-right:2px solid var(--ink);letter-spacing:-.5px;
+    border:0;background:transparent;padding:8px 2px;font-size:12.5px;font-weight:900;
+    border-right:2px solid var(--ink);letter-spacing:-.6px;white-space:nowrap;
   }
   .seg button:last-child{border-right:0}
   .seg button.on{background:var(--blue);color:#fff}
+  .dongrow{display:none;flex-wrap:wrap;gap:5px;margin-top:2px;padding-top:8px;border-top:2px dashed #d8d0bf}
+  .dongrow.show{display:flex}
+  .dongrow .chip{font-size:12px;padding:5px 9px;box-shadow:1.5px 1.5px 0 var(--ink);flex:0 0 auto}
+  .dongrow .chip b{font-size:10px;font-weight:900;margin-left:3px;opacity:.7}
+  .dongrow .chip.on{background:var(--ink);color:var(--cream)}
+  .dongrow .chip.on b{opacity:.9}
   .search{
-    flex:1;display:flex;align-items:center;gap:5px;min-width:0;
+    width:100%;display:flex;align-items:center;gap:5px;min-width:0;
     background:#fff;border:var(--bd);border-radius:10px;padding:0 9px;
   }
   .search span{font-size:13px;opacity:.6}
@@ -253,6 +260,17 @@
   .legend i{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;font-style:normal;color:#3a352b}
   .legend b{width:11px;height:11px;border:2px solid var(--ink);border-radius:50%;display:inline-block}
   .map-help{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 4px 0;font-size:11.5px;font-weight:700;color:#7b7466}
+  .map-note{font-size:10.5px;font-weight:700;color:#8b8375;padding:5px 4px 0;line-height:1.4}
+  .area-jump{
+    margin:8px 4px 0;width:calc(100% - 8px);display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--purple-soft);border:var(--bd);border-radius:12px;padding:8px 11px;
+    font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.6px;box-shadow:var(--sh-sm);text-align:left;
+    transition:transform .07s, box-shadow .07s;
+  }
+  .area-jump:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+  .area-jump b{font-size:15.5px;margin:0 1px}
+  .area-jump .aj-n{font-size:10.5px;font-weight:800;color:#4f4a3d;letter-spacing:-.3px}
+  .morebtn{margin-top:2px;width:100%;padding:12px;font-size:14px}
 
   /* ---------- fun block ---------- */
   .fun{display:flex;flex-direction:column;gap:9px;padding:12px;background:var(--paper)}
@@ -493,8 +511,12 @@
     .stat-k,.stat-u{font-size:10.5px}
     .btn-big{font-size:15px;padding:13px 8px}
     .chip{font-size:12.5px;padding:8px 2px}
-    .brand-txt{font-size:13.5px}
+    .brand-txt{font-size:12.5px}
     .wish-chip{font-size:13px;padding:4px 9px 4px 7px}
+    .seg button{font-size:11.5px;letter-spacing:-.7px}
+    .stat b{font-size:17px}
+    .stat-k{font-size:9.5px;letter-spacing:-.6px}
+    .stat-hint{font-size:8.5px}
   }
 </style>
 </head>
@@ -505,7 +527,7 @@
     <div class="topbar-in">
       <div class="brand">
         <div class="brand-mark">🗺️</div>
-        <div class="brand-txt">일산<small>청소년 동네지도</small></div>
+        <div class="brand-txt">일산·덕양<small>청소년 동네지도</small></div>
       </div>
       <div class="top-actions">
         <div class="wish-chip" aria-label="가볼 곳으로 저장한 개수" data-testid="wish-chip">
@@ -517,24 +539,28 @@
   </header>
 
   <section class="hero">
-    <div class="hero-eyebrow">마두청소년수련관 기획 프로젝트 · 고양시 일산</div>
-    <h1 class="hero-title"><span class="hl">일산</span> 청소년<br>동네지도<span class="spark">✦</span></h1>
-    <p class="hero-sub">공방도, 놀 곳도, 공부방도, 진로도.<br>발로 뛰어 찾은 스팟 <b id="heroSpotWord">28</b>곳을 한 장에 담았어요.</p>
+    <div class="hero-eyebrow">마두청소년수련관 기획 프로젝트 · 고양시 일산·덕양</div>
+    <h1 class="hero-title"><span class="hl">일산·덕양</span> 청소년<br>동네지도<span class="spark">✦</span></h1>
+    <p class="hero-sub">공방도, 놀 곳도, 공부방도, 진로도.<br>동네 곳곳 스팟 <b id="heroSpotWord">166</b>곳을 한 장에 담았어요.</p>
     <div class="stat-row">
       <button type="button" class="stat stat-coral" data-list="일산서구" data-testid="stat-seogu" aria-label="일산서구 스팟 리스트 보기">
-        <span class="stat-k">일산서구</span><b>78</b><span class="stat-u">곳</span>
+        <span class="stat-k">일산서구</span><b id="statSeogu">0</b><span class="stat-u">곳</span>
         <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
       </button>
       <button type="button" class="stat stat-blue" data-list="일산동구" data-testid="stat-donggu" aria-label="일산동구 스팟 리스트 보기">
-        <span class="stat-k">일산동구</span><b>160</b><span class="stat-u">곳</span>
+        <span class="stat-k">일산동구</span><b id="statDonggu">0</b><span class="stat-u">곳</span>
         <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
       </button>
-      <button type="button" class="stat stat-lime" data-list="all" data-testid="stat-all" aria-label="지도 등록 스팟 리스트 보기">
-        <span class="stat-k">지도 등록</span><b id="statSpots">28</b><span class="stat-u">곳</span>
+      <button type="button" class="stat stat-purple" data-list="덕양구" data-testid="stat-deogyang" aria-label="덕양구 스팟 리스트 보기">
+        <span class="stat-k">덕양구</span><b id="statDeogyang">0</b><span class="stat-u">곳</span>
+        <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
+      </button>
+      <button type="button" class="stat stat-lime" data-list="all" data-testid="stat-all" aria-label="전체 스팟 리스트 보기">
+        <span class="stat-k">전체</span><b id="statSpots">0</b><span class="stat-u">곳</span>
         <span class="stat-hint" aria-hidden="true">리스트 보기<i>›</i></span>
       </button>
     </div>
-    <div class="hero-note">* 서구 78·동구 160은 마두청소년수련관 현장 체험처 지도 기준 숫자예요</div>
+    <div class="hero-note">* 공방·갤러리·서점 목록은 2026-11-29 받은 자료 기준이에요. 운영시간은 방문 전에 확인해 주세요.</div>
   </section>
 </div>
 
@@ -559,19 +585,21 @@
       <div class="filter-sub">
         <div class="seg" id="areaSeg" role="group" aria-label="구 필터">
           <button data-area="all" class="on">전체</button>
-          <button data-area="일산서구">서구</button>
-          <button data-area="일산동구">동구</button>
+          <button data-area="일산서구">일산서구</button>
+          <button data-area="일산동구">일산동구</button>
+          <button data-area="덕양구">덕양구</button>
         </div>
         <label class="search">
           <span aria-hidden="true">🔍</span>
           <input id="q" type="search" placeholder="스팟·동네·태그 검색" aria-label="스팟 검색" autocomplete="off">
         </label>
       </div>
+      <div class="dongrow" id="dongRow" role="group" aria-label="동네 필터"></div>
       <div class="filter-foot">
         <button class="chip chip-wish" id="wishOnly" aria-pressed="false" data-testid="wish-filter">
           📌 가볼 곳만 보기 <span class="w-n" id="wishCount">0</span>
         </button>
-        <span class="filter-note" id="filterNote">보드게임·공방·원데이도 검색돼요</span>
+        <span class="filter-note" id="filterNote">공방·갤러리·서점까지 검색돼요</span>
       </div>
       <div class="active-filters" id="activeFilters"></div>
     </div>
@@ -581,16 +609,21 @@
     <div class="card mapcard">
       <div class="mapcard-head">
         <h2>🗺️ 서구·동구 한눈에</h2>
-        <span class="map-live">등록 <b id="mapLive">28</b>곳</span>
+        <span class="map-live">일산 <b id="mapLive">0</b>곳</span>
       </div>
       <div class="map-wrap">
     <svg id="map" viewBox="13.6 3 411.1 470.5" role="img" aria-label="일산서구와 일산동구의 청소년 스팟 지도"></svg>
       </div>
       <div class="legend" id="legend"></div>
+      <button type="button" class="area-jump" id="deogyangJump" data-area="덕양구" aria-label="덕양구 스팟 보기">
+        <span>🧭 덕양구 <b id="jumpDeogyang">0</b>곳 <span class="aj-n">삼송·화정·행신·원흥…</span></span>
+        <span aria-hidden="true">›</span>
+      </button>
       <div class="map-help">
-        <span>동네를 누르면 그 동네만, 핀을 누르면 이름표가 떠요</span>
+        <span>동네를 누르면 그 동네 전체, 핀을 누르면 이름표가 떠요</span>
         <span id="mapSelName"></span>
       </div>
+      <div class="map-note">지도 핀은 동네별 대표 1~2곳만 · 나머지는 아래 리스트·검색에서</div>
     </div>
   </section>
 
@@ -617,14 +650,14 @@
 
   <section class="section">
     <div class="section-head">
-      <h2>동네 스팟 <span id="listCount">28</span></h2>
-      <span class="hint">핀 눌러도 열려요</span>
+      <h2>동네 스팟 <span id="listCount">0</span></h2>
+      <span class="hint">카드를 누르면 상세</span>
     </div>
     <div class="cards" id="cards"></div>
   </section>
 
   <footer class="foot">
-    <p>스팟 정보는 2026년 11월 29일 기준 공식 홈페이지·지도·예약 페이지로 확인했어요. 운영시간·요금은 바뀔 수 있으니 방문 전에 한 번 더 확인해 주세요.</p>
+    <p>앞쪽 28곳은 2026년 11월 29일 공식 홈페이지·지도·예약 페이지로 확인했고, 나머지 138곳은 같은 날 받은 공방·갤러리 목록을 주소 그대로 옮겼어요. 운영시간·요금·예약 여부는 확인하지 않았으니 방문 전에 꼭 확인해 주세요.</p>
     <p style="margin-top:6px">저장한 곳·제보는 이 기기 브라우저에만 저장돼요.</p>
     <div class="foot-actions">
       <button class="btn btn-sm" id="resetBtn">내 기록 지우기</button>
@@ -662,8 +695,9 @@
         <div class="field">
           <label for="rArea">구</label>
           <select id="rArea">
-            <option value="일산동구">일산동구</option>
             <option value="일산서구">일산서구</option>
+            <option value="일산동구">일산동구</option>
+            <option value="덕양구">덕양구</option>
           </select>
         </div>
         <div class="field">
@@ -685,7 +719,7 @@
         <textarea id="rLine" maxlength="70" placeholder="예: 2층에 만화책 3000권, 콜라 무료"></textarea>
       </div>
       <p class="form-err" id="formErr">스팟 이름을 적어 주세요!</p>
-      <button type="submit" class="btn btn-lime submit" id="reportSubmit">지도에 핀 꽂기 👣</button>
+      <button type="submit" class="btn btn-lime submit" id="reportSubmit">지도에 핀 꽂기 📍</button>
     </form>
   </div>
 </div>
@@ -722,7 +756,8 @@
 
   const AREAS = {
     '일산서구': ['구산동','가좌동','법곶동','덕이동','대화동','주엽동','탄현동','일산동'],
-    '일산동구': ['정발산동','마두동','장항동','백석동','풍동','중산동','식사동','산황동','설문동','성석동','지영동','문봉동','사리현동']
+    '일산동구': ['정발산동','마두동','장항동','백석동','풍동','중산동','식사동','산황동','설문동','성석동','지영동','문봉동','사리현동'],
+    '덕양구': ['삼송동','화정동','행신동','원흥동','도내동','신원동','지축동','동산동','관산동','성사동','향동동','오금동','고양동']
   };
 
   // 동네 모양: 실제 동 경계(위경도)를 기준으로 만든 보로노이 구획을 손질한 스타일화 도형.
@@ -768,7 +803,8 @@
       addr:'일산동구 중앙로 1286 (마두동)', kw:'고양아람누리',
       tags:['공연','전시','도서관','청소년할인'] },
 
-    { id:'blueweed', name:'블루위드포터리', area:'일산동구', dong:'마두동', cat:'make', emoji:'🏺', pin:[314.5,360],
+    // 마두동은 대표 핀 2개(수련관·아람누리)만 지도에 둔다 — 블루위드포터리는 목록에서
+    { id:'blueweed', name:'블루위드포터리', area:'일산동구', dong:'마두동', cat:'make', emoji:'🏺', pin:null,
       line:'마두동 도자기 공방, 전기물레로 머그·찻잔 만들기',
       why:'원데이 물레체험은 6만 원·2시간 코스로 머그나 찻잔을 직접 만들어요. 손으로 빚는 핸드빌딩 수업도 있어서 처음이어도 부담이 없어요. 작품은 가마를 거쳐 나중에 찾아요.',
       tip:'정발산로196번길 16-2 1층(마두동 897-17) · 월요일 휴무 · 물레체험 60,000원(2시간) · 031-924-3399',
@@ -810,7 +846,7 @@
       addr:'일산동구 정발산동 1299', kw:'밤리단길',
       tags:['공방','원데이','소품샵','사진','가죽','향수'] },
 
-    { id:'sinaetmul', name:'시냇물공방', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🫖', pin:[236.6,327.5],
+    { id:'sinaetmul', name:'시냇물공방', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🫖', pin:[242,333],
       line:'정발산동 도자기 공방, 물레+핸드빌딩 원데이 클래스',
       why:'한 번에 물레와 핸드빌딩을 둘 다 해보고 컵·접시 두 개를 만드는 원데이 수업이 있어요. 작품은 가마를 거쳐 한 달쯤 뒤에 찾아요. 공방 앞에 주차 두 대 정도 가능해요.',
       tip:'무궁화로141번길 46 1층 · 화요일 휴무 · 10:00~18:00(토요일 17:00까지) · 원데이 50,000원 · 0507-1371-5351',
@@ -874,7 +910,8 @@
       addr:'일산서구 일산로 586 (일산동)', kw:'일산서구청소년수련관',
       tags:['진로','직업체험','진학상담','창업','무료상담'] },
 
-    { id:'ilsan-welfare', name:'고양시일산종합사회복지관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🤝', pin:[230.1,236.2],
+    // 일산동도 대표 핀 2개(수련관·창작소)만 — 복지관은 목록에서
+    { id:'ilsan-welfare', name:'고양시일산종합사회복지관', area:'일산서구', dong:'일산동', cat:'work', emoji:'🤝', pin:null,
       line:'봉사·실습 경험 쌓기 좋은 동네 복지관',
       why:'청소년 자원봉사로 시작해서 진로 실습까지 이어가기 좋아요. 학교 제출용 봉사 확인서도 챙길 수 있고 일산역에서 걸어서 5분이라 접근성이 좋아요.',
       tip:'일산역 2번 출구 도보 5분 · 봉사 문의 031-975-3322',
@@ -902,14 +939,15 @@
       addr:'일산서구 한류월드로 282 (대화동)', kw:'아쿠아플라넷 일산', tag:'유료',
       tags:['아쿠아리움','실내','비오는날','데이트'] },
 
-    { id:'onemount', name:'원마운트', area:'일산서구', dong:'대화동', cat:'play', emoji:'⛷️', pin:[153.6,332.8],
+    // 대화동은 대표 핀 2개(송포문화의집·아쿠아플라넷)만 — 원마운트·킨텍스는 목록에서
+    { id:'onemount', name:'원마운트', area:'일산서구', dong:'대화동', cat:'play', emoji:'⛷️', pin:null,
       line:'365일 눈·물 테마파크에 쇼핑몰까지 붙은 복합공간',
       why:'스노우파크는 사계절 눈썰매, 워터파크는 여름 필수 코스예요. 놀고 나서 쇼핑몰에서 밥 먹고 영화까지 한 동선으로 끝낼 수 있어요.',
       tip:'주엽역 2번 출구 직진 도보 15분 · 1566-2232',
       addr:'일산서구 한류월드로 300 (대화동)', kw:'원마운트', tag:'유료',
       tags:['스노우파크','워터파크','실내','쇼핑몰'] },
 
-    { id:'kintex', name:'킨텍스', area:'일산서구', dong:'대화동', cat:'make', emoji:'🎪', pin:[177.6,253.6],
+    { id:'kintex', name:'킨텍스', area:'일산서구', dong:'대화동', cat:'make', emoji:'🎪', pin:null,
       line:'전시회·박람회·체험 부스가 매주 바뀌는 대형 전시장',
       why:'주말마다 열리는 전시가 달라서 갈 때마다 새로워요. 진로·취업 박람회부터 웹툰·게임·반려동물 전시까지 청소년 취향 행사가 자주 열려요.',
       tip:'행사 일정은 킨텍스 홈페이지 캘린더 확인 · 행사별 입장료 다름',
@@ -952,6 +990,702 @@
       tags:['도서관','자습','독서','시험기간'] }
   ];
 
+  // 2026-11-29 받은 고양시 공방·갤러리·서점 목록(141행)에서
+  // 기존 28곳과 겹치는 3곳(시냇물공방·블루위드포터리·아지트처음)을 뺀 138곳.
+  // 주소는 받은 자료 그대로, 운영시간·요금은 확인하지 않았다.
+  const MORE = [
+    { id:'p001', name:'리유메이드', area:'일산서구', dong:'가좌동', cat:'make', emoji:'🎨',
+      line:'고양 가좌동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'가좌동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 가좌동 362-1 111호', kw:'리유메이드', tags:['공방','체험'] },
+    { id:'p002', name:'지브릭커피', area:'일산서구', dong:'가좌동', cat:'play', emoji:'☕',
+      line:'고양 가좌동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'가좌동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 가좌동 997-4', kw:'지브릭커피', tags:['로컬'] },
+    { id:'p003', name:'가현아트갤러리', area:'일산서구', dong:'덕이동', cat:'play', emoji:'🖼️',
+      line:'고양 덕이동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'덕이동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 덕이동 721-5 1층()', kw:'가현아트갤러리', tags:['로컬'] },
+    { id:'p004', name:'서희아트갤러리', area:'일산서구', dong:'덕이동', cat:'play', emoji:'🖼️',
+      line:'고양 덕이동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'덕이동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 덕이동 1540 508동', kw:'서희아트갤러리', tags:['로컬'] },
+    { id:'p005', name:'이선화갤러리', area:'일산서구', dong:'덕이동', cat:'play', emoji:'🖼️',
+      line:'고양 덕이동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'덕이동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 덕이동 263-19 양우로데오메인타운', kw:'이선화갤러리', tags:['로컬'] },
+    { id:'p006', name:'갤러리네오 카페네오', area:'일산서구', dong:'대화동', cat:'play', emoji:'🖼️',
+      line:'고양 대화동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'대화동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2700 킨텍스2전시장 1층', kw:'갤러리네오 카페네오', tags:['로컬'] },
+    { id:'p007', name:'꼬떼플라워', area:'일산서구', dong:'대화동', cat:'make', emoji:'💐',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2702 103-4,5호', kw:'꼬떼플라워', tags:['공방','체험'] },
+    { id:'p008', name:'나무와동행 목공예공방', area:'일산서구', dong:'대화동', cat:'make', emoji:'🪵',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2189 지층 일부', kw:'나무와동행 목공예공방', tags:['공방','체험'] },
+    { id:'p009', name:'더갤러리', area:'일산서구', dong:'대화동', cat:'play', emoji:'🖼️',
+      line:'고양 대화동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'대화동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2156-5 1층', kw:'더갤러리', tags:['로컬'] },
+    { id:'p010', name:'몽 아폴롱 향수 공방', area:'일산서구', dong:'대화동', cat:'make', emoji:'🧴',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2272-2 1층', kw:'몽 아폴롱 향수 공방', tags:['공방','체험'] },
+    { id:'p011', name:'비밍모어플라워', area:'일산서구', dong:'대화동', cat:'make', emoji:'💐',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2222 1층 105호 비밍모어플라워', kw:'비밍모어플라워', tags:['공방','체험'] },
+    { id:'p012', name:'빚다그리다 도예공방', area:'일산서구', dong:'대화동', cat:'make', emoji:'🏺',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2143-1 중앙프라자 201호', kw:'빚다그리다 도예공방', tags:['공방','체험'] },
+    { id:'p013', name:'아뜰리에 노브 취미미술', area:'일산서구', dong:'대화동', cat:'make', emoji:'🎨',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2290-3 1F, 아뜰리에 노브', kw:'아뜰리에 노브 취미미술', tags:['공방','체험'] },
+    { id:'p014', name:'온나플라워', area:'일산서구', dong:'대화동', cat:'make', emoji:'💐',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2027-12 1층', kw:'온나플라워', tags:['공방','체험'] },
+    { id:'p015', name:'카페디썸', area:'일산서구', dong:'대화동', cat:'play', emoji:'☕',
+      line:'고양 대화동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'대화동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2298-13', kw:'카페디썸', tags:['로컬'] },
+    { id:'p016', name:'하루공방', area:'일산서구', dong:'대화동', cat:'make', emoji:'🛠️',
+      line:'고양 대화동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'대화동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 대화동 2260-5 지하1층', kw:'하루공방', tags:['공방','체험'] },
+    { id:'p017', name:'고메북스', area:'일산서구', dong:'주엽동', cat:'study', emoji:'📚',
+      line:'고양 주엽동에 있는 로컬 스팟 · 방문 전 운영시간 확인 추천',
+      why:'주엽동에 있는 책·독서 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 17 동부썬프라자 B동 128호', kw:'고메북스', tags:['서점','독서'] },
+    { id:'p018', name:'도결공방', area:'일산서구', dong:'주엽동', cat:'make', emoji:'🛠️',
+      line:'고양 주엽동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'주엽동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 75 한양상가 A동 2층 212호, 213호', kw:'도결공방', tags:['공방','체험'] },
+    { id:'p019', name:'문화 화랑', area:'일산서구', dong:'주엽동', cat:'play', emoji:'🖼️',
+      line:'고양 주엽동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'주엽동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 101', kw:'문화 화랑', tags:['로컬'] },
+    { id:'p020', name:'버나드우드웍스 목공방', area:'일산서구', dong:'주엽동', cat:'make', emoji:'🪵',
+      line:'고양 주엽동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'주엽동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 84 단지 내 2동,3동 사이 GS25 건물 지하', kw:'버나드우드웍스 목공방', tags:['공방','체험'] },
+    { id:'p021', name:'숨 스튜디오', area:'일산서구', dong:'주엽동', cat:'make', emoji:'🎛️',
+      line:'고양 주엽동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'주엽동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 17 동부썬프라자 1동 201호', kw:'숨 스튜디오', tags:['공방','체험'] },
+    { id:'p022', name:'스퀘어81', area:'일산서구', dong:'주엽동', cat:'play', emoji:'🎲',
+      line:'고양 주엽동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'주엽동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 81 뉴서울프라자 3층', kw:'스퀘어81', tags:['로컬'] },
+    { id:'p023', name:'한양문고 주엽점', area:'일산서구', dong:'주엽동', cat:'study', emoji:'📚',
+      line:'고양 주엽동에 있는 로컬 스팟 · 방문 전 운영시간 확인 추천',
+      why:'주엽동에 있는 책·독서 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 73 태영프라자 B1', kw:'한양문고 주엽점', tags:['서점','독서'] },
+    { id:'p024', name:'혜아뜰리에 양모펠트 공방', area:'일산서구', dong:'주엽동', cat:'make', emoji:'🛠️',
+      line:'고양 주엽동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'주엽동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 주엽동 17 A동 204호 혜아뜰리에', kw:'혜아뜰리에 양모펠트 공방', tags:['공방','체험'] },
+    { id:'p025', name:'흙의감성 율도예공방', area:'일산서구', dong:'탄현동', cat:'make', emoji:'🏺',
+      line:'고양 탄현동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'탄현동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산서구 탄현동 305-42 유풍빌딩 4층', kw:'흙의감성 율도예공방', tags:['공방','체험'] },
+    { id:'p026', name:'Gallery SANSU / 갤러리 산수', area:'일산동구', dong:'정발산동', cat:'play', emoji:'🖼️',
+      line:'고양 정발산동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'정발산동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1248 1층', kw:'Gallery SANSU / 갤러리 산수', tags:['로컬'] },
+    { id:'p027', name:'너의 작업실', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1284-6 .1층', kw:'너의 작업실', tags:['공방','체험'] },
+    { id:'p028', name:'도아화과자', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🍡',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1281 1층 도아화과자', kw:'도아화과자', tags:['공방','체험'] },
+    { id:'p029', name:'라벨라무드', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1114-4 1층 103호', kw:'라벨라무드', tags:['공방','체험'] },
+    { id:'p030', name:'라비브북스', area:'일산동구', dong:'정발산동', cat:'study', emoji:'📚',
+      line:'고양 정발산동에 있는 로컬 스팟 · 방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 책·독서 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1188-5', kw:'라비브북스', tags:['서점','독서'] },
+    { id:'p031', name:'라뻬메종', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 700-6 지하', kw:'라뻬메종', tags:['공방','체험'] },
+    { id:'p032', name:'머머북스', area:'일산동구', dong:'정발산동', cat:'study', emoji:'📚',
+      line:'고양 정발산동에 있는 로컬 스팟 · 방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 책·독서 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1275-7 1층 우측', kw:'머머북스', tags:['서점','독서'] },
+    { id:'p033', name:'멜로브제', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1200-22 지하 1층', kw:'멜로브제', tags:['공방','체험'] },
+    { id:'p034', name:'무수집', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1292-3 1층', kw:'무수집', tags:['공방','체험'] },
+    { id:'p035', name:'빛우리 반지공방', area:'일산동구', dong:'정발산동', cat:'make', emoji:'💍',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1234-4 1층 빛우리 반지공방', kw:'빛우리 반지공방', tags:['공방','체험'] },
+    { id:'p036', name:'산하엽 스테인드글라스', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🪟',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1172 103호', kw:'산하엽 스테인드글라스', tags:['공방','체험'] },
+    { id:'p037', name:'서랍 속 그림방', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🖼️',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 710-11 1층 서랍 속 그림방', kw:'서랍 속 그림방', tags:['공방','체험'] },
+    { id:'p038', name:'시월', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1187-4', kw:'시월', tags:['공방','체험'] },
+    { id:'p039', name:'아이메이드 키즈원데이클래스', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 677-3 경환빌딩 2층 202호', kw:'아이메이드 키즈원데이클래스', tags:['공방','체험'] },
+    { id:'p040', name:'윈드플라워', area:'일산동구', dong:'정발산동', cat:'make', emoji:'💐',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1182 1층', kw:'윈드플라워', tags:['공방','체험'] },
+    { id:'p041', name:'유허브드림', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1264-7 지하1층 유허브드림', kw:'유허브드림', tags:['공방','체험'] },
+    { id:'p042', name:'이유스튜디오', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎛️',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1296-12 좌측 1층', kw:'이유스튜디오', tags:['공방','체험'] },
+    { id:'p043', name:'이지라이크콤부차', area:'일산동구', dong:'정발산동', cat:'play', emoji:'🥤',
+      line:'고양 정발산동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'정발산동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 693-10 1층 102호', kw:'이지라이크콤부차', tags:['로컬'] },
+    { id:'p044', name:'일일시호일', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1188-6 1층', kw:'일일시호일', tags:['공방','체험'] },
+    { id:'p045', name:'초봄', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1162-13 1층', kw:'초봄', tags:['공방','체험'] },
+    { id:'p046', name:'하티', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1233 1층', kw:'하티', tags:['공방','체험'] },
+    { id:'p047', name:'헤이혜', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎨',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1219-7 1층', kw:'헤이혜', tags:['공방','체험'] },
+    { id:'p048', name:'희유스튜디오', area:'일산동구', dong:'정발산동', cat:'make', emoji:'🎛️',
+      line:'고양 정발산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'정발산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 정발산동 1127-5 1층', kw:'희유스튜디오', tags:['공방','체험'] },
+    { id:'p049', name:'갤러리울', area:'일산동구', dong:'마두동', cat:'play', emoji:'🖼️',
+      line:'고양 마두동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'마두동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 816 고양아람누리 B3층', kw:'갤러리울', tags:['로컬'] },
+    { id:'p050', name:'고양시립 아람미술관', area:'일산동구', dong:'마두동', cat:'play', emoji:'🖼️',
+      line:'고양 마두동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'마두동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 816 고양시립 아람미술관', kw:'고양시립 아람미술관', tags:['로컬'] },
+    { id:'p051', name:'사랑을만드는가게', area:'일산동구', dong:'마두동', cat:'make', emoji:'🎨',
+      line:'고양 마두동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'마두동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 805-1 오원빌딩 402호', kw:'사랑을만드는가게', tags:['공방','체험'] },
+    { id:'p052', name:'쎈치', area:'일산동구', dong:'마두동', cat:'make', emoji:'🎨',
+      line:'고양 마두동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'마두동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 913-2 1층', kw:'쎈치', tags:['공방','체험'] },
+    { id:'p053', name:'아지트처음 갤러리', area:'일산동구', dong:'마두동', cat:'play', emoji:'🖼️',
+      line:'고양 마두동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'마두동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 804 장항빌딩 5 층', kw:'아지트처음 갤러리', tags:['로컬'] },
+    { id:'p054', name:'엘림창작소', area:'일산동구', dong:'마두동', cat:'make', emoji:'🎨',
+      line:'고양 마두동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'마두동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 759 백마프라자 1층 108호', kw:'엘림창작소', tags:['공방','체험'] },
+    { id:'p055', name:'엠제이', area:'일산동구', dong:'마두동', cat:'play', emoji:'🎈',
+      line:'고양 마두동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'마두동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 1010', kw:'엠제이', tags:['로컬'] },
+    { id:'p056', name:'지산문고', area:'일산동구', dong:'마두동', cat:'study', emoji:'📚',
+      line:'고양 마두동에 있는 로컬 스팟 · 방문 전 운영시간 확인 추천',
+      why:'마두동에 있는 책·독서 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 723-1 지하 101호', kw:'지산문고', tags:['서점','독서'] },
+    { id:'p057', name:'키프하우스', area:'일산동구', dong:'마두동', cat:'play', emoji:'🎈',
+      line:'고양 마두동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'마두동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 891-4 1층', kw:'키프하우스', tags:['로컬'] },
+    { id:'p058', name:'희희 아틀리에', area:'일산동구', dong:'마두동', cat:'make', emoji:'🎨',
+      line:'고양 마두동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'마두동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 마두동 845-2 1층', kw:'희희 아틀리에', tags:['공방','체험'] },
+    { id:'p059', name:'123드로잉카페', area:'일산동구', dong:'장항동', cat:'play', emoji:'✏️',
+      line:'고양 장항동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'장항동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 1784 힐스테이트레이크뷰 상가동1층 123호 (101동 밑)', kw:'123드로잉카페', tags:['로컬'] },
+    { id:'p060', name:'AtelierLedo', area:'일산동구', dong:'장항동', cat:'make', emoji:'🎨',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 864-3 하이베라스 302호', kw:'AtelierLedo', tags:['공방','체험'] },
+    { id:'p061', name:'KP갤러리온', area:'일산동구', dong:'장항동', cat:'play', emoji:'🖼️',
+      line:'고양 장항동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'장항동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 784 롯데백화점 일산점 별관 B1F', kw:'KP갤러리온', tags:['로컬'] },
+    { id:'p062', name:'고양시 예술창작공간 해움', area:'일산동구', dong:'장항동', cat:'make', emoji:'🎨',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 906 고양시 예술창작공간 해움', kw:'고양시 예술창작공간 해움', tags:['공방','체험'] },
+    { id:'p063', name:'더하기 반지공방', area:'일산동구', dong:'장항동', cat:'make', emoji:'💍',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 868 웨스턴돔2 B동 1층 169호', kw:'더하기 반지공방', tags:['공방','체험'] },
+    { id:'p064', name:'실버레이크 반지공방', area:'일산동구', dong:'장항동', cat:'make', emoji:'💍',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 770-2 이레21빌딩 303호', kw:'실버레이크 반지공방', tags:['공방','체험'] },
+    { id:'p065', name:'아로마포레스트 CGV일산점', area:'일산동구', dong:'장항동', cat:'make', emoji:'🎨',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 868 B동 3층 CGV 내 향수공방', kw:'아로마포레스트 CGV일산점', tags:['공방','체험'] },
+    { id:'p066', name:'위드파인', area:'일산동구', dong:'장항동', cat:'make', emoji:'🎨',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 727-2 청원레이크빌2차', kw:'위드파인', tags:['공방','체험'] },
+    { id:'p067', name:'재봉틀공방 쪼물락', area:'일산동구', dong:'장항동', cat:'make', emoji:'🛠️',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 869 SK엠시티 상가동 2층 2129호', kw:'재봉틀공방 쪼물락', tags:['공방','체험'] },
+    { id:'p068', name:'트루필링스', area:'일산동구', dong:'장항동', cat:'make', emoji:'🎨',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 771-1 우림로데오스위트 227호, 트루필링스', kw:'트루필링스', tags:['공방','체험'] },
+    { id:'p069', name:'플로스캔들 부케말리기 선물 공방', area:'일산동구', dong:'장항동', cat:'make', emoji:'💐',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 776-1 메탈릭타워 803호', kw:'플로스캔들 부케말리기 선물 공방', tags:['공방','체험'] },
+    { id:'p070', name:'하비캔들', area:'일산동구', dong:'장항동', cat:'make', emoji:'🕯️',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 727-1 일산쌍용플래티넘오피스텔 1127호', kw:'하비캔들', tags:['공방','체험'] },
+    { id:'p071', name:'휴아뜰리에 취미미술 화실', area:'일산동구', dong:'장항동', cat:'make', emoji:'🎨',
+      line:'고양 장항동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'장항동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 장항동 756-1 4층 401-1호', kw:'휴아뜰리에 취미미술 화실', tags:['공방','체험'] },
+    { id:'p072', name:'드려봄 플라워', area:'일산동구', dong:'백석동', cat:'make', emoji:'💐',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1287-4 1층', kw:'드려봄 플라워', tags:['공방','체험'] },
+    { id:'p073', name:'루아레더 가죽공방', area:'일산동구', dong:'백석동', cat:'make', emoji:'👜',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1308 남정씨티프라자 3차 310-1호', kw:'루아레더 가죽공방', tags:['공방','체험'] },
+    { id:'p074', name:'사월달', area:'일산동구', dong:'백석동', cat:'play', emoji:'🍰',
+      line:'고양 백석동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'백석동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1159-3 1층', kw:'사월달', tags:['로컬'] },
+    { id:'p075', name:'세라프트', area:'일산동구', dong:'백석동', cat:'make', emoji:'🎨',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1434-6 1층', kw:'세라프트', tags:['공방','체험'] },
+    { id:'p076', name:'세리서점', area:'일산동구', dong:'백석동', cat:'study', emoji:'📚',
+      line:'고양 백석동에 있는 로컬 스팟 · 방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 책·독서 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1252 1층', kw:'세리서점', tags:['서점','독서'] },
+    { id:'p077', name:'셀리마드', area:'일산동구', dong:'백석동', cat:'make', emoji:'🎨',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1297 6층 605호', kw:'셀리마드', tags:['공방','체험'] },
+    { id:'p078', name:'아프리카쇼나갤러리', area:'일산동구', dong:'백석동', cat:'play', emoji:'🖼️',
+      line:'고양 백석동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'백석동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1237 벨라시타 2F', kw:'아프리카쇼나갤러리', tags:['로컬'] },
+    { id:'p079', name:'에끌라뷰', area:'일산동구', dong:'백석동', cat:'make', emoji:'🎨',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1291 1동 10층 1008호', kw:'에끌라뷰', tags:['공방','체험'] },
+    { id:'p080', name:'올리브나무사이로', area:'일산동구', dong:'백석동', cat:'make', emoji:'🪵',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1426-11 1층', kw:'올리브나무사이로', tags:['공방','체험'] },
+    { id:'p081', name:'커피인백석', area:'일산동구', dong:'백석동', cat:'play', emoji:'☕',
+      line:'고양 백석동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'백석동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1239 윈스턴파크2차 107호', kw:'커피인백석', tags:['로컬'] },
+    { id:'p082', name:'플라워갤러리', area:'일산동구', dong:'백석동', cat:'make', emoji:'🖼️',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동 백석동 1083', kw:'플라워갤러리', tags:['공방','체험'] },
+    { id:'p083', name:'행운제작소', area:'일산동구', dong:'백석동', cat:'make', emoji:'🎨',
+      line:'고양 백석동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'백석동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 백석동 1202 1층', kw:'행운제작소', tags:['공방','체험'] },
+    { id:'p084', name:'아트스페이스 애니꼴', area:'일산동구', dong:'풍동', cat:'play', emoji:'🖼️',
+      line:'고양 풍동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'풍동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 풍동 613-1', kw:'아트스페이스 애니꼴', tags:['로컬'] },
+    { id:'p085', name:'느루공방', area:'일산동구', dong:'중산동', cat:'make', emoji:'🛠️',
+      line:'고양 중산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'중산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 중산동 1569-2 401호 중 일부', kw:'느루공방', tags:['공방','체험'] },
+    { id:'p086', name:'담을공방', area:'일산동구', dong:'중산동', cat:'make', emoji:'🛠️',
+      line:'고양 중산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'중산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 중산동 1586-1 1층 우측상가 도자기공방 담을', kw:'담을공방', tags:['공방','체험'] },
+    { id:'p087', name:'땡스투플라워', area:'일산동구', dong:'중산동', cat:'make', emoji:'💐',
+      line:'고양 중산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'중산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 중산동 1694 102호', kw:'땡스투플라워', tags:['공방','체험'] },
+    { id:'p088', name:'화실콩테', area:'일산동구', dong:'식사동', cat:'make', emoji:'🎨',
+      line:'고양 식사동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'식사동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 식사동 1541 1층 108호 콩테', kw:'화실콩테', tags:['공방','체험'] },
+    { id:'p089', name:'갤러리 백상', area:'일산동구', dong:'산황동', cat:'play', emoji:'🖼️',
+      line:'고양 산황동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'산황동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 산황동 480 1층 오르세커피', kw:'갤러리 백상', tags:['로컬'] },
+    { id:'p090', name:'갤러리 OLD HAND', area:'일산동구', dong:'설문동', cat:'play', emoji:'🖼️',
+      line:'고양 설문동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'설문동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 설문동 262-5 2층 올드핸드 갤러리', kw:'갤러리 OLD HAND', tags:['로컬'] },
+    { id:'p091', name:'아트슈퍼마켓', area:'일산동구', dong:'지영동', cat:'play', emoji:'🖼️',
+      line:'고양 지영동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'지영동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 일산동구 지영동 447-9', kw:'아트슈퍼마켓', tags:['로컬'] },
+    { id:'p092', name:'누아르플라워', area:'덕양구', dong:'삼송동', cat:'make', emoji:'💐',
+      line:'고양 삼송동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 291 1층 128호 (, 힐스테이트 삼송역)', kw:'누아르플라워', tags:['공방','체험'] },
+    { id:'p093', name:'누에트링', area:'덕양구', dong:'삼송동', cat:'make', emoji:'💍',
+      line:'고양 삼송동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 294 A동 2층 245호(, 힐스테이트 삼송역스칸센(2블록))', kw:'누에트링', tags:['공방','체험'] },
+    { id:'p094', name:'단향', area:'덕양구', dong:'삼송동', cat:'make', emoji:'🎨',
+      line:'고양 삼송동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 294 힐스테이트삼송역스칸센 202동 264호', kw:'단향', tags:['공방','체험'] },
+    { id:'p095', name:'달빛플로라가든스튜디오', area:'덕양구', dong:'삼송동', cat:'make', emoji:'💐',
+      line:'고양 삼송동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 363-2 1층', kw:'달빛플로라가든스튜디오', tags:['공방','체험'] },
+    { id:'p096', name:'리핏마크', area:'덕양구', dong:'삼송동', cat:'play', emoji:'♻️',
+      line:'고양 삼송동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'삼송동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 355-8 1층', kw:'리핏마크', tags:['로컬'] },
+    { id:'p097', name:'마마스핸즈 고양 삼송점', area:'덕양구', dong:'삼송동', cat:'make', emoji:'🎨',
+      line:'고양 삼송동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 291 힐스테이트삼송역 2층 203호', kw:'마마스핸즈 고양 삼송점', tags:['공방','체험'] },
+    { id:'p098', name:'무니니 부케말리기 선물 공방', area:'덕양구', dong:'삼송동', cat:'make', emoji:'💐',
+      line:'고양 삼송동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 293 101동 1층 120호', kw:'무니니 부케말리기 선물 공방', tags:['공방','체험'] },
+    { id:'p099', name:'북바이북', area:'덕양구', dong:'삼송동', cat:'study', emoji:'📚',
+      line:'고양 삼송동에 있는 로컬 스팟 · 방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 책·독서 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 128-111 1층 북바이북', kw:'북바이북', tags:['서점','독서'] },
+    { id:'p100', name:'열전사공방 CDFLEX', area:'덕양구', dong:'삼송동', cat:'make', emoji:'🛠️',
+      line:'고양 삼송동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'삼송동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 삼송동 347-5 4층', kw:'열전사공방 CDFLEX', tags:['공방','체험'] },
+    { id:'p101', name:'레모우', area:'덕양구', dong:'화정동', cat:'make', emoji:'🎨',
+      line:'고양 화정동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'화정동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 화정동 968 3층 309호', kw:'레모우', tags:['공방','체험'] },
+    { id:'p102', name:'비누공방 묘약솝', area:'덕양구', dong:'화정동', cat:'make', emoji:'🧼',
+      line:'고양 화정동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'화정동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 화정동 1000-1 화정건영캐스빌플러스오피스텔 212호 비누공방 묘약솝', kw:'비누공방 묘약솝', tags:['공방','체험'] },
+    { id:'p103', name:'아지트처음 내일꿈제작소점', area:'덕양구', dong:'화정동', cat:'make', emoji:'🎨',
+      line:'고양 화정동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'화정동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 화정동 958 내일꿈제작소 주건축물제 1동 1층 일부호', kw:'아지트처음 내일꿈제작소점', tags:['공방','체험'] },
+    { id:'p104', name:'아틀리에달', area:'덕양구', dong:'화정동', cat:'make', emoji:'🎨',
+      line:'고양 화정동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'화정동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 화정동 909-2 은하수빌딩 206호', kw:'아틀리에달', tags:['공방','체험'] },
+    { id:'p105', name:'연 가죽공방', area:'덕양구', dong:'화정동', cat:'make', emoji:'👜',
+      line:'고양 화정동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'화정동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 화정동 968-3 3층 308호', kw:'연 가죽공방', tags:['공방','체험'] },
+    { id:'p106', name:'플레뉴이 일산본점', area:'덕양구', dong:'화정동', cat:'make', emoji:'🎨',
+      line:'고양 화정동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'화정동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 화정동 1000-4 효원빌딩 5층 508호', kw:'플레뉴이 일산본점', tags:['공방','체험'] },
+    { id:'p107', name:'갤러리비', area:'덕양구', dong:'행신동', cat:'play', emoji:'🖼️',
+      line:'고양 행신동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'행신동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 행신동 706-2', kw:'갤러리비', tags:['로컬'] },
+    { id:'p108', name:'라디핸드', area:'덕양구', dong:'행신동', cat:'make', emoji:'🎨',
+      line:'고양 행신동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'행신동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 행신동 952 301호', kw:'라디핸드', tags:['공방','체험'] },
+    { id:'p109', name:'쏘믹세라믹스튜디오', area:'덕양구', dong:'행신동', cat:'make', emoji:'🏺',
+      line:'고양 행신동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'행신동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 행신동 989 A동 2층 213호', kw:'쏘믹세라믹스튜디오', tags:['공방','체험'] },
+    { id:'p110', name:'커네스 브루잉스팟', area:'덕양구', dong:'행신동', cat:'play', emoji:'☕',
+      line:'고양 행신동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'행신동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 행신동 743-12 1층', kw:'커네스 브루잉스팟', tags:['로컬'] },
+    { id:'p111', name:'토화랑 도자기공방', area:'덕양구', dong:'행신동', cat:'make', emoji:'🏺',
+      line:'고양 행신동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'행신동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 행신동 746-10 B1 토화랑 도자기 공방', kw:'토화랑 도자기공방', tags:['공방','체험'] },
+    { id:'p112', name:'항아케이크', area:'덕양구', dong:'행신동', cat:'make', emoji:'🧁',
+      line:'고양 행신동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'행신동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 행신동 787 시영상가1차 208호', kw:'항아케이크', tags:['공방','체험'] },
+    { id:'p113', name:'디자인끄롤', area:'덕양구', dong:'원흥동', cat:'make', emoji:'🎨',
+      line:'고양 원흥동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'원흥동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 원흥동 737-2 1층 101호', kw:'디자인끄롤', tags:['공방','체험'] },
+    { id:'p114', name:'라탄공방 에이미라탄', area:'덕양구', dong:'원흥동', cat:'make', emoji:'🧺',
+      line:'고양 원흥동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'원흥동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 원흥동 632-1 클래시아더퍼스트 2층 212호', kw:'라탄공방 에이미라탄', tags:['공방','체험'] },
+    { id:'p115', name:'라플란드원흥점', area:'덕양구', dong:'원흥동', cat:'play', emoji:'🎈',
+      line:'고양 원흥동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'원흥동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 원흥동 620-5 1층', kw:'라플란드원흥점', tags:['로컬'] },
+    { id:'p116', name:'아트스페이스 플라스틱프로그', area:'덕양구', dong:'원흥동', cat:'play', emoji:'🖼️',
+      line:'고양 원흥동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'원흥동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 원흥동 639 1층', kw:'아트스페이스 플라스틱프로그', tags:['로컬'] },
+    { id:'p117', name:'이영희갤러리', area:'덕양구', dong:'원흥동', cat:'play', emoji:'🖼️',
+      line:'고양 원흥동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'원흥동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 원흥동 633 403호', kw:'이영희갤러리', tags:['로컬'] },
+    { id:'p118', name:'다은리본', area:'덕양구', dong:'도내동', cat:'make', emoji:'🎀',
+      line:'고양 도내동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'도내동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 도내동 1121-1 101-1호(, 보행자쪽)', kw:'다은리본', tags:['공방','체험'] },
+    { id:'p119', name:'빛나는오늘', area:'덕양구', dong:'도내동', cat:'make', emoji:'🎨',
+      line:'고양 도내동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'도내동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 도내동 1051-4 102호', kw:'빛나는오늘', tags:['공방','체험'] },
+    { id:'p120', name:'솜콧', area:'덕양구', dong:'도내동', cat:'make', emoji:'🎨',
+      line:'고양 도내동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'도내동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 도내동 1010 316동', kw:'솜콧', tags:['공방','체험'] },
+    { id:'p121', name:'심록', area:'덕양구', dong:'도내동', cat:'make', emoji:'🎨',
+      line:'고양 도내동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'도내동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 도내동 1039-2 1층(심록)', kw:'심록', tags:['공방','체험'] },
+    { id:'p122', name:'꼼지락 연구소', area:'덕양구', dong:'신원동', cat:'make', emoji:'🎨',
+      line:'고양 신원동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'신원동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 신원동 635-2 3층 306호', kw:'꼼지락 연구소', tags:['공방','체험'] },
+    { id:'p123', name:'도란 도자기 공방', area:'덕양구', dong:'신원동', cat:'make', emoji:'🏺',
+      line:'고양 신원동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'신원동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 신원동 628-1 테마프라자 4층', kw:'도란 도자기 공방', tags:['공방','체험'] },
+    { id:'p124', name:'카페포나인', area:'덕양구', dong:'신원동', cat:'play', emoji:'☕',
+      line:'고양 신원동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'신원동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 신원동 640-4 1층 카페포나인', kw:'카페포나인', tags:['로컬'] },
+    { id:'p125', name:'바움플라워 고양점', area:'덕양구', dong:'지축동', cat:'make', emoji:'💐',
+      line:'고양 지축동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'지축동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 지축동 1021 1층 101호', kw:'바움플라워 고양점', tags:['공방','체험'] },
+    { id:'p126', name:'크리미포터리 도자기공방', area:'덕양구', dong:'지축동', cat:'make', emoji:'🏺',
+      line:'고양 지축동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'지축동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 지축동 892-2 1층 크리미 포터리', kw:'크리미포터리 도자기공방', tags:['공방','체험'] },
+    { id:'p127', name:'포멜로', area:'덕양구', dong:'지축동', cat:'make', emoji:'🎨',
+      line:'고양 지축동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'지축동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 지축동 1005-5 벨라미 807호', kw:'포멜로', tags:['공방','체험'] },
+    { id:'p128', name:'야미', area:'덕양구', dong:'동산동', cat:'play', emoji:'🍰',
+      line:'고양 동산동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'동산동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 동산동 353 1층 102호', kw:'야미', tags:['로컬'] },
+    { id:'p129', name:'얼쓴하우스', area:'덕양구', dong:'동산동', cat:'make', emoji:'🎨',
+      line:'고양 동산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'동산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 동산동 357-7 1층 101호', kw:'얼쓴하우스', tags:['공방','체험'] },
+    { id:'p130', name:'체험미술공방 아를', area:'덕양구', dong:'동산동', cat:'make', emoji:'🎨',
+      line:'고양 동산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'동산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 동산동 347-2 1층 101호', kw:'체험미술공방 아를', tags:['공방','체험'] },
+    { id:'p131', name:'국립현대미술관 고양레지던시', area:'덕양구', dong:'관산동', cat:'play', emoji:'🖼️',
+      line:'고양 관산동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'관산동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 관산동 655', kw:'국립현대미술관 고양레지던시', tags:['로컬'] },
+    { id:'p132', name:'핸디로캔들', area:'덕양구', dong:'관산동', cat:'make', emoji:'🕯️',
+      line:'고양 관산동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'관산동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 관산동 847-129 2층', kw:'핸디로캔들', tags:['공방','체험'] },
+    { id:'p133', name:'고양어울림누리 어울림미술관', area:'덕양구', dong:'성사동', cat:'play', emoji:'🖼️',
+      line:'고양 성사동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'성사동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 성사동 826 고양어울림누리', kw:'고양어울림누리 어울림미술관', tags:['로컬'] },
+    { id:'p134', name:'미니유공방', area:'덕양구', dong:'성사동', cat:'make', emoji:'🛠️',
+      line:'고양 성사동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'성사동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 성사동 877 C1205-07호', kw:'미니유공방', tags:['공방','체험'] },
+    { id:'p135', name:'라니에', area:'덕양구', dong:'향동동', cat:'make', emoji:'🎨',
+      line:'고양 향동동에 있는 로컬 스팟 · 원데이·방문 전 운영시간 확인 추천',
+      why:'향동동에 있는 체험·공방 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 향동동 523 13층 1319호', kw:'라니에', tags:['공방','체험'] },
+    { id:'p136', name:'포마자동차디자인미술관', area:'덕양구', dong:'향동동', cat:'play', emoji:'🖼️',
+      line:'고양 향동동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'향동동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 향동동 239', kw:'포마자동차디자인미술관', tags:['로컬'] },
+    { id:'p137', name:'헬로우가든마켓', area:'덕양구', dong:'오금동', cat:'play', emoji:'🌿',
+      line:'고양 오금동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'오금동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 오금동 267-1', kw:'헬로우가든마켓', tags:['로컬'] },
+    { id:'p138', name:'중남미문화원미술관', area:'덕양구', dong:'고양동', cat:'play', emoji:'🖼️',
+      line:'고양 고양동에 있는 로컬 스팟 · 방문 전 영업시간 확인 추천',
+      why:'고양동에 있는 놀거리·카페·전시 스팟이에요. 자료에 주소만 확인돼서 운영시간·예약 여부는 방문 전에 한 번 더 확인해 주세요.',
+      tip:'방문 전 운영시간·예약 확인 · 주소는 2026-11-29 받은 자료 기준',
+      addr:'경기도 고양시 덕양구 고양동 301', kw:'중남미문화원미술관', tags:['로컬'] },
+  ];
+
   /* ================= 상태 ================= */
   const KEY = 'bom.ilsanYouthMap.v1';
   const state = { cat:'all', area:'all', dong:null, q:'', wishOnly:false };
@@ -959,6 +1693,8 @@
   let lastDrawn = null;
   let selectedPin = null;
   let editingId = null;
+  let shownLimit = 20;   // 전체 보기(필터 없음)에서 처음 보여 줄 카드 수
+  let lastSig = '';
 
   function load(){
     try{
@@ -978,7 +1714,12 @@
   function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
   }
-  function allSpots(){ return BASE.concat(S.custom); }
+  function allSpots(){ return S.custom.concat(BASE, MORE); }
+  function dongCounts(){
+    const c = {};
+    allSpots().forEach(function(s){ c[s.dong] = (c[s.dong] || 0) + 1; });
+    return c;
+  }
   function byId(id){ return allSpots().find(s => s.id === id) || null; }
   const $ = (sel, el) => (el || document).querySelector(sel);
   const $$ = (sel, el) => Array.prototype.slice.call((el || document).querySelectorAll(sel));
@@ -1159,8 +1900,7 @@
     const g = $('#nbLabels');
     while(g.firstChild) g.removeChild(g.firstChild);
     const NS = 'http://www.w3.org/2000/svg';
-    const counts = {};
-    allSpots().forEach(function(s){ counts[s.dong] = (counts[s.dong] || 0) + 1; });
+    const counts = dongCounts();
     Object.keys(NB).forEach(function(dong){
       const nb = NB[dong], lp = nb.label;
       const t = document.createElementNS(NS, 'text');
@@ -1171,15 +1911,19 @@
       g.appendChild(t);
       const c = counts[dong] || 0;
       if(c > 0){
+        const big = c > 9;
+        const r = big ? 10 : 8.6;
         const cg = document.createElementNS(NS, 'g');
         cg.setAttribute('class', 'nb-count');
-        cg.setAttribute('transform', 'translate(' + (lp[0] + dong.length * 7.4 + 10) + ',' + (lp[1] - 5.2) + ')');
+        cg.setAttribute('data-dong', dong);
+        cg.setAttribute('data-n', String(c));
+        cg.setAttribute('transform', 'translate(' + (lp[0] + dong.length * 7.6 + r + 2) + ',' + (lp[1] - 5.4) + ')');
         const cc = document.createElementNS(NS, 'circle');
-        cc.setAttribute('r', '8.6'); cc.setAttribute('fill', '#C8FF00');
+        cc.setAttribute('r', String(r)); cc.setAttribute('fill', '#C8FF00');
         cc.setAttribute('stroke', '#111'); cc.setAttribute('stroke-width', '1.8');
         const ct = document.createElementNS(NS, 'text');
-        ct.setAttribute('y', '3.7'); ct.setAttribute('text-anchor', 'middle');
-        ct.setAttribute('font-size', '10.5'); ct.setAttribute('font-weight', '900');
+        ct.setAttribute('y', big ? '3.4' : '3.7'); ct.setAttribute('text-anchor', 'middle');
+        ct.setAttribute('font-size', big ? '9.6' : '10.5'); ct.setAttribute('font-weight', '900');
         ct.setAttribute('fill', '#111');
         ct.textContent = c;
         cg.appendChild(cc); cg.appendChild(ct); g.appendChild(cg);
@@ -1193,7 +1937,8 @@
     const tipLayer = $('#pinTip');
     while(tipLayer.firstChild) tipLayer.removeChild(tipLayer.firstChild);
     const NS = 'http://www.w3.org/2000/svg';
-    const spots = allSpots().slice().sort(function(a, b){
+    // 지도에는 동네당 1~2개 대표 핀만 꽂는다 (나머지는 리스트·검색에서)
+    const spots = allSpots().filter(function(s){ return s.pin; }).slice().sort(function(a, b){
       return (a.id === selectedPin ? 1 : 0) - (b.id === selectedPin ? 1 : 0);
     });
     spots.forEach(function(sp){
@@ -1251,8 +1996,8 @@
     });
 
     // 선택한 핀의 이름표 — 모든 핀 위에 그린다
-    const sp = selectedPin ? byId(selectedPin) : null;
-    if(sp){
+    const sp = (selectedPin && byId(selectedPin)) ? byId(selectedPin) : null;
+    if(sp && sp.pin){
       const label = sp.name.length > 11 ? sp.name.slice(0, 11) + '…' : sp.name;
       const w = label.length * 8.1 + 15;
       const below = sp.pin[1] <= 410;
@@ -1279,7 +2024,7 @@
       tipLayer.appendChild(tg);
     }
     const el = $('#mapSelName');
-    if(el) el.textContent = sp ? '👆 ' + sp.name : '';
+    if(el) el.textContent = (sp && sp.pin) ? '👆 ' + sp.name : '';
   }
 
   /* ================= 필터 ================= */
@@ -1315,21 +2060,44 @@
     $('#wishCount').textContent = wl;
     $('#filterNote').textContent = state.wishOnly
       ? (wl ? '저장한 ' + wl + '곳만 보고 있어요' : '아직 담아둔 곳이 없어요')
-      : '보드게임·공방·원데이도 검색돼요';
+      : '공방·갤러리·서점까지 검색돼요';
+    renderDongRow();
+  }
 
-    const box = $('#activeFilters');
-    const chips = [];
-    if(state.dong) chips.push('<button class="chip chip-dong" id="clearDong">📍 ' + esc(state.dong) + ' ✕</button>');
-    if(chips.length){ box.classList.add('show'); box.innerHTML = chips.join(''); }
-    else { box.classList.remove('show'); box.innerHTML = ''; }
+  // 구를 고르면 그 구의 동네 칩(등록 수 포함)을 보여 준다 — 덕양구도 같은 방식
+  function renderDongRow(){
+    const row = $('#dongRow');
+    if(!row) return;
+    if(state.area === 'all'){
+      row.classList.remove('show');
+      row.innerHTML = '';
+      return;
+    }
+    const counts = dongCounts();
+    const inArea = allSpots().filter(function(s){ return s.area === state.area; });
+    const dongs = (AREAS[state.area] || []).filter(function(d){ return counts[d]; });
+    let h = '<button class="chip' + (state.dong ? '' : ' on') + '" data-dong="">전체<b>' + inArea.length + '</b></button>';
+    dongs.forEach(function(d){
+      h += '<button class="chip' + (state.dong === d ? ' on' : '') + '" data-dong="' + esc(d) + '">' +
+           esc(d) + '<b>' + counts[d] + '</b></button>';
+    });
+    row.innerHTML = h;
+    row.classList.add('show');
   }
 
   /* ================= 목록 ================= */
+  function isUnfiltered(){
+    return state.cat === 'all' && state.area === 'all' && !state.dong &&
+      !state.wishOnly && !String(state.q || '').trim();
+  }
+
   function renderCards(){
     const wrap = $('#cards');
-    const list = filtered();
-    $('#listCount').textContent = list.length;
-    if(!list.length){
+    const full = filtered();
+    const paged = isUnfiltered();
+    const list = paged ? full.slice(0, shownLimit) : full;
+    $('#listCount').textContent = full.length;
+    if(!full.length){
       const wishEmpty = state.wishOnly && !S.wish.length;
       wrap.innerHTML = '<div class="card empty"><b>' + (wishEmpty ? '아직 담아둔 곳이 없어요 🤍' : '여기엔 아직 핀이 없어 😳') + '</b>' +
         (wishEmpty ? '카드나 상세 화면에서 📌를 눌러 두면 여기 모여요.'
@@ -1337,6 +2105,9 @@
         '<button class="btn btn-lime btn-sm" data-open-report="1">+ 스팟 제보하기</button></div>';
       return;
     }
+    const moreBtn = (paged && full.length > list.length)
+      ? '<button type="button" class="btn btn-lime morebtn" data-more="1">더 보기 (' + list.length + ' / ' + full.length + '곳)</button>'
+      : '';
     wrap.innerHTML = list.map(function(sp){
       const wished = S.wish.indexOf(sp.id) >= 0;
       const c = CATS[sp.cat];
@@ -1355,15 +2126,21 @@
         '</div>' +
         '<button class="wish-btn' + (wished ? ' on' : '') + '" data-wish="' + esc(sp.id) + '" aria-label="가볼 곳으로 저장" aria-pressed="' + (wished ? 'true' : 'false') + '">📌</button>' +
       '</article>';
-    }).join('');
+    }).join('') + moreBtn;
   }
 
   function renderStats(){
     const total = allSpots().length;
+    const byArea = {};
+    allSpots().forEach(function(s){ byArea[s.area] = (byArea[s.area] || 0) + 1; });
     $('#statSpots').textContent = total;
-    $('#mapLive').textContent = total;
+    if($('#statSeogu')) $('#statSeogu').textContent = byArea['일산서구'] || 0;
+    if($('#statDonggu')) $('#statDonggu').textContent = byArea['일산동구'] || 0;
+    if($('#statDeogyang')) $('#statDeogyang').textContent = byArea['덕양구'] || 0;
+    if($('#jumpDeogyang')) $('#jumpDeogyang').textContent = byArea['덕양구'] || 0;
+    $('#mapLive').textContent = (byArea['일산서구'] || 0) + (byArea['일산동구'] || 0);
     $('#heroSpotWord').textContent = total;
-    $('#wishTot').textContent = '지도 ' + total + '곳';
+    $('#wishTot').textContent = '스팟 ' + total + '곳';
     const n = S.wish.filter(function(id){ return byId(id); }).length;
     $('#chipWish').textContent = n;
     $('#wishNum').textContent = n;
@@ -1371,11 +2148,13 @@
     $('#barFill').style.width = pct + '%';
     let msg = '마음에 드는 곳에 📌를 눌러 두면 여기 모여요.';
     if(n > 0 && n < total) msg = n + '곳 담아뒀어요 · 주말 코스로 묶어 볼까요?';
-    if(total > 0 && n === total) msg = '일산의 모든 스팟을 담았어요! 천천히 하나씩 🎉';
+    if(total > 0 && n === total) msg = '모든 스팟을 담았어요! 천천히 하나씩 🎉';
     $('#wishMsg').textContent = msg;
   }
 
   function renderAll(){
+    const sig = [state.cat, state.area, state.dong, state.q, state.wishOnly].join('|');
+    if(sig !== lastSig){ shownLimit = 20; lastSig = sig; }
     renderNbLabels();
     renderPins();
     renderCards();
@@ -1461,8 +2240,8 @@
   }
 
   /* ================= 항목별 리스트 시트 ================= */
-  const FIELD_COUNT = { '일산서구':78, '일산동구':160 };
   let listKind = null;
+  let listExpanded = {};
 
   function listScope(kind){
     const all = allSpots();
@@ -1486,37 +2265,34 @@
 
   function listGroupHTML(label, spots){
     if(!spots.length) return '';
+    const show = listExpanded[label] ? spots.length : Math.min(10, spots.length);
+    const rest = spots.length - show;
     return '<div class="list-group" data-group="' + esc(label) + '">' +
       '<div class="list-group-head"><b>' + esc(label) + '</b><span class="list-group-n">' + spots.length + '곳</span></div>' +
-      '<div class="list-items">' + spots.map(listItemHTML).join('') + '</div>' +
+      '<div class="list-items">' + spots.slice(0, show).map(listItemHTML).join('') + '</div>' +
+      (rest > 0 ? '<button type="button" class="btn btn-sm list-more" data-group-more="' + esc(label) + '">' +
+        esc(label) + ' ' + rest + '곳 더 보기</button>' : '') +
     '</div>';
   }
 
   function renderList(kind){
     const scope = listScope(kind);
-    const field = FIELD_COUNT[kind];
-    const title = kind === 'all' ? '지도 등록 스팟' : kind + ' 스팟';
+    const title = kind === 'all' ? '전체 스팟' : kind + ' 스팟';
     let h = '<div class="list-head">' +
       '<span class="list-eyebrow">항목별 리스트</span>' +
       '<h2 class="list-title" data-testid="list-title">' + esc(title) + '</h2>' +
-      '<p class="list-sub" data-testid="list-sum">지도에 등록된 <b id="listReal" data-testid="list-real">' + scope.length + '</b>곳' +
-        (field ? ' · 현장 체험처 지도 기준 ' + field + '곳' : '') + '</p>';
-    if(field){
-      h += '<p class="list-gap">' + (field > scope.length
-        ? '체험처 지도 ' + field + '곳 가운데 ' + scope.length + '곳을 지도에 올렸어요. 아는 곳은 <b>+ 제보</b>로 채워 주세요.'
-        : '체험처 지도 기준 ' + field + '곳을 모두 올렸어요.') + '</p>';
-    }
-    h += '</div>';
+      '<p class="list-sub" data-testid="list-sum">등록된 <b id="listReal" data-testid="list-real">' + scope.length + '</b>곳</p>' +
+      '</div>';
 
     if(!scope.length){
       h += '<div class="card empty" style="margin-top:11px"><b>아직 등록된 스팟이 없어요 😳</b>' +
         '아는 곳을 제보해 주면 여기에 바로 쌓여요.<br><br>' +
         '<button type="button" class="btn btn-lime btn-sm" data-open-report="1">+ 스팟 제보하기</button></div>';
     } else if(kind === 'all'){
-      ['일산서구','일산동구'].forEach(function(area){
+      ['일산서구','일산동구','덕양구'].forEach(function(area){
         h += listGroupHTML(area, scope.filter(function(s){ return s.area === area; }));
       });
-      const restAll = scope.filter(function(s){ return s.area !== '일산서구' && s.area !== '일산동구'; });
+      const restAll = scope.filter(function(s){ return ['일산서구','일산동구','덕양구'].indexOf(s.area) < 0; });
       if(restAll.length) h += listGroupHTML('기타', restAll);
     } else {
       const dongs = AREAS[kind] || [];
@@ -1529,7 +2305,7 @@
         return !scope.some(function(s){ return s.dong === d; });
       });
       if(emptyDongs.length){
-        h += '<p class="list-empty-dongs">📍 지도에 핀이 아직 없는 동네: <b>' + emptyDongs.join(' · ') + '</b><br>아는 곳이 있으면 제보로 채워 주세요.</p>';
+        h += '<p class="list-empty-dongs">📍 아직 등록된 곳이 없는 동네: <b>' + emptyDongs.join(' · ') + '</b><br>아는 곳이 있으면 제보로 채워 주세요.</p>';
       }
     }
 
@@ -1544,6 +2320,7 @@
 
   function openList(kind){
     listKind = kind;
+    listExpanded = {};
     renderList(kind);
     const el = $('#listSheet');
     el.classList.add('open');
@@ -1655,14 +2432,14 @@
   function buildCourse(){
     const picked = courseSpots();
     const head = picked.from === 'wish'
-      ? '일산 청소년 동네 코스 🗺️ (담아둔 ' + picked.spots.length + '곳)'
-      : '일산 청소년 동네 코스 🗺️';
+      ? '일산·덕양 청소년 동네 코스 🗺️ (담아둔 ' + picked.spots.length + '곳)'
+      : '일산·덕양 청소년 동네 코스 🗺️';
     const lines = picked.spots.map(function(sp, i){
       return (i + 1) + '. ' + sp.name + ' (' + sp.dong + ')' + '\n   ' + sp.line;
     });
     const tail = picked.from === 'wish'
-      ? '\n👉 담아둔 곳으로 짠 코스 · 일산 청소년 동네지도'
-      : '\n👉 일산 청소년 동네지도에서 골랐어요';
+      ? '\n👉 담아둔 곳으로 짠 코스 · 일산·덕양 청소년 동네지도'
+      : '\n👉 일산·덕양 청소년 동네지도에서 골랐어요';
     return head + '\n' + lines.join('\n') + tail;
   }
   function copyCourse(){
@@ -1707,7 +2484,7 @@
       $('#rLine').value = sp.line || '';
     } else {
       $('#reportForm').reset();
-      $('#rArea').value = state.area === '일산서구' ? '일산서구' : '일산동구';
+      $('#rArea').value = (state.area && state.area !== 'all') ? state.area : '일산서구';
       $('#rDong').innerHTML = dongOptions($('#rArea').value);
       if(state.dong && (AREAS[$('#rArea').value] || []).indexOf(state.dong) >= 0){
         $('#rDong').value = state.dong;
@@ -1738,13 +2515,14 @@
     return inside;
   }
   function freePin(dong){
-    const pts = (NB[dong] || {p:[[200,200]]}).p;
+    if(!NB[dong]) return null;   // 덕양구처럼 지도에 없는 동네는 핀 없이 리스트에만
+    const pts = NB[dong].p;
     let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
     pts.forEach(function(p){
       minx = Math.min(minx, p[0]); maxx = Math.max(maxx, p[0]);
       miny = Math.min(miny, p[1]); maxy = Math.max(maxy, p[1]);
     });
-    const used = allSpots().map(function(s){ return s.pin; });
+    const used = allSpots().filter(function(s){ return s.pin; }).map(function(s){ return s.pin; });
     let best = null, bestD = -1;
     for(let i = 0; i < 140; i++){
       const x = minx + 14 + Math.random() * Math.max(1, (maxx - minx - 28));
@@ -1817,12 +2595,16 @@
     state.cat = 'all'; state.area = 'all'; state.dong = null; state.q = ''; state.wishOnly = false;
     $('#q').value = '';
     renderAll();
-    setTimeout(function(){ pulsePin(sp.id); }, 60);
-    const el = document.querySelector('.pin[data-id="' + sp.id + '"]');
-    if(el) el.classList.add('pop');
-    toast('제보 완료! 지도에 핀 꽂았어 👣');
-    const mapEl = document.querySelector('.mapcard');
-    if(mapEl && mapEl.scrollIntoView) mapEl.scrollIntoView({ behavior:'smooth', block:'center' });
+    if(sp.pin){
+      setTimeout(function(){ pulsePin(sp.id); }, 60);
+      const el = document.querySelector('.pin[data-id="' + sp.id + '"]');
+      if(el) el.classList.add('pop');
+      toast('제보 완료! 지도에 핀 꽂았어 📍');
+      const mapEl = document.querySelector('.mapcard');
+      if(mapEl && mapEl.scrollIntoView) mapEl.scrollIntoView({ behavior:'smooth', block:'center' });
+    } else {
+      toast('제보 완료! 목록에 올렸어 📍');
+    }
   }
 
   /* ================= 초기화 이벤트 ================= */
@@ -1836,12 +2618,26 @@
     $('#areaSeg').addEventListener('click', function(e){
       const b = e.target.closest('button');
       if(!b) return;
-      state.area = b.getAttribute('data-area');
-      if(state.dong){
-        const okArea = NB[state.dong] && NB[state.dong].area === state.area;
-        if(!okArea) state.dong = null;
-      }
+      const a = b.getAttribute('data-area');
+      state.area = a;
+      if(a === 'all' || (state.dong && (AREAS[a] || []).indexOf(state.dong) < 0)) state.dong = null;
       renderAll();
+    });
+    $('#dongRow').addEventListener('click', function(e){
+      const b = e.target.closest('.chip');
+      if(!b) return;
+      const d = b.getAttribute('data-dong');
+      state.dong = d || null;
+      renderAll();
+      if(state.dong) toast(state.dong + ' 스팟 ' + filtered().length + '곳');
+    });
+    $('#deogyangJump').addEventListener('click', function(){
+      state.area = '덕양구';
+      state.dong = null;
+      renderAll();
+      const f = document.querySelector('.filters');
+      if(f && f.scrollIntoView) f.scrollIntoView({ behavior:'smooth', block:'center' });
+      toast('덕양구 스팟 ' + filtered().length + '곳');
     });
     $('#q').addEventListener('input', function(e){
       state.q = e.target.value || '';
@@ -1863,12 +2659,13 @@
       if(!nb && selectedPin){ selectedPin = null; renderPins(); return; }
       if(nb){
         const dong = nb.getAttribute('data-dong');
-        state.dong = (state.dong === dong) ? null : dong;
-        state.area = 'all';
+        const on = state.dong !== dong;
+        state.dong = on ? dong : null;
+        state.area = on && NB[dong] ? NB[dong].area : 'all';
         renderAll();
         const cnt = filtered().length;
         if(state.dong){
-          toast(cnt ? dong + ' 스팟 ' + cnt + '곳' : dong + '은 아직 핀이 없어요. 제보해 줄래요?');
+          toast(cnt ? dong + ' 스팟 ' + cnt + '곳' : dong + '은 아직 등록된 곳이 없어요. 제보해 줄래요?');
         }
       }
     });
@@ -1878,6 +2675,7 @@
       if(pin){ e.preventDefault(); openSheet(pin.getAttribute('data-id')); }
     });
     $('#cards').addEventListener('click', function(e){
+      if(e.target.closest('[data-more]')){ shownLimit += 20; renderCards(); return; }
       const wish = e.target.closest('[data-wish]');
       if(wish){
         e.stopPropagation();
@@ -1896,6 +2694,12 @@
     $('#listClose').addEventListener('click', closeList);
     $('#listBody').addEventListener('click', function(e){
       if(e.target.closest('[data-list-close]')){ closeList(); return; }
+      const gm = e.target.closest('[data-group-more]');
+      if(gm){
+        listExpanded[gm.getAttribute('data-group-more')] = 1;
+        renderList(listKind);
+        return;
+      }
       const go = e.target.closest('[data-goto]');
       if(go){ openSheet(go.getAttribute('data-goto')); }
     });
@@ -1965,7 +2769,11 @@
   window.__ilsanMap = {
     state: state,
     spots: function(){ return allSpots(); },
+    more: MORE,
+    areas: AREAS,
+    dongCounts: dongCounts,
     filtered: filtered,
+    shownLimit: function(){ return shownLimit; },
     buildCourse: buildCourse,
     courseSpots: courseSpots,
     matches: matches,
